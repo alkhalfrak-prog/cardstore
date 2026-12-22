@@ -1,0 +1,3182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="fFNQu6W2xNgXYAtIB2SUzNkPTUS2w1p8oBIUF4z18RY" />
+    <title>كارد ستور | CardStore - متجر البطاقات الرقمية الأول في السعودية</title>
+    <!-- وسوم تحسين محركات البحث (SEO) والمشاركة في واتساب وتويتر -->
+    <meta name="description" content="متجر كارد ستور (CardStore) وجهتك الأولى لشراء البطاقات الرقمية، بطاقات بلايستيشن، شدات ببجي UC، اشتراكات نتفليكس وشاهد VIP، آيتونز وشحن سوا بتسليم فوري وآمن 24/7.">
+    <meta name="keywords" content="كارد ستور, CardStore, بطاقات رقمية, بطاقات بلايستيشن, شدات ببجي, اشتراك نتفليكس, شاهد VIP, بطاقات ايتونز, شحن سوا, بطاقات العاب">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://cardstore-sa.netlify.app/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="كارد ستور | CardStore - متجر البطاقات الرقمية الأول">
+    <meta property="og:description" content="اشحن ألعابك واشتراكاتك المفضلة بضغطة زر واحدة وتسليم فوري للأكواد الرقمية 24/7.">
+    <meta property="og:url" content="https://cardstore-sa.netlify.app/">
+    <meta property="og:site_name" content="كارد ستور CardStore">
+
+    <!-- استيراد خط تجوال (Tajawal) من Google Fonts لدعم اللغة العربية بشكل عصري -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- استيراد مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- استيراد مكتبات Firebase Realtime Database (Compat SDK) للمزامنة الفورية -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <!-- استيراد مكتبة وتنسيقات بوابة الدفع ميسر (Moyasar Payment Form) -->
+    <link rel="stylesheet" href="https://cdn.moyasar.com/mpf/1.14.0/moyasar.css" />
+    <script src="https://cdn.moyasar.com/mpf/1.14.0/moyasar.js"></script>
+    <!-- استيراد مكتبة EmailJS لإرسال الأكواد الرقمية تلقائياً عبر البريد الإلكتروني -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <!-- ===================================================================== -->
+    <!-- قسم إحصائيات الزوار والبيكسلات الإعلانية (Analytics & Ad Pixels) -->
+    <!-- استبدل المعرّفات التالية بمعرّفاتك الحقيقية عند إنشائها -->
+    <!-- ===================================================================== -->
+    <script>
+        const PIXEL_CONFIG = {
+            gaMeasurementId: '',   // مثال: 'G-9F2KEM4G8N'
+            tiktokPixelId: '',     // مثال: 'CXXXXXXXXXXXXXXX'
+            snapPixelId: ''        // مثال: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+        };
+
+        // تحميل Google Analytics تلقائياً عند إضافة المعرّف
+        if (PIXEL_CONFIG.gaMeasurementId) {
+            const gaScript = document.createElement('script');
+            gaScript.async = true;
+            gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${PIXEL_CONFIG.gaMeasurementId}`;
+            document.head.appendChild(gaScript);
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            window.gtag = gtag;
+            gtag('js', new Date());
+            gtag('config', PIXEL_CONFIG.gaMeasurementId);
+        }
+
+        // تحميل TikTok Pixel تلقائياً عند إضافة المعرّف
+        if (PIXEL_CONFIG.tiktokPixelId) {
+            !function (w, d, t) {
+                w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];
+                ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];
+                ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};
+                for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);
+                ttq.load=function(e){var i="https://analytics.tiktok.com/i18n/pixel/events.js";var o=d.createElement("script");o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+                ttq.load(PIXEL_CONFIG.tiktokPixelId);
+                ttq.page();
+            }(window, document, 'ttq');
+        }
+
+        // تحميل Snapchat Pixel تلقائياً عند إضافة المعرّف
+        if (PIXEL_CONFIG.snapPixelId) {
+            (function(e,t,n){if(e.snaptr)return;var a=e.snaptr=function(){a.handleRequest?a.handleRequest.apply(a,arguments):a.queue.push(arguments)};a.queue=[];var s='script';var r=t.createElement(s);r.async=!0;r.src=n;var u=t.getElementsByTagName(s)[0];u.parentNode.insertBefore(r,u);})(window,document,'https://sc-static.net/scevent.min.js');
+            snaptr('init', PIXEL_CONFIG.snapPixelId);
+            snaptr('track', 'PAGE_VIEW');
+        }
+
+        // دالة موحدة لتتبع عملية الشراء في جميع البيكسلات تلقائياً
+        function trackPurchaseEvent(orderId, totalAmount) {
+            try {
+                if (typeof gtag === 'function' && PIXEL_CONFIG.gaMeasurementId) {
+                    gtag('event', 'purchase', {
+                        transaction_id: orderId,
+                        value: Number(totalAmount),
+                        currency: 'SAR'
+                    });
+                }
+                if (typeof ttq !== 'undefined' && PIXEL_CONFIG.tiktokPixelId) {
+                    ttq.track('CompletePayment', {
+                        content_id: orderId,
+                        value: Number(totalAmount),
+                        currency: 'SAR'
+                    });
+                }
+                if (typeof snaptr === 'function' && PIXEL_CONFIG.snapPixelId) {
+                    snaptr('track', 'PURCHASE', {
+                        transaction_id: orderId,
+                        price: Number(totalAmount),
+                        currency: 'SAR'
+                    });
+                }
+            } catch (err) {
+                console.warn('Pixel tracking warning:', err);
+            }
+        }
+    </script>
+    <!-- إعدادات Tailwind المخصصة للألوان والخطوط -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#09090f',
+                        darkCard: '#12131f',
+                        darkBorder: '#1f2136',
+                        brandPurple: '#7c3aed',
+                        brandBlue: '#2563eb',
+                        brandGold: '#f59e0b',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير ليتناسب مع الوضع الليلي */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272942;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #7c3aed;
+        }
+        /* تأثير التوهج للبطاقات */
+        .card-glow:hover {
+            box-shadow: 0 10px 30px -10px rgba(124, 58, 237, 0.35);
+        }
+        /* إخفاء شريط التمرير الأفقي للفئات مع إبقاء إمكانية التمرير */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 font-sans antialiased selection:bg-brandPurple selection:text-white overflow-x-hidden">
+
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 pointer-events-none flex items-center gap-3 bg-darkCard border border-brandPurple/50 text-white px-5 py-3.5 rounded-2xl shadow-2xl shadow-brandPurple/20 translate-y-24 opacity-0">
+        <div id="toast-icon" class="w-8 h-8 rounded-full bg-brandPurple/20 text-brandPurple flex items-center justify-center shrink-0">
+            <i data-lucide="check-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+            <h4 id="toast-title" class="font-bold text-sm">تمت الإضافة للسلة</h4>
+            <p id="toast-message" class="text-xs text-gray-400">تم إضافة المنتج إلى سلة التسوق</p>
+        </div>
+    </div>
+
+    <!-- شريط التنقل العلوي (Navbar) -->
+    <header class="sticky top-0 z-40 bg-darkBg/85 backdrop-blur-xl border-b border-darkBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-4">
+                
+                <!-- الشعار (Logo) -->
+                <a href="#" onclick="handleLogoClick(event)" class="flex items-center gap-3 shrink-0 group select-none">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-brandPurple via-brandBlue to-brandGold p-0.5 shadow-lg shadow-brandPurple/25 group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-darkBg rounded-[14px] flex items-center justify-center">
+                            <i data-lucide="credit-card" class="w-6 h-6 text-brandGold"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-xl sm:text-2xl font-black bg-gradient-to-r from-white via-purple-200 to-brandGold bg-clip-text text-transparent block leading-none">كارد ستور</span>
+                        <span class="text-[11px] text-gray-400 font-medium tracking-wider">CARDSTORE DIGITAL</span>
+                    </div>
+                </a>
+
+                <!-- شريط البحث (سطح المكتب) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-input-desktop" oninput="handleSearch(this.value)" placeholder="ابحث عن بطاقة (بلايستيشن، ببجي، نتفليكس...)" class="w-full bg-darkCard border border-darkBorder focus:border-brandPurple rounded-2xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-brandPurple/20 transition-all">
+                    </div>
+                </div>
+
+                <!-- أزرار التحكم (طلباتي السابقة + سلة التسوق للعملاء) -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <button onclick="openMyOrdersModal()" class="p-2.5 sm:px-4 sm:py-2.5 rounded-2xl bg-darkCard hover:bg-darkBorder border border-darkBorder text-gray-200 font-bold text-sm transition-all flex items-center gap-2" title="استعلام عن طلباتي السابقة">
+                        <i data-lucide="package-search" class="w-5 h-5 text-brandGold"></i>
+                        <span class="hidden sm:inline">طلباتي</span>
+                    </button>
+                    <button onclick="toggleCart()" class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-2xl bg-gradient-to-r from-brandPurple to-brandBlue hover:from-purple-600 hover:to-blue-600 text-white font-bold text-sm shadow-lg shadow-brandPurple/25 transition-all flex items-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        <span class="hidden sm:inline">السلة</span>
+                        <span id="cart-badge" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-brandGold text-darkBg text-xs font-black flex items-center justify-center">0</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- شريط البحث (الجوال) -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="search-input-mobile" oninput="handleSearch(this.value)" placeholder="ابحث عن بطاقة رقمية..." class="w-full bg-darkCard border border-darkBorder focus:border-brandPurple rounded-xl pr-10 pl-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- قسم البانر الرئيسي (Hero Section) -->
+    <section class="relative overflow-hidden border-b border-darkBorder bg-gradient-to-b from-brandPurple/10 via-darkBg to-darkBg py-12 sm:py-16">
+        <div class="absolute top-0 right-1/4 w-96 h-96 bg-brandPurple/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-brandBlue/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- النصوص والأزرار -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brandPurple/15 border border-brandPurple/30 text-purple-300 text-xs font-bold">
+                        <i data-lucide="zap" class="w-4 h-4 text-brandGold"></i>
+                        <span>تسليم فوري للأكواد الرقمية 24/7 بدون انتظار</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                        اشحن ألعابك واشتراكاتك المفضلة <span class="bg-gradient-to-r from-brandGold via-amber-300 to-brandPurple bg-clip-text text-transparent">بضغطة زر واحدة</span>
+                    </h1>
+
+                    <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        أكبر تشكيلة من بطاقات بلايستيشن، شدات ببجي، نتفليكس، شاهد VIP، آيتونز، وشحن الاتصالات بأسعار منافسة وتسليم تلقائي فوري.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <a href="#products-section" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-brandPurple to-brandBlue hover:from-purple-600 hover:to-blue-600 text-white font-bold text-sm sm:text-base shadow-xl shadow-brandPurple/25 transition-all flex items-center gap-2">
+                            <span>تصفح البطاقات الآن</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <button id="hero-promo-btn" type="button" onclick="copyActiveHeroCoupon()" class="px-5 py-3.5 rounded-2xl bg-darkCard hover:bg-darkBorder border border-brandGold/40 text-brandGold font-bold text-sm transition-all flex items-center gap-2">
+                            <i data-lucide="ticket" class="w-4 h-4"></i>
+                            <span id="hero-promo-text">خصم 10%: <span class="font-mono">SAVE10</span></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بطاقات بصرية عائمة (Hero Visual Cards) -->
+                <div class="lg:col-span-5 relative hidden sm:block">
+                    <div class="relative w-full h-80 flex items-center justify-center">
+                        <!-- بطاقة خلفية 1 -->
+                        <div class="absolute right-4 top-2 w-64 h-40 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-900 p-5 border border-white/15 shadow-2xl transform rotate-6 opacity-80">
+                            <div class="flex justify-between items-start">
+                                <span class="font-black text-white text-lg">PlayStation</span>
+                                <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">SA / US</span>
+                            </div>
+                            <div class="mt-12 flex justify-between items-end">
+                                <span class="text-2xl font-black text-white">$50</span>
+                                <i data-lucide="gamepad-2" class="w-8 h-8 text-white/50"></i>
+                            </div>
+                        </div>
+                        
+                        <!-- بطاقة خلفية 2 -->
+                        <div class="absolute left-4 bottom-2 w-64 h-40 rounded-3xl bg-gradient-to-br from-red-600 to-rose-950 p-5 border border-white/15 shadow-2xl transform -rotate-6 opacity-85">
+                            <div class="flex justify-between items-start">
+                                <span class="font-black text-white text-lg">NETFLIX</span>
+                                <span class="text-xs bg-white/20 px-2 py-0.5 rounded-full">VIP 4K</span>
+                            </div>
+                            <div class="mt-12 flex justify-between items-end">
+                                <span class="text-2xl font-black text-white">100 SAR</span>
+                                <i data-lucide="tv" class="w-8 h-8 text-white/50"></i>
+                            </div>
+                        </div>
+
+                        <!-- البطاقة الرئيسية الأمامية -->
+                        <div class="relative z-10 w-72 h-44 rounded-3xl bg-gradient-to-tr from-darkCard via-purple-950 to-brandPurple p-6 border border-brandGold/40 shadow-2xl shadow-brandPurple/40 animate-float">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <div class="w-8 h-8 rounded-full bg-brandGold/20 flex items-center justify-center text-brandGold">
+                                        <i data-lucide="crown" class="w-4 h-4"></i>
+                                    </div>
+                                    <span class="font-bold text-white">كارد ستور VIP</span>
+                                </div>
+                                <span class="text-xs font-bold text-brandGold bg-brandGold/10 px-2.5 py-1 rounded-full border border-brandGold/30">تسليم فوري</span>
+                            </div>
+                            <div class="my-4">
+                                <p class="text-xs text-gray-300">كود رقمي مشفر وآمن</p>
+                                <p class="font-mono text-sm text-brandGold tracking-widest mt-1">XXXX - XXXX - 2026</p>
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-gray-300 border-t border-white/10 pt-2">
+                                <span>مدى • Apple Pay • STC Pay</span>
+                                <span class="text-green-400 font-bold flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-400 animate-ping"></span> متوفر</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الرئيسي للمنتجات (Products & Categories Section) -->
+    <main id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- عنوان القسم وشريط تصفية الفئات -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white flex items-center gap-2.5">
+                    <span class="w-2 h-8 rounded-full bg-gradient-to-b from-brandPurple to-brandGold"></span>
+                    <span>تصفح البطاقات الرقمية</span>
+                </h2>
+                <p class="text-gray-400 text-sm mt-1">اختر البطاقة والفئة السعرية المناسبة لك واستلم الكود فوراً</p>
+            </div>
+
+            <!-- أزرار الفئات (Categories Tabs) -->
+            <div id="category-tabs" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-2 md:pb-0">
+                <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-brandPurple to-brandBlue text-white shadow-lg shadow-brandPurple/25">
+                    الكل
+                </button>
+                <button onclick="filterCategory('games')" data-cat="games" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                    <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                    <span>بطاقات الألعاب</span>
+                </button>
+                <button onclick="filterCategory('streaming')" data-cat="streaming" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                    <i data-lucide="tv" class="w-4 h-4"></i>
+                    <span>اشتراكات البث</span>
+                </button>
+                <button onclick="filterCategory('stores')" data-cat="stores" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                    <span>بطاقات المتاجر</span>
+                </button>
+                <button onclick="filterCategory('telecom')" data-cat="telecom" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                    <i data-lucide="smartphone" class="w-4 h-4"></i>
+                    <span>الاتصالات والإنترنت</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden text-center py-20 bg-darkCard/50 rounded-3xl border border-darkBorder">
+            <div class="w-16 h-16 rounded-2xl bg-darkBorder text-gray-400 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-xl font-bold text-white">لم يتم العثور على بطاقات مطابقة!</h3>
+            <p class="text-gray-400 text-sm mt-2">جرب البحث بكلمة أخرى أو تصفح جميع الفئات المتاحة.</p>
+            <button onclick="resetFilters()" class="mt-5 px-6 py-2.5 rounded-xl bg-brandPurple text-white text-sm font-bold hover:bg-purple-600 transition-colors">
+                عرض جميع البطاقات
+            </button>
+        </div>
+
+        <!-- شبكة عرض البطاقات الرقمية (Products Grid) -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- يتم توليد البطاقات تلقائياً عبر JavaScript -->
+        </div>
+
+    </main>
+
+    <!-- قسم "لماذا تختارنا؟" (Features Section) -->
+    <section id="features-section" class="border-t border-darkBorder bg-darkCard/40 py-16 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-brandGold font-bold text-sm tracking-wider">تجربة تسوق استثنائية</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">لماذا يثق بنا آلاف اللاعبين والمستخدمين؟</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- ميزة 1 -->
+                <div class="p-6 rounded-3xl bg-darkCard border border-darkBorder hover:border-brandPurple/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-brandPurple/15 text-brandPurple flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="zap" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">تسليم فوري خلال ثوانٍ</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">نظام آلي بالكامل يرسل لك الكود الرقمي مباشرة على الشاشة والبريد الإلكتروني فور إتمام عملية الدفع.</p>
+                </div>
+
+                <!-- ميزة 2 -->
+                <div class="p-6 rounded-3xl bg-darkCard border border-darkBorder hover:border-brandBlue/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-brandBlue/15 text-brandBlue flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="shield-check" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">دفع آمن وموثوق 100%</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">ندعم أشهر وسائل الدفع المحلية والعالمية (مدى، Apple Pay، فيزا، STC Pay) بتشفير كامل لبياناتك.</p>
+                </div>
+
+                <!-- ميزة 3 -->
+                <div class="p-6 rounded-3xl bg-darkCard border border-darkBorder hover:border-brandGold/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-brandGold/15 text-brandGold flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="headset" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">دعم فني متواصل 24/7</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">فريق خدمة عملاء متخصص جاهز للرد على استفساراتك ومساعدتك في تفعيل بطاقاتك في أي وقت.</p>
+                </div>
+
+                <!-- ميزة 4 -->
+                <div class="p-6 rounded-3xl bg-darkCard border border-darkBorder hover:border-emerald-500/50 transition-all group">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+                        <i data-lucide="badge-percent" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">أسعار منافسة وعروض حصرية</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">نقدم أفضل الأسعار في السوق مع كوبونات خصم مستمرة ومكافآت ولاء لعملائنا المميزين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-darkBg border-t border-darkBorder pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-darkBorder">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brandPurple to-brandGold p-0.5">
+                            <div class="w-full h-full bg-darkBg rounded-[10px] flex items-center justify-center">
+                                <i data-lucide="credit-card" class="w-5 h-5 text-brandGold"></i>
+                            </div>
+                        </div>
+                        <span class="text-xl font-black text-white">كارد ستور - CardStore</span>
+                    </div>
+                    <p class="text-gray-400 text-sm max-w-md leading-relaxed">
+                        وجهتك الأولى والموثوقة لشراء البطاقات الرقمية وبطاقات الشحن والاشتراكات الترفيهية في المملكة العربية السعودية والوطن العربي.
+                    </p>
+                    <div id="footer-commercial-badge" class="hidden inline-flex items-center gap-2.5 px-3.5 py-2 rounded-xl bg-darkCard border border-brandGold/30 text-xs">
+                        <i data-lucide="badge-check" class="w-4 h-4 text-brandGold shrink-0"></i>
+                        <span class="text-gray-300">موثّق رسمياً • <strong id="footer-commercial-text" class="text-brandGold font-mono"></strong></span>
+                    </div>
+                    <div class="pt-1 flex flex-wrap items-center gap-2.5">
+                        <button type="button" onclick="openSupportWhatsApp()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 text-xs font-bold transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>التواصل واتساب</span>
+                        </button>
+                        <button type="button" onclick="openMyOrdersModal()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-darkCard hover:bg-darkBorder border border-darkBorder text-gray-300 text-xs font-bold transition-all">
+                            <i data-lucide="package-search" class="w-4 h-4 text-brandGold"></i>
+                            <span>استعلام عن طلباتي السابقة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li><a href="#products-section" onclick="filterCategory('games')" class="hover:text-brandGold transition-colors">بطاقات الألعاب</a></li>
+                        <li><a href="#products-section" onclick="filterCategory('streaming')" class="hover:text-brandGold transition-colors">اشتراكات البث والترفيه</a></li>
+                        <li><a href="#products-section" onclick="filterCategory('stores')" class="hover:text-brandGold transition-colors">بطاقات المتاجر والتطبيقات</a></li>
+                        <li><a href="#products-section" onclick="filterCategory('telecom')" class="hover:text-brandGold transition-colors">شحن الاتصالات والبيانات</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">وسائل الدفع المدعومة</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-darkBorder text-xs font-bold text-gray-300">مدى mada</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-darkBorder text-xs font-bold text-gray-300">Apple Pay</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-darkBorder text-xs font-bold text-gray-300">VISA</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-darkBorder text-xs font-bold text-gray-300">Mastercard</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-darkCard border border-darkBorder text-xs font-bold text-purple-400">STC Pay</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-black text-emerald-300">tabby تابي</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-xs font-black text-amber-300">tamara تمارا</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 كارد ستور (CardStore). جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-4">
+                    <button type="button" onclick="openLegalModal('terms')" class="hover:text-brandGold transition-colors">الشروط والأحكام</button>
+                    <span>•</span>
+                    <button type="button" onclick="openLegalModal('privacy')" class="hover:text-brandGold transition-colors">سياسة الخصوصية</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة الشروط والأحكام وسياسة الخصوصية (Legal Info Modal) -->
+    <!-- ===================================================================== -->
+    <div id="legal-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-darkCard border border-darkBorder rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl my-auto">
+            <div class="p-5 border-b border-darkBorder flex items-center justify-between bg-darkBg/60">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brandPurple/20 text-brandPurple flex items-center justify-center">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <h3 id="legal-modal-title" class="font-bold text-lg text-white">الشروط والأحكام</h3>
+                </div>
+                <button type="button" onclick="closeLegalModal()" class="p-2 rounded-xl bg-darkBorder/50 hover:bg-darkBorder text-gray-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="legal-modal-content" class="p-6 max-h-[65vh] overflow-y-auto space-y-4 text-sm text-gray-300 leading-relaxed">
+                <!-- يتم ملؤه ديناميكياً حسب الاختيار -->
+            </div>
+
+            <div class="p-4 border-t border-darkBorder bg-darkBg/60 flex justify-end">
+                <button type="button" onclick="closeLegalModal()" class="px-6 py-2.5 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-sm font-bold transition-colors">
+                    فهمت ذلك
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- سلة التسوق الجانبية التفاعلية (Slide-over Cart Drawer) -->
+    <!-- ===================================================================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 hidden"></div>
+    
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full sm:w-[440px] bg-darkCard border-r border-darkBorder z-50 transform transition-transform duration-300 flex flex-col shadow-2xl -translate-x-full">
+        <!-- رأس السلة -->
+        <div class="p-5 border-b border-darkBorder flex items-center justify-between bg-darkBg/50">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brandPurple/20 text-brandPurple flex items-center justify-center">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-white">سلة التسوق</h3>
+                    <p class="text-xs text-gray-400" id="cart-items-count-text">0 منتجات في السلة</p>
+                </div>
+            </div>
+            <button onclick="toggleCart()" class="p-2 rounded-xl bg-darkBorder/50 hover:bg-darkBorder text-gray-400 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- محتوى السلة (قائمة المنتجات) -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+            <!-- يتم توليد محتوى السلة عبر JavaScript -->
+        </div>
+
+        <!-- تذييل السلة (كود الخصم والإجمالي وزر إتمام الطلب) -->
+        <div id="cart-footer" class="p-5 border-t border-darkBorder bg-darkBg/80 space-y-4 hidden">
+            <!-- حقل كود الخصم -->
+            <div>
+                <label id="cart-promo-hint" class="block text-xs text-gray-400 mb-1.5">هل لديك كود خصم؟ (جرب: <span class="text-brandGold font-mono">SAVE10</span>)</label>
+                <div class="flex gap-2">
+                    <input type="text" id="promo-code-input" placeholder="أدخل كود الخصم..." class="flex-1 bg-darkCard border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2 text-sm text-white uppercase font-mono focus:outline-none">
+                    <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-darkBorder hover:bg-brandPurple text-white text-sm font-bold transition-colors">
+                        تطبيق
+                    </button>
+                </div>
+                <p id="promo-feedback" class="text-xs mt-1.5 hidden"></p>
+            </div>
+
+            <!-- تفاصيل الحساب -->
+            <div class="space-y-2 text-sm border-t border-darkBorder pt-3">
+                <div class="flex justify-between text-gray-400">
+                    <span>المجموع الفرعي</span>
+                    <span id="cart-subtotal">0.00 ر.س</span>
+                </div>
+                <div id="discount-row" class="flex justify-between text-emerald-400 hidden">
+                    <span id="discount-label-text">الخصم (10%)</span>
+                    <span id="cart-discount">- 0.00 ر.س</span>
+                </div>
+                <div class="flex justify-between text-base font-black text-white pt-2 border-t border-darkBorder/50">
+                    <span>الإجمالي النهائي</span>
+                    <span id="cart-total" class="text-brandGold text-lg">0.00 ر.س</span>
+                </div>
+            </div>
+
+            <!-- زر الانتقال للدفع -->
+            <div class="space-y-2.5">
+                <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-brandPurple to-brandBlue hover:from-purple-600 hover:to-blue-600 text-white font-bold text-base shadow-lg shadow-brandPurple/25 transition-all flex items-center justify-center gap-2">
+                    <span>إتمام الطلب والدفع الفوري</span>
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <button onclick="checkoutViaWhatsApp()" class="w-full py-3 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-400 font-bold text-sm transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>طلب سريع عبر واتساب التاجر</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة إتمام الطلب والدفع (Checkout Modal) -->
+    <!-- ===================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 items-center justify-center p-4 overflow-y-auto hidden">
+        <div class="bg-darkCard border border-darkBorder rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl my-auto">
+            
+            <!-- رأس النافذة -->
+            <div class="p-5 border-b border-darkBorder flex items-center justify-between bg-darkBg/60">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shield-check" class="w-6 h-6 text-brandGold"></i>
+                    <h3 class="font-bold text-lg text-white">إتمام الطلب والاستلام الفوري</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-darkBorder/50 hover:bg-darkBorder text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- نموذج الدفع -->
+            <form id="checkout-form" onsubmit="processPayment(event)" class="p-6 space-y-5">
+                
+                <!-- بيانات الاستلام -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-brandGold flex items-center gap-1.5">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        <span>بيانات استلام الأكواد الرقمية</span>
+                    </h4>
+                    
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">البريد الإلكتروني <span class="text-red-400">*</span></label>
+                        <input type="email" id="customer-email" required placeholder="example@domain.com" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" dir="ltr">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">رقم الجوال (واتساب لإرسال نسخة من الكود) <span class="text-red-400">*</span></label>
+                        <input type="tel" id="customer-phone" required placeholder="05XXXXXXXX" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" dir="ltr">
+                    </div>
+                </div>
+
+                <!-- اختيار وسيلة الدفع -->
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-brandGold flex items-center gap-1.5">
+                        <i data-lucide="wallet" class="w-4 h-4"></i>
+                        <span>اختر وسيلة الدفع المناسبة</span>
+                    </h4>
+
+                    <div class="grid grid-cols-2 gap-3" id="payment-methods">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="mada" onchange="handlePaymentMethodChange()" class="peer sr-only" checked>
+                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-brandPurple peer-checked:bg-brandPurple/10 flex items-center justify-between transition-all">
+                                <span class="font-bold text-sm text-white">مدى (mada)</span>
+                                <span class="text-xs font-black text-blue-400">mada</span>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="applepay" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-brandPurple peer-checked:bg-brandPurple/10 flex items-center justify-between transition-all">
+                                <span class="font-bold text-sm text-white">Apple Pay</span>
+                                <i data-lucide="smartphone" class="w-4 h-4 text-gray-300"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="card" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-brandPurple peer-checked:bg-brandPurple/10 flex items-center justify-between transition-all">
+                                <span class="font-bold text-sm text-white">فيزا / ماستركارد</span>
+                                <i data-lucide="credit-card" class="w-4 h-4 text-brandGold"></i>
+                            </div>
+                        </label>
+
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="stcpay" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-brandPurple peer-checked:bg-brandPurple/10 flex items-center justify-between transition-all">
+                                <span class="font-bold text-sm text-white">STC Pay</span>
+                                <span class="text-xs font-black text-purple-400">STC</span>
+                            </div>
+                        </label>
+
+                        <!-- خيار تابي (متاح من 200 ريال وما فوق) -->
+                        <label id="tabby-option-label" class="opacity-50 cursor-not-allowed">
+                            <input type="radio" name="payment" id="payment-tabby" value="tabby" onchange="handlePaymentMethodChange()" class="peer sr-only" disabled>
+                            <div id="tabby-option-box" class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 flex flex-col justify-between transition-all h-full">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-sm text-white">تابي (4 دفعات)</span>
+                                    <span class="text-xs font-black px-2 py-0.5 rounded bg-emerald-400 text-darkBg">tabby</span>
+                                </div>
+                                <span id="tabby-subtext" class="text-[11px] text-gray-500 mt-1.5">متاح للطلبات من 200 ر.س وأكثر</span>
+                            </div>
+                        </label>
+
+                        <!-- خيار تمارا (متاح من 200 ريال وما فوق) -->
+                        <label id="tamara-option-label" class="opacity-50 cursor-not-allowed">
+                            <input type="radio" name="payment" id="payment-tamara" value="tamara" onchange="handlePaymentMethodChange()" class="peer sr-only" disabled>
+                            <div id="tamara-option-box" class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-amber-400 peer-checked:bg-amber-500/10 flex flex-col justify-between transition-all h-full">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-sm text-white">تمارا (4 دفعات)</span>
+                                    <span class="text-xs font-black px-2 py-0.5 rounded bg-gradient-to-r from-amber-300 to-rose-300 text-darkBg">tamara</span>
+                                </div>
+                                <span id="tamara-subtext" class="text-[11px] text-gray-500 mt-1.5">متاح للطلبات من 200 ر.س وأكثر</span>
+                            </div>
+                        </label>
+
+                        <!-- خيار التحويل البنكي المباشر -->
+                        <label class="cursor-pointer col-span-2">
+                            <input type="radio" name="payment" id="payment-bank" value="bank" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-brandGold peer-checked:bg-brandGold/10 flex items-center justify-between transition-all">
+                                <div class="flex items-center gap-2">
+                                    <i data-lucide="landmark" class="w-4 h-4 text-brandGold"></i>
+                                    <span class="font-bold text-sm text-white">التحويل البنكي المباشر (الراجحي / البنوك المحلية)</span>
+                                </div>
+                                <span class="text-[11px] font-bold text-brandGold">بدون رسوم</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- صندوق تفاصيل التحويل البنكي (يظهر عند اختيار التحويل البنكي) -->
+                    <div id="bank-transfer-details" class="hidden p-4 rounded-2xl bg-darkBg border border-brandGold/40 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between text-brandGold font-bold">
+                            <span>بيانات التحويل البنكي:</span>
+                            <span id="checkout-bank-name">مصرف الراجحي</span>
+                        </div>
+                        <div class="flex items-center justify-between text-gray-300">
+                            <span>اسم المستفيد:</span>
+                            <strong id="checkout-bank-owner" class="text-white">متجر كارد ستور</strong>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 bg-darkCard p-2.5 rounded-xl border border-darkBorder">
+                            <span class="text-gray-400">الآيبان:</span>
+                            <code id="checkout-bank-iban" class="font-mono text-white font-bold select-all" dir="ltr">SA0000000000000000000000</code>
+                            <button type="button" onclick="copyBankIban()" class="px-2.5 py-1 rounded-lg bg-brandPurple text-white font-bold hover:bg-purple-600 shrink-0">نسخ</button>
+                        </div>
+                        <p class="text-[11px] text-gray-400 leading-relaxed">
+                            بعد إتمام التحويل، اضغط على الزر بالأسفل ليتم فتح الواتساب وإرسال تفاصيل طلبك مع صورة الإيصال لتفعيل الأكواد فوراً.
+                        </p>
+                    </div>
+
+                    <!-- حاوية نموذج الدفع الحقيقي من بوابة ميسر (Moyasar Payment Form) -->
+                    <div id="moyasar-form-wrapper" class="hidden p-4 rounded-2xl bg-white text-gray-900 border border-brandPurple/40 space-y-3">
+                        <div class="flex items-center justify-between border-b border-gray-200 pb-2">
+                            <span class="text-xs font-bold text-gray-700">بوابة الدفع الآمنة (ميسر - Moyasar)</span>
+                            <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                                مشفر وآمن
+                            </span>
+                        </div>
+                        <div class="mysr-form"></div>
+                    </div>
+                </div>
+
+                <!-- ملخص المبلغ -->
+                <div class="p-4 rounded-2xl bg-darkBg border border-darkBorder flex items-center justify-between">
+                    <span class="text-sm text-gray-400">المبلغ الإجمالي المستحق:</span>
+                    <span id="checkout-final-amount" class="text-xl font-black text-brandGold">0.00 ر.س</span>
+                </div>
+
+                <!-- زر الدفع -->
+                <button type="submit" id="pay-submit-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-base shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="lock" class="w-4 h-4"></i>
+                    <span>تأكيد الدفع واستلام الأكواد فوراً</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة نجاح الدفع وتسليم الأكواد الرقمية (Order Success & Codes Modal) -->
+    <!-- ===================================================================== -->
+    <div id="success-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-darkCard border border-emerald-500/40 rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl shadow-emerald-500/10 my-auto">
+            
+            <!-- رأس التهنئة -->
+            <div class="p-6 bg-gradient-to-b from-emerald-500/20 to-transparent text-center border-b border-darkBorder">
+                <div class="w-16 h-16 rounded-full bg-emerald-500/20 border-2 border-emerald-500 text-emerald-400 flex items-center justify-center mx-auto mb-3 animate-bounce">
+                    <i data-lucide="check" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-black text-white">تم الدفع بنجاح! 🎉</h3>
+                <p class="text-sm text-gray-300 mt-1">تم إصدار بطاقاتك الرقمية بنجاح وإرسال نسخة إلى بريدك الإلكتروني.</p>
+                <div class="inline-block mt-2 px-3 py-1 rounded-full bg-darkBg border border-darkBorder text-xs text-gray-400">
+                    رقم الطلب: <span id="order-number" class="font-mono text-brandGold font-bold">#CS-84920</span>
+                </div>
+            </div>
+
+            <!-- قائمة الأكواد الرقمية المُولّدة -->
+            <div class="p-6 max-h-[55vh] overflow-y-auto space-y-4" id="delivered-codes-container">
+                <!-- يتم توليد الأكواد هنا ديناميكياً -->
+            </div>
+
+            <!-- تذييل النافذة -->
+            <div class="p-5 border-t border-darkBorder bg-darkBg/60 flex justify-between items-center gap-4">
+                <p class="text-xs text-gray-400">يرجى حفظ الأكواد في مكان آمن قبل إغلاق النافذة.</p>
+                <button onclick="closeSuccessModal()" class="px-6 py-2.5 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-sm font-bold transition-colors shrink-0">
+                    متابعة التسوق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تسجيل الدخول للوحة التحكم (Admin Login Modal) -->
+    <!-- ===================================================================== -->
+    <div id="admin-auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="bg-darkCard border border-darkBorder rounded-3xl w-full max-w-sm p-6 space-y-5 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-brandGold/15 text-brandGold flex items-center justify-center">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base text-white">دخول لوحة تحكم التاجر</h3>
+                        <p class="text-[11px] text-gray-400">دخول آمن عبر Firebase Authentication</p>
+                    </div>
+                </div>
+                <button onclick="closeAdminAuth()" class="p-1.5 rounded-lg bg-darkBg text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">البريد الإلكتروني للمشرف</label>
+                    <input type="email" id="admin-email-input" required placeholder="admin@example.com" dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandGold rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-1">كلمة المرور</label>
+                    <input type="password" id="admin-password-input" required placeholder="••••••••" dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandGold rounded-xl px-4 py-2.5 text-sm text-white text-center font-mono tracking-widest focus:outline-none">
+                    <p id="admin-auth-error" class="text-xs text-red-400 mt-1.5 hidden text-center">البريد الإلكتروني أو كلمة المرور غير صحيحة!</p>
+                </div>
+                <button type="submit" id="admin-login-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-brandGold to-amber-600 text-darkBg font-black text-sm hover:opacity-95 transition-opacity">
+                    دخول إلى الإدارة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- لوحة تحكم التاجر المتكاملة (Admin Dashboard Modal) -->
+    <!-- ===================================================================== -->
+    <div id="admin-dashboard-modal" class="fixed inset-0 bg-darkBg z-50 hidden flex-col overflow-hidden">
+        <!-- الشريط العلوي للوحة التحكم -->
+        <div class="bg-darkCard border-b border-darkBorder px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-brandGold/20 text-brandGold flex items-center justify-center">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="text-lg sm:text-xl font-black text-white">لوحة إدارة متجر كارد ستور</h2>
+                    <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                        <p class="text-xs text-gray-400">إدارة البطاقات، مخزون الأكواد الحقيقية، والطلبات</p>
+                        <span id="firebase-sync-badge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"><span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>متصل ومزامن لحظياً مع Firebase</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <button onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-darkBg hover:bg-darkBorder border border-darkBorder text-xs font-bold text-gray-200 flex items-center gap-1.5">
+                    <i data-lucide="download" class="w-4 h-4 text-emerald-400"></i>
+                    <span>تصدير نسخة</span>
+                </button>
+                <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-darkBg hover:bg-darkBorder border border-darkBorder text-xs font-bold text-gray-200 flex items-center gap-1.5">
+                    <i data-lucide="upload" class="w-4 h-4 text-brandBlue"></i>
+                    <span>استيراد</span>
+                    <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden">
+                </label>
+                <button onclick="closeAdminDashboard()" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold flex items-center gap-1.5">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>عودة للمتجر</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- شريط تبويبات لوحة التحكم -->
+        <div class="bg-darkCard/50 border-b border-darkBorder px-4 sm:px-8 flex items-center gap-2 overflow-x-auto no-scrollbar">
+            <button onclick="switchAdminTab('products')" data-admintab="products" class="admin-tab-btn active py-3.5 px-4 text-sm font-bold border-b-2 border-brandGold text-brandGold flex items-center gap-2 shrink-0">
+                <i data-lucide="credit-card" class="w-4 h-4"></i>
+                <span>إدارة المنتجات والبطاقات</span>
+            </button>
+            <button onclick="switchAdminTab('inventory')" data-admintab="inventory" class="admin-tab-btn py-3.5 px-4 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                <i data-lucide="key" class="w-4 h-4"></i>
+                <span>مخزون الأكواد الرقمية</span>
+            </button>
+            <button onclick="switchAdminTab('orders')" data-admintab="orders" class="admin-tab-btn py-3.5 px-4 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                <i data-lucide="receipt" class="w-4 h-4"></i>
+                <span>سجل الطلبات</span>
+                <span id="admin-orders-badge" class="px-2 py-0.5 rounded-full bg-brandPurple/20 text-purple-300 text-xs">0</span>
+            </button>
+            <button onclick="switchAdminTab('coupons')" data-admintab="coupons" class="admin-tab-btn py-3.5 px-4 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                <i data-lucide="ticket" class="w-4 h-4"></i>
+                <span>كوبونات الخصم</span>
+            </button>
+            <button onclick="switchAdminTab('settings')" data-admintab="settings" class="admin-tab-btn py-3.5 px-4 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0">
+                <i data-lucide="settings" class="w-4 h-4"></i>
+                <span>الإعدادات والأمان</span>
+            </button>
+        </div>
+
+        <!-- محتوى لوحة التحكم القابل للتمرير -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-8 max-w-7xl w-full mx-auto">
+
+            <!-- 1. تبويب إدارة المنتجات -->
+            <div id="admin-tab-products" class="admin-tab-content grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- نموذج إضافة / تعديل بطاقة -->
+                <div class="lg:col-span-5">
+                    <form id="admin-product-form" onsubmit="saveProductFromAdmin(event)" class="bg-darkCard border border-darkBorder rounded-3xl p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-darkBorder pb-3">
+                            <h3 id="product-form-title" class="font-bold text-base text-white flex items-center gap-2">
+                                <i data-lucide="plus-circle" class="w-5 h-5 text-brandGold"></i>
+                                <span>إضافة بطاقة رقمية جديدة</span>
+                            </h3>
+                            <button type="button" id="cancel-edit-btn" onclick="resetProductForm()" class="hidden text-xs text-red-400 hover:underline">إلغاء التعديل</button>
+                        </div>
+
+                        <input type="hidden" id="edit-product-id">
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">اسم البطاقة <span class="text-red-400">*</span></label>
+                            <input type="text" id="prod-name" required placeholder="مثال: بطاقة ستيم أمريكي" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">القسم</label>
+                                <select id="prod-category" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
+                                    <option value="games">بطاقات الألعاب</option>
+                                    <option value="streaming">اشتراكات البث</option>
+                                    <option value="stores">بطاقات المتاجر</option>
+                                    <option value="telecom">الاتصالات والإنترنت</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">المنطقة / الحساب</label>
+                                <input type="text" id="prod-region" required placeholder="مثال: أمريكي 🇺🇸" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">النص المختصر على البطاقة</label>
+                                <input type="text" id="prod-brand" required placeholder="مثال: STEAM US" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">لون تصميم البطاقة</label>
+                                <select id="prod-gradient" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                                    <option value="from-blue-600 via-blue-800 to-indigo-950">أزرق ملكي</option>
+                                    <option value="from-purple-700 via-purple-900 to-indigo-950">بنفسجي فاخر</option>
+                                    <option value="from-emerald-600 via-teal-800 to-slate-950">أخضر زمردي</option>
+                                    <option value="from-red-600 via-red-900 to-neutral-950">أحمر ناري</option>
+                                    <option value="from-amber-600 via-orange-800 to-stone-900">ذهبي برتقالي</option>
+                                    <option value="from-slate-600 via-zinc-800 to-neutral-950">رمادي داكن</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">وصف البطاقة</label>
+                            <textarea id="prod-desc" rows="2" required placeholder="وصف مختصر يوضح طريقة الاستخدام..." class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">خطوات تفعيل الكود (تظهر للعميل عند الضغط على "طريقة التفعيل")</label>
+                            <textarea id="prod-redeem" rows="2" placeholder="مثال: 1. ادخل إلى المتجر الرسمي 2. اختر استرداد الرمز 3. أدخل الكود واضغط تأكيد" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none"></textarea>
+                        </div>
+
+                        <!-- الفئات السعرية -->
+                        <div class="space-y-2 pt-2 border-t border-darkBorder">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-bold text-brandGold">الفئات السعرية المتاحة</label>
+                                <button type="button" onclick="addDenomInputRow()" class="text-xs bg-brandPurple/20 hover:bg-brandPurple/30 text-purple-300 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1">
+                                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                    <span>إضافة فئة</span>
+                                </button>
+                            </div>
+                            <div id="admin-denoms-container" class="space-y-2">
+                                <!-- يتم توليد صفوف الفئات هنا -->
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brandPurple to-brandBlue hover:from-purple-600 hover:to-blue-600 text-white font-bold text-sm shadow-lg shadow-brandPurple/25 transition-all">
+                            حفظ البطاقة في المتجر
+                        </button>
+                    </form>
+                </div>
+
+                <!-- قائمة البطاقات الحالية -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-base text-white">البطاقات المعروضة في المتجر (<span id="admin-products-count">0</span>)</h3>
+                    </div>
+                    <div id="admin-products-list" class="space-y-3">
+                        <!-- يتم ملؤه ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. تبويب مخزون الأكواد الرقمية -->
+            <div id="admin-tab-inventory" class="admin-tab-content hidden grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5">
+                    <form onsubmit="addKeysToInventory(event)" class="bg-darkCard border border-darkBorder rounded-3xl p-6 space-y-4">
+                        <h3 class="font-bold text-base text-white border-b border-darkBorder pb-3 flex items-center gap-2">
+                            <i data-lucide="key" class="w-5 h-5 text-brandGold"></i>
+                            <span>شحن أكواد رقمية للمخزون</span>
+                        </h3>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">اختر البطاقة</label>
+                            <select id="inv-product-select" onchange="updateInventoryDenomSelect()" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none"></select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">اختر الفئة السعرية</label>
+                            <select id="inv-denom-select" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none"></select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">الأكواد الرقمية (ضع كل كود في سطر مستقل)</label>
+                            <textarea id="inv-keys-textarea" rows="6" required placeholder="XXXX-XXXX-XXXX-1111&#10;XXXX-XXXX-XXXX-2222&#10;XXXX-XXXX-XXXX-3333" dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl p-3 text-sm font-mono text-white focus:outline-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20">
+                            إضافة الأكواد إلى المخزون
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="font-bold text-base text-white">حالة المخزون لجميع البطاقات</h3>
+                    <div id="admin-inventory-list" class="space-y-3">
+                        <!-- يتم ملؤه ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. تبويب سجل الطلبات -->
+            <div id="admin-tab-orders" class="admin-tab-content hidden space-y-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-bold text-base text-white">سجل العمليات والأكواد المُسلّمة</h3>
+                    <button type="button" onclick="clearOrdersLog()" class="text-xs text-red-400 hover:underline">مسح السجل</button>
+                </div>
+                <div class="bg-darkCard border border-darkBorder rounded-3xl overflow-hidden overflow-x-auto">
+                    <table class="w-full text-right text-sm">
+                        <thead class="bg-darkBg text-gray-400 text-xs border-b border-darkBorder">
+                            <tr>
+                                <th class="p-4">رقم الطلب</th>
+                                <th class="p-4">العميل</th>
+                                <th class="p-4">البطاقات والأكواد المُسلّمة</th>
+                                <th class="p-4">الدفع</th>
+                                <th class="p-4">الإجمالي</th>
+                                <th class="p-4">التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-tbody" class="divide-y divide-darkBorder">
+                            <!-- يتم ملؤه ديناميكياً -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. تبويب إدارة كوبونات الخصم -->
+            <div id="admin-tab-coupons" class="admin-tab-content hidden grid-cols-1 lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-5">
+                    <form onsubmit="addCouponFromAdmin(event)" class="bg-darkCard border border-darkBorder rounded-3xl p-6 space-y-4">
+                        <h3 class="font-bold text-base text-white border-b border-darkBorder pb-3 flex items-center gap-2">
+                            <i data-lucide="ticket" class="w-5 h-5 text-brandGold"></i>
+                            <span>إنشاء كوبون خصم جديد</span>
+                        </h3>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">رمز الكوبون (حروف إنجليزية وأرقام)</label>
+                            <input type="text" id="coupon-code-input" required placeholder="مثال: VIP20 أو KSA15" dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white uppercase font-mono focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">نسبة الخصم (%)</label>
+                            <input type="number" id="coupon-percent-input" min="1" max="90" required placeholder="مثال: 15" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                        </div>
+
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-brandPurple to-brandBlue text-white font-bold text-sm shadow-lg shadow-brandPurple/25">
+                            حفظ وتفعيل الكوبون
+                        </button>
+                    </form>
+                </div>
+
+                <div class="lg:col-span-7 space-y-4">
+                    <h3 class="font-bold text-base text-white">الكوبونات الفعّالة حالياً</h3>
+                    <div id="admin-coupons-list" class="space-y-3">
+                        <!-- يتم ملؤه ديناميكياً -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. تبويب الإعدادات والأمان -->
+            <div id="admin-tab-settings" class="admin-tab-content hidden max-w-2xl space-y-6">
+                <form onsubmit="saveStoreSettings(event)" class="bg-darkCard border border-darkBorder rounded-3xl p-6 space-y-5">
+                    <h3 class="font-bold text-lg text-white border-b border-darkBorder pb-3 flex items-center gap-2">
+                        <i data-lucide="sliders" class="w-5 h-5 text-brandGold"></i>
+                        <span>إعدادات المتجر والحساب البنكي والتوثيق</span>
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">رقم واتساب التاجر (بصيغة دولية مثل 9665XXXXXXXX)</label>
+                            <input type="text" id="setting-whatsapp" required dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">كلمة مرور لوحة التحكم</label>
+                            <input type="text" id="setting-password" required class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none font-mono">
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-darkBorder space-y-3">
+                        <h4 class="text-xs font-bold text-brandGold">بيانات التحويل البنكي (تظهر للعميل عند اختيار التحويل البنكي)</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">اسم البنك</label>
+                                <input type="text" id="setting-bank-name" placeholder="مثال: مصرف الراجحي" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-gray-400 mb-1">اسم صاحب الحساب</label>
+                                <input type="text" id="setting-bank-owner" placeholder="الاسم الكامل أو اسم المتجر" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">رقم الآيبان (IBAN)</label>
+                            <input type="text" id="setting-bank-iban" dir="ltr" placeholder="SA0000000000000000000000" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2 text-sm text-white font-mono focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-darkBorder space-y-2">
+                        <h4 class="text-xs font-bold text-brandGold">التوثيق الرسمي في أسفل المتجر (اختياري)</h4>
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-1">رقم وثيقة العمل الحر أو السجل التجاري (يظهر في أسفل الصفحة لزيادة ثقة العملاء)</label>
+                            <input type="text" id="setting-commercial-id" placeholder="مثال: وثيقة عمل حر رقم FL-123456789" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-sm font-bold transition-colors">
+                        حفظ جميع الإعدادات
+                    </button>
+                </form>
+
+                <div class="bg-darkCard border border-red-500/30 rounded-3xl p-6 space-y-3">
+                    <h4 class="font-bold text-base text-red-400 flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        <span>إعادة ضبط المصنع</span>
+                    </h4>
+                    <p class="text-xs text-gray-400 leading-relaxed">
+                        في حال رغبت باستعادة المنتجات الافتراضية للمتجر ومزامنتها من جديد، يمكنك الضغط على الزر أدناه.
+                    </p>
+                    <button type="button" onclick="resetStoreToFactory()" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-red-400 text-xs font-bold transition-colors">
+                        استعادة المنتجات الافتراضية
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة "طلباتي السابقة" لاسترجاع الأكواد للعميل (My Orders Modal) -->
+    <!-- ===================================================================== -->
+    <div id="my-orders-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 items-center justify-center p-4 overflow-y-auto hidden">
+        <div class="bg-darkCard border border-darkBorder rounded-3xl w-full max-w-xl overflow-hidden shadow-2xl my-auto">
+            <div class="p-5 border-b border-darkBorder flex items-center justify-between bg-darkBg/60">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brandGold/20 text-brandGold flex items-center justify-center">
+                        <i data-lucide="package-search" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base sm:text-lg text-white">استعلام عن طلباتي السابقة</h3>
+                        <p class="text-[11px] text-gray-400">ابحث برقم جوالك أو بريدك الإلكتروني لاسترجاع أكوادك الرقمية</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMyOrdersModal()" class="p-2 rounded-xl bg-darkBorder/50 hover:bg-darkBorder text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5">
+                <form onsubmit="searchCustomerOrders(event)" class="flex gap-2">
+                    <input type="text" id="lookup-order-input" required placeholder="أدخل رقم الجوال (05XXXXXXXX) أو البريد الإلكتروني..." class="flex-1 bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-brandPurple to-brandBlue text-white text-sm font-bold hover:opacity-95 shrink-0">
+                        بحث
+                    </button>
+                </form>
+
+                <div id="my-orders-results" class="max-h-[50vh] overflow-y-auto space-y-3">
+                    <div class="text-center py-8 text-xs text-gray-400">
+                        أدخل رقم الجوال أو البريد الإلكتروني الذي استخدمته أثناء الشراء لعرض بطاقاتك وأكوادك السابقة.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة طريقة تفعيل البطاقة (How to Redeem Modal) -->
+    <!-- ===================================================================== -->
+    <div id="redeem-guide-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 items-center justify-center p-4 hidden">
+        <div class="bg-darkCard border border-darkBorder rounded-3xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div class="p-5 border-b border-darkBorder flex items-center justify-between bg-darkBg/60">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="help-circle" class="w-5 h-5 text-brandGold"></i>
+                    <h3 id="redeem-modal-title" class="font-bold text-base text-white">طريقة تفعيل البطاقة</h3>
+                </div>
+                <button type="button" onclick="closeRedeemModal()" class="p-1.5 rounded-xl bg-darkBorder/50 text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div id="redeem-modal-body" class="p-4 rounded-2xl bg-darkBg border border-darkBorder text-sm text-gray-200 leading-relaxed whitespace-pre-line"></div>
+                <button type="button" onclick="closeRedeemModal()" class="w-full py-2.5 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-sm font-bold">
+                    حسناً، فهمت
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- البرمجة والتفاعلات (JavaScript + Firebase + Moyasar + EmailJS) -->
+    <!-- ===================================================================== -->
+    <script>
+        // إعدادات EmailJS لإرسال الأكواد الرقمية تلقائياً للعميل
+        const EMAILJS_CONFIG = {
+            serviceId: 'service_vaj6x4h',
+            templateId: 'template_ulbjhue',
+            publicKey: 'oG3c9z9JyyvWGvWzP'
+        };
+
+        // تهيئة EmailJS فور تحميل الصفحة
+        if (typeof emailjs !== 'undefined') {
+            emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+        }
+
+        // دالة إرسال رسالة الطلب والأكواد الرقمية تلقائياً إلى بريد العميل
+        function sendOrderEmailToCustomer(orderData) {
+            if (typeof emailjs === 'undefined') return;
+            const codesListText = (orderData.items || [])
+                .map((it, idx) => `${idx + 1}. ${it.name} (${it.denomLabel})\nالكود: ${it.code}`)
+                .join('\n\n');
+
+            const templateParams = {
+                to_email: orderData.email,
+                order_id: orderData.orderId,
+                total_amount: Number(orderData.total).toFixed(2),
+                order_date: orderData.date,
+                codes_list: codesListText
+            };
+
+            emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, templateParams)
+                .then(() => {
+                    showToast('تم إرسال البريد الإلكتروني', `تم إرسال نسخة من الأكواد إلى ${orderData.email}`);
+                })
+                .catch((error) => {
+                    console.error('EmailJS Error:', error);
+                });
+        }
+
+        // 1. المنتجات الافتراضية (تُستخدم عند تشغيل المتجر لأول مرة بدون أكواد مكشوفة في الواجهة)
+        const defaultProductsData = [
+            {
+                id: 'psn-sa',
+                name: 'بطاقة بلايستيشن ستور سعودي',
+                category: 'games',
+                categoryName: 'بطاقات الألعاب',
+                region: 'الحساب السعودي 🇸🇦',
+                description: 'اشحن محفظة PlayStation Network السعودية لشراء الألعاب والإضافات واشتراكات بلس فوراً.',
+                redeemInstructions: '1. افتح متجر PlayStation Store من جهازك أو الموقع الرسمي.\n2. اختر "استرداد الرموز" (Redeem Codes).\n3. أدخل الكود المكون من 12 خانة واضغط تأكيد لإضافة الرصيد فوراً.',
+                gradient: 'from-blue-600 via-blue-800 to-indigo-950',
+                badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30',
+                icon: 'gamepad-2',
+                brandTag: 'PSN SA',
+                prefix: 'PSN',
+                denominations: [
+                    { label: '$10', price: 39, keys: [] },
+                    { label: '$20', price: 77, keys: [] },
+                    { label: '$50', price: 190, keys: [] },
+                    { label: '$100', price: 375, keys: [] }
+                ]
+            },
+            {
+                id: 'pubg-uc',
+                name: 'شدات ببجي موبايل (PUBG UC)',
+                category: 'games',
+                categoryName: 'بطاقات الألعاب',
+                region: 'عالمي (جميع السيرفرات) 🌍',
+                description: 'كود استرداد رسمي لشحن شدات ببجي موبايل عبر موقع Midasbuy الرسمي خلال ثوانٍ.',
+                redeemInstructions: '1. ادخل إلى موقع الشحن الرسمي Midasbuy.\n2. أدخل معرّف اللاعب (Player ID) الخاص بك في ببجي.\n3. اختر خانة استرداد الكود (Redeem)، ألصق الكود واضغط OK.',
+                gradient: 'from-amber-600 via-orange-800 to-stone-900',
+                badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+                icon: 'crosshair',
+                brandTag: 'PUBG UC',
+                prefix: 'PUBG',
+                denominations: [
+                    { label: '60 UC', price: 4.5, keys: [] },
+                    { label: '325 UC', price: 19, keys: [] },
+                    { label: '660 UC', price: 37, keys: [] },
+                    { label: '1800 UC', price: 95, keys: [] }
+                ]
+            },
+            {
+                id: 'netflix-gift',
+                name: 'بطاقة اشتراك نتفليكس (Netflix)',
+                category: 'streaming',
+                categoryName: 'اشتراكات البث',
+                region: 'الحساب السعودي 🇸🇦',
+                description: 'استمتع بمشاهدة أحدث الأفلام والمسلسلات بدقة 4K Ultra HD دون الحاجة لبطاقة بنكية.',
+                redeemInstructions: '1. ادخل إلى الرابط الرسمي netflix.com/redeem.\n2. سجل الدخول لحسابك أو أنشئ حساباً جديداً.\n3. أدخل الكود الرقمي واضغط استرداد لإضافة الرصيد.',
+                gradient: 'from-red-600 via-red-900 to-neutral-950',
+                badgeColor: 'bg-red-500/20 text-red-300 border-red-500/30',
+                icon: 'tv',
+                brandTag: 'NETFLIX',
+                prefix: 'NFLX',
+                denominations: [
+                    { label: '50 ر.س', price: 50, keys: [] },
+                    { label: '100 ر.س', price: 100, keys: [] },
+                    { label: '250 ر.س', price: 250, keys: [] }
+                ]
+            },
+            {
+                id: 'shahid-vip',
+                name: 'اشتراك شاهد VIP (Shahid)',
+                category: 'streaming',
+                categoryName: 'اشتراكات البث',
+                region: 'الشرق الأوسط 🌍',
+                description: 'اشتراك رسمي في باقة شاهد VIP لمشاهدة أعمال شاهد الأصلية والبطولات الرياضية مباشرة.',
+                redeemInstructions: '1. ادخل إلى موقع شاهد الرسمي shahid.mbc.net/ar/voucher.\n2. أدخل رمز القسيمة واضغط تفعيل.\n3. سجل الدخول بحسابك واستمتع بالمشاهدة فوراً.',
+                gradient: 'from-emerald-600 via-teal-800 to-slate-950',
+                badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+                icon: 'play-circle',
+                brandTag: 'SHAHID VIP',
+                prefix: 'SHD',
+                denominations: [
+                    { label: 'شهر واحد', price: 39, keys: [] },
+                    { label: '3 أشهر', price: 99, keys: [] },
+                    { label: 'سنة كاملة', price: 329, keys: [] }
+                ]
+            },
+            {
+                id: 'itunes-us',
+                name: 'بطاقة آيتونز وأبل ستور أمريكي',
+                category: 'stores',
+                categoryName: 'بطاقات المتاجر',
+                region: 'المتجر الأمريكي 🇺🇸',
+                description: 'اشحن رصيد Apple ID الأمريكي لشراء التطبيقات والألعاب والاشتراك في iCloud و Apple Music.',
+                redeemInstructions: '1. افتح متجر App Store على جهازك الآيفون أو الآيباد.\n2. اضغط على صورة حسابك في الأعلى ثم اختر Redeem Gift Card or Code.\n3. أدخل الكود وسيُضاف الرصيد لحسابك الأمريكي مباشرة.',
+                gradient: 'from-slate-600 via-zinc-800 to-neutral-950',
+                badgeColor: 'bg-gray-500/20 text-gray-300 border-gray-500/30',
+                icon: 'apple',
+                brandTag: 'Apple US',
+                prefix: 'APL',
+                denominations: [
+                    { label: '$5', price: 20, keys: [] },
+                    { label: '$10', price: 39, keys: [] },
+                    { label: '$25', price: 96, keys: [] },
+                    { label: '$50', price: 190, keys: [] }
+                ]
+            },
+            {
+                id: 'google-play-us',
+                name: 'بطاقة جوجل بلاي (Google Play)',
+                category: 'stores',
+                categoryName: 'بطاقات المتاجر',
+                region: 'المتجر الأمريكي 🇺🇸',
+                description: 'كود شحن رصيد متجر Google Play لشراء التطبيقات المدفوعة وعناصر الألعاب داخل الأندرويد.',
+                redeemInstructions: '1. افتح تطبيق متجر Google Play على جهاز الأندرويد.\n2. اضغط على أيقونة الملف الشخصي > الدفعات والاشتراكات > تحصيل قيمة الرمز.\n3. أدخل الكود واضغط تحصيل القيمة.',
+                gradient: 'from-cyan-600 via-sky-800 to-blue-950',
+                badgeColor: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30',
+                icon: 'smartphone',
+                brandTag: 'Google Play',
+                prefix: 'GPLY',
+                denominations: [
+                    { label: '$10', price: 39, keys: [] },
+                    { label: '$25', price: 96, keys: [] },
+                    { label: '$50', price: 190, keys: [] }
+                ]
+            },
+            {
+                id: 'stc-sawa',
+                name: 'بطاقة شحن سوا (STC Sawa)',
+                category: 'telecom',
+                categoryName: 'الاتصالات والإنترنت',
+                region: 'السعودية 🇸🇦',
+                description: 'كود شحن رصيد سوا الفوري للمكالمات وباقات الإنترنت من شركة الاتصالات السعودية STC.',
+                redeemInstructions: '1. اطلب الرمز *155* متبوعاً برقم بطاقة الشحن ثم # واضغط اتصال.\n2. أو اشحن مباشرة عبر تطبيق mystc من خانة إعادة الشحن.',
+                gradient: 'from-purple-700 via-purple-900 to-indigo-950',
+                badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+                icon: 'wifi',
+                brandTag: 'STC SAWA',
+                prefix: 'STC',
+                denominations: [
+                    { label: '20 ر.س', price: 23, keys: [] },
+                    { label: '50 ر.س', price: 57.5, keys: [] },
+                    { label: '100 ر.س', price: 115, keys: [] }
+                ]
+            },
+            {
+                id: 'xbox-gamepass',
+                name: 'اشتراك إكس بوكس جيم باس التميت',
+                category: 'games',
+                categoryName: 'بطاقات الألعاب',
+                region: 'عالمي (Global) 🌍',
+                description: 'وصول غير محدود لمكتبة تضم مئات الألعاب على أجهزة Xbox والكمبيوتر الشخصي مع أونلاين.',
+                redeemInstructions: '1. ادخل إلى الموقع الرسمي redeem.microsoft.com.\n2. سجل الدخول بحساب مايكروسوفت الخاص بك.\n3. أدخل الكود المكون من 25 خانة واضغط التالي لتفعيل الاشتراك.',
+                gradient: 'from-green-600 via-emerald-800 to-green-950',
+                badgeColor: 'bg-green-500/20 text-green-300 border-green-500/30',
+                icon: 'gamepad',
+                brandTag: 'XBOX ULTIMATE',
+                prefix: 'XBOX',
+                denominations: [
+                    { label: 'شهر واحد', price: 45, keys: [] },
+                    { label: '3 أشهر', price: 125, keys: [] }
+                ]
+            }
+        ];
+
+        // 2. إدارة التخزين المحلي والمزامنة الفورية مع Firebase Realtime Database
+        const STORAGE_KEYS = {
+            PRODUCTS: 'cardstore_products_v2',
+            ORDERS: 'cardstore_orders_v2',
+            SETTINGS: 'cardstore_settings_v2'
+        };
+
+        // إعدادات الربط لمشروع cardstore-a5f29
+        const firebaseConfig = {
+            apiKey: "AIzaSyCehP4AxCJYvG0IsUOzuZyRX4c8IgAX0GE",
+            authDomain: "cardstore-a5f29.firebaseapp.com",
+            databaseURL: "https://cardstore-a5f29-default-rtdb.firebaseio.com",
+            projectId: "cardstore-a5f29",
+            storageBucket: "cardstore-a5f29.firebasestorage.app",
+            messagingSenderId: "436255725739",
+            appId: "1:436255725739:web:faccdbb53fd9b2171b7fee",
+            measurementId: "G-9F2KEM4G8N"
+        };
+
+        let rtdb = null;
+        let isFirebaseConnected = false;
+        let firebaseSyncState = 'connecting';
+        let adminListenersAttached = false;
+
+        let productsData = [];
+        let ordersLog = [];
+        let storeSettings = {
+            adminPassword: '1234',
+            whatsappNumber: '966500000000',
+            bankName: 'مصرف الراجحي',
+            bankOwner: 'متجر كارد ستور',
+            bankIban: 'SA0000000000000000000000',
+            commercialId: '',
+            coupons: [
+                { code: 'SAVE10', discountPercent: 10 }
+            ]
+        };
+
+        // تحديث شارة حالة الاتصال بـ Firebase في لوحة التحكم
+        function updateFirebaseSyncBadge(state, detailText = '') {
+            firebaseSyncState = state;
+            const badge = document.getElementById('firebase-sync-badge');
+            if (!badge) return;
+
+            if (state === 'connected') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${detailText || 'متصل ومزامن مع Firebase'}</span>`;
+            } else if (state === 'offline') {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span><span>${detailText || 'وضع محلي (تعذر الاتصال بـ Firebase)'}</span>`;
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>${detailText || 'جاري الاتصال بـ Firebase...'}</span>`;
+            }
+        }
+
+        // تطبيع هيكل المنتجات والبيانات القادمة من قاعدة البيانات
+        function normalizeProductsArray(rawProducts) {
+            if (!rawProducts) return [];
+            const arr = Array.isArray(rawProducts) ? rawProducts : Object.values(rawProducts);
+            return arr.filter(Boolean).map(p => ({
+                ...p,
+                denominations: Array.isArray(p.denominations)
+                    ? p.denominations.map(d => ({
+                        ...d,
+                        price: Number(d.price) || 0,
+                        keys: Array.isArray(d.keys) ? d.keys.filter(Boolean) : (d.keys ? Object.values(d.keys).filter(Boolean) : []),
+                        stockCount: typeof d.stockCount === 'number' ? d.stockCount : null
+                    }))
+                    : []
+            }));
+        }
+
+        function normalizeOrdersArray(rawOrders) {
+            if (!rawOrders) return [];
+            const arr = Array.isArray(rawOrders) ? rawOrders : Object.values(rawOrders);
+            return arr.filter(Boolean);
+        }
+
+        // حفظ نسخة محلية في localStorage
+        function saveLocalSnapshot() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(productsData));
+                localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(ordersLog));
+                localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(storeSettings));
+            } catch (err) {
+                console.warn('LocalStorage write warning:', err);
+            }
+        }
+
+        // تحميل البيانات المحلية أولاً ثم تهيئة الاتصال الفوري بـ Firebase
+        function loadStoreData() {
+            const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+            const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+            const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+
+            productsData = savedProducts
+                ? normalizeProductsArray(JSON.parse(savedProducts))
+                : JSON.parse(JSON.stringify(defaultProductsData));
+
+            ordersLog = savedOrders ? normalizeOrdersArray(JSON.parse(savedOrders)) : [];
+
+            if (savedSettings) {
+                storeSettings = { ...storeSettings, ...JSON.parse(savedSettings) };
+            }
+
+            if (!savedProducts) {
+                saveLocalSnapshot();
+            }
+
+            initFirebaseRealtimeSync();
+        }
+
+        // تهيئة Firebase Realtime Database والاستماع الفوري للتغييرات
+        function initFirebaseRealtimeSync() {
+            try {
+                if (typeof firebase === 'undefined') {
+                    isFirebaseConnected = false;
+                    updateFirebaseSyncBadge('offline', 'وضع محلي (مكتبة Firebase غير محملة)');
+                    return;
+                }
+
+                if (!firebase.apps.length) {
+                    firebase.initializeApp(firebaseConfig);
+                }
+                rtdb = firebase.database();
+
+                rtdb.ref('.info/connected').on('value', (snap) => {
+                    const connected = !!snap.val();
+                    isFirebaseConnected = connected;
+                    if (connected) {
+                        updateFirebaseSyncBadge('connected', 'متصل ومزامن لحظياً مع Firebase');
+                    } else {
+                        updateFirebaseSyncBadge('offline', 'غير متصل بالشبكة - حفظ محلي نشط');
+                    }
+                });
+
+                rtdb.ref('cardstore/products').on('value', (snapshot) => {
+                    const val = snapshot.val();
+                    if (val === null) {
+                        const seed = JSON.parse(JSON.stringify(defaultProductsData));
+                        productsData = seed;
+                        saveLocalSnapshot();
+                        rtdb.ref('cardstore/products').set(seed).catch(err => console.error('Seed error:', err));
+                    } else {
+                        productsData = normalizeProductsArray(val);
+                        saveLocalSnapshot();
+                    }
+                    renderProducts();
+                    refreshAdminViewsIfOpen();
+                }, (error) => {
+                    console.error('Firebase products listener error:', error);
+                    isFirebaseConnected = false;
+                    updateFirebaseSyncBadge('offline', 'تعذر قراءة المنتجات من Firebase');
+                });
+
+                // الاستماع لـ orders و settings يتم فقط بعد تسجيل دخول المشرف (لحماية البيانات ومنع permission_denied)
+                if (typeof firebase !== 'undefined' && firebase.auth) {
+                    firebase.auth().onAuthStateChanged((user) => {
+                        if (user) {
+                            attachAdminRealtimeListeners();
+                        } else {
+                            detachAdminRealtimeListeners();
+                        }
+                    });
+                }
+
+            } catch (err) {
+                console.error('Firebase initialization error:', err);
+                isFirebaseConnected = false;
+                updateFirebaseSyncBadge('offline', 'وضع محلي (تحقق من إعدادات Firebase)');
+            }
+        }
+
+        function attachAdminRealtimeListeners() {
+            if (!rtdb || adminListenersAttached) return;
+            adminListenersAttached = true;
+
+            rtdb.ref('cardstore/orders').on('value', (snapshot) => {
+                const val = snapshot.val();
+                ordersLog = val ? normalizeOrdersArray(val) : [];
+                saveLocalSnapshot();
+                const badgeCount = document.getElementById('admin-orders-badge');
+                if (badgeCount) badgeCount.textContent = ordersLog.length;
+                refreshAdminViewsIfOpen();
+            }, (error) => {
+                console.error('Firebase orders listener error:', error);
+            });
+
+            rtdb.ref('cardstore/settings').on('value', (snapshot) => {
+                const val = snapshot.val();
+                if (val && typeof val === 'object') {
+                    storeSettings = {
+                        ...storeSettings,
+                        ...val,
+                        coupons: Array.isArray(val.coupons) ? val.coupons : (val.coupons ? Object.values(val.coupons) : storeSettings.coupons)
+                    };
+                    saveLocalSnapshot();
+                    applySettingsToUI();
+                    const waInput = document.getElementById('setting-whatsapp');
+                    const passInput = document.getElementById('setting-password');
+                    if (waInput && document.activeElement !== waInput) waInput.value = storeSettings.whatsappNumber;
+                    if (passInput && document.activeElement !== passInput) passInput.value = storeSettings.adminPassword;
+                } else {
+                    rtdb.ref('cardstore/settings').set(storeSettings).catch(() => {});
+                }
+            }, (error) => {
+                console.error('Firebase settings listener error:', error);
+            });
+        }
+
+        function detachAdminRealtimeListeners() {
+            if (!rtdb || !adminListenersAttached) return;
+            rtdb.ref('cardstore/orders').off();
+            rtdb.ref('cardstore/settings').off();
+            adminListenersAttached = false;
+        }
+
+        function refreshAdminViewsIfOpen() {
+            const dash = document.getElementById('admin-dashboard-modal');
+            if (!dash || dash.classList.contains('hidden')) return;
+            renderAdminProducts();
+            populateInventorySelects();
+            renderAdminInventory();
+            renderAdminOrders();
+            renderAdminCoupons();
+        }
+
+        function applySettingsToUI() {
+            const commBadge = document.getElementById('footer-commercial-badge');
+            const commText = document.getElementById('footer-commercial-text');
+            if (commBadge && commText) {
+                if (storeSettings.commercialId && storeSettings.commercialId.trim().length > 0) {
+                    commText.textContent = storeSettings.commercialId.trim();
+                    commBadge.classList.remove('hidden');
+                } else {
+                    commBadge.classList.add('hidden');
+                }
+            }
+
+            const bankNameEl = document.getElementById('checkout-bank-name');
+            const bankOwnerEl = document.getElementById('checkout-bank-owner');
+            const bankIbanEl = document.getElementById('checkout-bank-iban');
+            if (bankNameEl) bankNameEl.textContent = storeSettings.bankName || 'مصرف الراجحي';
+            if (bankOwnerEl) bankOwnerEl.textContent = storeSettings.bankOwner || 'متجر كارد ستور';
+            if (bankIbanEl) bankIbanEl.textContent = storeSettings.bankIban || 'SA0000000000000000000000';
+
+            const couponsList = Array.isArray(storeSettings.coupons) ? storeSettings.coupons : [];
+            const heroBtn = document.getElementById('hero-promo-btn');
+            const heroText = document.getElementById('hero-promo-text');
+            const cartHint = document.getElementById('cart-promo-hint');
+
+            if (couponsList.length > 0) {
+                const featuredCoupon = couponsList[couponsList.length - 1];
+                if (heroBtn) heroBtn.classList.remove('hidden');
+                if (heroText) {
+                    heroText.innerHTML = `خصم ${featuredCoupon.discountPercent}%: <span class="font-mono">${featuredCoupon.code}</span>`;
+                }
+                if (cartHint) {
+                    cartHint.innerHTML = `هل لديك كود خصم؟ (جرب: <span class="text-brandGold font-mono">${featuredCoupon.code}</span>)`;
+                }
+            } else {
+                if (heroBtn) heroBtn.classList.add('hidden');
+                if (cartHint) {
+                    cartHint.textContent = 'هل لديك كود خصم؟';
+                }
+            }
+        }
+
+        function copyActiveHeroCoupon() {
+            const couponsList = Array.isArray(storeSettings.coupons) ? storeSettings.coupons : [];
+            if (couponsList.length === 0) return;
+            const featuredCoupon = couponsList[couponsList.length - 1];
+            copyPromoCode(featuredCoupon.code);
+        }
+
+        function saveStoreData() {
+            saveLocalSnapshot();
+            if (!rtdb) return;
+
+            Promise.all([
+                rtdb.ref('cardstore/products').set(productsData),
+                rtdb.ref('cardstore/orders').set(ordersLog),
+                rtdb.ref('cardstore/settings').set(storeSettings)
+            ]).then(() => {
+                updateFirebaseSyncBadge('connected', 'تمت المزامنة مع Firebase بنجاح');
+            }).catch((err) => {
+                console.error('Firebase save error:', err);
+                updateFirebaseSyncBadge('offline', 'محفوظ محلياً - تعذر الرفع لـ Firebase');
+            });
+        }
+
+        const categoryMeta = {
+            games: { name: 'بطاقات الألعاب', badge: 'bg-blue-500/20 text-blue-300 border-blue-500/30', icon: 'gamepad-2' },
+            streaming: { name: 'اشتراكات البث', badge: 'bg-red-500/20 text-red-300 border-red-500/30', icon: 'tv' },
+            stores: { name: 'بطاقات المتاجر', badge: 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30', icon: 'shopping-bag' },
+            telecom: { name: 'الاتصالات والإنترنت', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/30', icon: 'wifi' }
+        };
+
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let selectedDenominations = {};
+        let cart = [];
+        let activeCoupon = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStoreData();
+            applySettingsToUI();
+            productsData.forEach(p => selectedDenominations[p.id] = 0);
+            renderProducts();
+            updateCartUI();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+
+            if (window.location.hash === '#admin') {
+                openAdminAuth();
+            }
+
+            // معالجة العودة التلقائية من بوابة الدفع ميسر (3D Secure Callback)
+            checkMoyasarRedirectCallback();
+        });
+
+        window.addEventListener('hashchange', () => {
+            if (window.location.hash === '#admin') {
+                openAdminAuth();
+            }
+        });
+
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+        function handleLogoClick(event) {
+            event.preventDefault();
+            filterCategory('all');
+            logoClickCount++;
+            clearTimeout(logoClickTimer);
+            if (logoClickCount >= 5) {
+                logoClickCount = 0;
+                openAdminAuth();
+            } else {
+                logoClickTimer = setTimeout(() => {
+                    logoClickCount = 0;
+                }, 1500);
+            }
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            
+            const filtered = productsData.filter(product => {
+                const matchesCategory = currentCategory === 'all' || product.category === currentCategory;
+                const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      product.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      product.brandTag.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                      product.region.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => {
+                if (selectedDenominations[product.id] === undefined || selectedDenominations[product.id] >= product.denominations.length) {
+                    selectedDenominations[product.id] = 0;
+                }
+                const selectedIdx = selectedDenominations[product.id];
+                const currentDenom = product.denominations[selectedIdx];
+                const keysLen = (currentDenom.keys || []).length;
+                const stockCount = keysLen > 0 ? keysLen : (typeof currentDenom.stockCount === 'number' ? currentDenom.stockCount : 1);
+                const isInStock = stockCount > 0;
+
+                const denomButtons = product.denominations.map((denom, idx) => {
+                    const isSelected = idx === selectedIdx;
+                    const dKeysLen = (denom.keys || []).length;
+                    const denomStock = dKeysLen > 0 ? dKeysLen : (typeof denom.stockCount === 'number' ? denom.stockCount : 1);
+                    return `
+                        <button type="button" onclick="selectDenomination('${product.id}', ${idx})" 
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all border relative ${
+                                isSelected 
+                                ? 'bg-brandPurple text-white border-brandPurple shadow-md shadow-brandPurple/30' 
+                                : denomStock === 0 
+                                    ? 'bg-darkBg/50 text-gray-500 border-darkBorder/50 line-through' 
+                                    : 'bg-darkBg text-gray-300 border-darkBorder hover:border-gray-500'
+                            }">
+                            ${denom.label}
+                        </button>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bg-darkCard border border-darkBorder rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-brandPurple/50 card-glow group">
+                        
+                        <div>
+                            <div class="relative h-44 bg-gradient-to-br ${product.gradient} p-5 flex flex-col justify-between overflow-hidden">
+                                <div class="absolute -left-6 -top-6 w-28 h-28 rounded-full bg-white/10 blur-md"></div>
+                                <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-black/20"></div>
+                                
+                                <div class="relative z-10 flex items-center justify-between">
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-black/35 backdrop-blur-md text-white border border-white/15">
+                                        ${product.region}
+                                    </span>
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white">
+                                        <i data-lucide="${product.icon || 'credit-card'}" class="w-5 h-5"></i>
+                                    </div>
+                                </div>
+
+                                <div class="relative z-10 flex items-end justify-between mt-auto">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-widest text-white/75 font-bold block">DIGITAL CARD</span>
+                                        <h4 class="text-2xl font-black text-white tracking-wide">${product.brandTag}</h4>
+                                    </div>
+                                    <span class="text-xl font-black text-brandGold bg-black/40 backdrop-blur-md px-3 py-1 rounded-xl border border-brandGold/30">
+                                        ${currentDenom.label}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-5 space-y-4">
+                                <div>
+                                    <div class="flex items-center justify-between gap-2 mb-1">
+                                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${product.badgeColor}">
+                                            ${product.categoryName}
+                                        </span>
+                                        ${isInStock 
+                                            ? `<span class="text-[11px] text-emerald-400 flex items-center gap-1 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر للتسليم الفوري</span>`
+                                            : `<span class="text-[11px] text-red-400 flex items-center gap-1 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> نفدت الكمية</span>`
+                                        }
+                                    </div>
+                                    <div class="flex items-start justify-between gap-2 mt-2">
+                                        <h3 class="text-lg font-bold text-white group-hover:text-brandGold transition-colors">${product.name}</h3>
+                                        <button type="button" onclick="openRedeemModal('${product.id}')" class="shrink-0 text-[11px] text-purple-300 hover:text-brandGold underline flex items-center gap-1 mt-1" title="شرح خطوات تفعيل الكود">
+                                            <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+                                            <span>طريقة التفعيل</span>
+                                        </button>
+                                    </div>
+                                    <p class="text-xs text-gray-400 mt-1 line-clamp-2 leading-relaxed">${product.description}</p>
+                                </div>
+
+                                <div>
+                                    <span class="block text-xs text-gray-400 mb-2 font-medium">اختر الفئة:</span>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        ${denomButtons}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-5 pt-0 mt-2 space-y-3">
+                            <div class="flex items-baseline justify-between border-t border-darkBorder pt-3">
+                                <span class="text-xs text-gray-400">السعر الشامل:</span>
+                                <div class="text-left">
+                                    <span class="text-xl font-black text-white">${Number(currentDenom.price).toFixed(2)}</span>
+                                    <span class="text-xs font-bold text-brandGold mr-1">ر.س</span>
+                                </div>
+                            </div>
+
+                            ${isInStock ? `
+                                <div class="grid grid-cols-5 gap-2">
+                                    <button onclick="addToCart('${product.id}', false)" 
+                                        class="col-span-3 py-2.5 px-3 rounded-xl bg-darkBorder hover:bg-brandPurple text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+                                        <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                                        <span>أضف للسلة</span>
+                                    </button>
+                                    <button onclick="addToCart('${product.id}', true)" 
+                                        class="col-span-2 py-2.5 px-2 rounded-xl bg-gradient-to-r from-brandGold to-amber-600 hover:from-amber-400 hover:to-amber-500 text-darkBg text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1 shadow-md shadow-brandGold/15">
+                                        <i data-lucide="zap" class="w-3.5 h-3.5 fill-darkBg"></i>
+                                        <span>شراء سريع</span>
+                                    </button>
+                                </div>
+                            ` : `
+                                <button disabled class="w-full py-2.5 px-3 rounded-xl bg-darkBg border border-darkBorder text-gray-500 text-xs sm:text-sm font-bold cursor-not-allowed flex items-center justify-center gap-1.5">
+                                    <i data-lucide="ban" class="w-4 h-4"></i>
+                                    <span>نفدت الكمية لهذه الفئة</span>
+                                </button>
+                            `}
+                        </div>
+
+                    </div>
+                `;
+            }).join('');
+
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function selectDenomination(productId, denomIndex) {
+            selectedDenominations[productId] = denomIndex;
+            renderProducts();
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-btn active shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-brandPurple to-brandBlue text-white shadow-lg shadow-brandPurple/25 flex items-center gap-2';
+                } else {
+                    btn.className = 'cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2';
+                }
+            });
+            renderProducts();
+        }
+
+        function handleSearch(query) {
+            searchQuery = query.trim();
+            document.getElementById('search-input-desktop').value = query;
+            document.getElementById('search-input-mobile').value = query;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('search-input-desktop').value = '';
+            document.getElementById('search-input-mobile').value = '';
+            filterCategory('all');
+        }
+
+        function addToCart(productId, isQuickBuy = false) {
+            const product = productsData.find(p => p.id === productId);
+            const denomIdx = selectedDenominations[productId] || 0;
+            const denom = product.denominations[denomIdx];
+            const keysLen = (denom.keys || []).length;
+            const availableStock = keysLen > 0 ? keysLen : (typeof denom.stockCount === 'number' ? denom.stockCount : 10);
+
+            if (availableStock <= 0) {
+                showToast('عذراً', 'نفدت الكمية من هذه الفئة حالياً', true);
+                return;
+            }
+
+            const cartItemId = `${product.id}_${denomIdx}`;
+            const existingItem = cart.find(item => item.cartItemId === cartItemId);
+
+            if (existingItem) {
+                if (existingItem.quantity + 1 > availableStock) {
+                    showToast('تنبيه المخزون', `الحد الأقصى المتوفر هو ${availableStock} بطاقات فقط`, true);
+                    return;
+                }
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    cartItemId: cartItemId,
+                    productId: product.id,
+                    denomIndex: denomIdx,
+                    name: product.name,
+                    brandTag: product.brandTag,
+                    region: product.region,
+                    gradient: product.gradient,
+                    denomLabel: denom.label,
+                    price: Number(denom.price),
+                    quantity: 1
+                });
+            }
+
+            updateCartUI();
+
+            if (isQuickBuy) {
+                openCheckoutModal();
+            } else {
+                showToast('تمت الإضافة للسلة', `${product.name} (${denom.label})`);
+            }
+        }
+
+        function updateQuantity(cartItemId, delta) {
+            const itemIndex = cart.findIndex(item => item.cartItemId === cartItemId);
+            if (itemIndex === -1) return;
+
+            const item = cart[itemIndex];
+            if (delta > 0) {
+                const product = productsData.find(p => p.id === item.productId);
+                const d = product?.denominations[item.denomIndex];
+                const kLen = (d?.keys || []).length;
+                const availableStock = kLen > 0 ? kLen : (typeof d?.stockCount === 'number' ? d.stockCount : 10);
+                if (item.quantity + delta > availableStock) {
+                    showToast('تنبيه المخزون', `المتوفر في المخزون ${availableStock} فقط`, true);
+                    return;
+                }
+            }
+
+            cart[itemIndex].quantity += delta;
+            if (cart[itemIndex].quantity <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(cartItemId) {
+            cart = cart.filter(item => item.cartItemId !== cartItemId);
+            updateCartUI();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            const rate = activeCoupon ? (Number(activeCoupon.discountPercent) / 100) : 0;
+            const discount = subtotal * rate;
+            const total = subtotal - discount;
+            return { subtotal, discount, total };
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartBadge = document.getElementById('cart-badge');
+            const cartCountText = document.getElementById('cart-items-count-text');
+            if (cartBadge) cartBadge.textContent = totalItems;
+            if (cartCountText) cartCountText.textContent = `${totalItems} منتجات في السلة`;
+
+            const container = document.getElementById('cart-items-container');
+            const footer = document.getElementById('cart-footer');
+            if (!container || !footer) return;
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-20 h-20 rounded-full bg-darkBg border border-darkBorder flex items-center justify-center text-gray-500 mb-4">
+                            <i data-lucide="shopping-bag" class="w-10 h-10"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">سلة التسوق فارغة!</h4>
+                        <p class="text-xs text-gray-400 mt-1 max-w-xs">تصفح بطاقاتنا الرقمية المميزة وأضف ما يناسبك للاستلام الفوري.</p>
+                        <button onclick="toggleCart()" class="mt-6 px-6 py-2.5 rounded-xl bg-brandPurple text-white text-sm font-bold hover:bg-purple-600 transition-colors">
+                            استكشف البطاقات
+                        </button>
+                    </div>
+                `;
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="p-3.5 rounded-2xl bg-darkBg border border-darkBorder flex items-center gap-3.5">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shrink-0 p-1 text-center border border-white/10">
+                        <span class="text-[10px] font-black leading-tight">${item.brandTag}</span>
+                        <span class="text-xs font-extrabold text-brandGold mt-0.5">${item.denomLabel}</span>
+                    </div>
+
+                    <div class="flex-1 min-w-0">
+                        <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
+                        <p class="text-xs text-gray-400">${item.denomLabel} • ${item.region}</p>
+                        <p class="text-sm font-black text-brandGold mt-1">${(item.price * item.quantity).toFixed(2)} ر.س</p>
+                    </div>
+
+                    <div class="flex flex-col items-end gap-2">
+                        <button onclick="removeFromCart('${item.cartItemId}')" class="text-gray-500 hover:text-red-400 transition-colors" title="حذف">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>
+                        <div class="flex items-center gap-2 bg-darkCard border border-darkBorder rounded-lg px-2 py-1">
+                            <button onclick="updateQuantity('${item.cartItemId}', 1)" class="text-gray-300 hover:text-white font-bold text-sm">+</button>
+                            <span class="text-xs font-bold text-white w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity('${item.cartItemId}', -1)" class="text-gray-300 hover:text-white font-bold text-sm">-</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const { subtotal, discount, total } = calculateTotals();
+            document.getElementById('cart-subtotal').textContent = `${subtotal.toFixed(2)} ر.س`;
+            
+            const discountRow = document.getElementById('discount-row');
+            const discountLabel = document.getElementById('discount-label-text');
+            if (activeCoupon) {
+                discountRow.classList.remove('hidden');
+                if (discountLabel) discountLabel.textContent = `الخصم (${activeCoupon.discountPercent}% - ${activeCoupon.code})`;
+                document.getElementById('cart-discount').textContent = `- ${discount.toFixed(2)} ر.س`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('cart-total').textContent = `${total.toFixed(2)} ر.س`;
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            const isClosed = drawer.classList.contains('-translate-x-full');
+
+            if (isClosed) {
+                overlay.classList.remove('hidden');
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('-translate-x-full');
+                }, 10);
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-code-input').value.trim().toUpperCase();
+            const feedback = document.getElementById('promo-feedback');
+            feedback.classList.remove('hidden');
+
+            const couponsList = Array.isArray(storeSettings.coupons) ? storeSettings.coupons : [];
+            const found = couponsList.find(c => String(c.code).toUpperCase() === input);
+
+            if (found) {
+                activeCoupon = found;
+                feedback.textContent = `✓ تم تطبيق كود (${found.code}) بخصم ${found.discountPercent}% بنجاح!`;
+                feedback.className = 'text-xs mt-1.5 text-emerald-400 font-bold';
+                updateCartUI();
+            } else {
+                activeCoupon = null;
+                feedback.textContent = '✕ كود الخصم غير صحيح أو منتهي الصلاحية.';
+                feedback.className = 'text-xs mt-1.5 text-red-400';
+                updateCartUI();
+            }
+        }
+
+        function checkoutViaWhatsApp() {
+            if (cart.length === 0) return;
+            const { total } = calculateTotals();
+            let message = `مرحباً متجر كارد ستور، أرغب بطلب البطاقات التالية:\n\n`;
+            cart.forEach((item, idx) => {
+                message += `${idx + 1}. ${item.name} (${item.denomLabel}) × ${item.quantity} = ${(item.price * item.quantity).toFixed(2)} ر.س\n`;
+            });
+            message += `\nالإجمالي النهائي: ${total.toFixed(2)} ر.س`;
+            const waUrl = `https://wa.me/${storeSettings.whatsappNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function openSupportWhatsApp() {
+            const cleanNumber = String(storeSettings.whatsappNumber || '966500000000').replace(/[^0-9]/g, '');
+            const message = 'السلام عليكم، أحتاج مساعدة بخصوص طلب في متجر كارد ستور.';
+            const waUrl = `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast('السلة فارغة', 'يرجى إضافة بطاقات للسلة أولاً', true);
+                return;
+            }
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (drawer && !drawer.classList.contains('-translate-x-full')) {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('-translate-x-full');
+                setTimeout(() => overlay.classList.add('hidden'), 300);
+            }
+
+            const { total } = calculateTotals();
+            const amountEl = document.getElementById('checkout-final-amount');
+            if (amountEl) amountEl.textContent = `${total.toFixed(2)} ر.س`;
+
+            // تفعيل أو تعطيل خيارات تابي وتمارا بناءً على إجمالي السلة (200 ر.س فأكثر)
+            const tabbyInput = document.getElementById('payment-tabby');
+            const tabbyLabel = document.getElementById('tabby-option-label');
+            const tabbySub = document.getElementById('tabby-subtext');
+            const tamaraInput = document.getElementById('payment-tamara');
+            const tamaraLabel = document.getElementById('tamara-option-label');
+            const tamaraSub = document.getElementById('tamara-subtext');
+
+            if (total >= 200) {
+                if (tabbyInput) tabbyInput.disabled = false;
+                if (tabbyLabel) tabbyLabel.className = 'cursor-pointer';
+                if (tabbySub) tabbySub.textContent = `4 دفعات بقيمة ${(total / 4).toFixed(2)} ر.س`;
+                if (tamaraInput) tamaraInput.disabled = false;
+                if (tamaraLabel) tamaraLabel.className = 'cursor-pointer';
+                if (tamaraSub) tamaraSub.textContent = `4 دفعات بقيمة ${(total / 4).toFixed(2)} ر.س`;
+            } else {
+                if (tabbyInput) { tabbyInput.disabled = true; tabbyInput.checked = false; }
+                if (tabbyLabel) tabbyLabel.className = 'opacity-50 cursor-not-allowed';
+                if (tabbySub) tabbySub.textContent = 'متاح للطلبات من 200 ر.س وأكثر';
+                if (tamaraInput) { tamaraInput.disabled = true; tamaraInput.checked = false; }
+                if (tamaraLabel) tamaraLabel.className = 'opacity-50 cursor-not-allowed';
+                if (tamaraSub) tamaraSub.textContent = 'متاح للطلبات من 200 ر.س وأكثر';
+            }
+
+            handlePaymentMethodChange();
+            const modal = document.getElementById('checkout-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function handlePaymentMethodChange() {
+            const selectedMethod = document.querySelector('input[name="payment"]:checked')?.value;
+            const bankBox = document.getElementById('bank-transfer-details');
+            const moyasarWrapper = document.getElementById('moyasar-form-wrapper');
+            const submitBtn = document.getElementById('pay-submit-btn');
+
+            if (selectedMethod === 'bank') {
+                bankBox.classList.remove('hidden');
+                if (moyasarWrapper) moyasarWrapper.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+                submitBtn.innerHTML = `<i data-lucide="message-circle" class="w-4 h-4"></i> <span>إرسال الطلب وإيصال التحويل عبر واتساب</span>`;
+            } else {
+                bankBox.classList.add('hidden');
+                if (moyasarWrapper) moyasarWrapper.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+                submitBtn.innerHTML = `<i data-lucide="lock" class="w-4 h-4"></i> <span>الانتقال للدفع الآمن عبر ميسر</span>`;
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+        // مفتاح الربط العام لبوابة الدفع ميسر (Moyasar Publishable Key)
+        const MOYASAR_PUBLISHABLE_KEY = 'pk_live_eV7vET8BJUrpHH1PbWWqgKDBDorh525uecKaGZD21FGSoCeR';
+        const PENDING_ORDER_KEY = 'cardstore_pending_checkout_v1';
+
+        // عرض الطلب المعتمد من الخادم للعميل وحفظه محلياً للاستعلام السريع
+        function finalizeVerifiedOrderUI(orderRecord) {
+            if (!orderRecord) return;
+            const orderNumEl = document.getElementById('order-number');
+            if (orderNumEl) orderNumEl.textContent = orderRecord.orderId;
+
+            if (!ordersLog.some(o => o.orderId === orderRecord.orderId)) {
+                ordersLog.unshift(orderRecord);
+                saveLocalSnapshot();
+            }
+
+            // إرسال الأكواد تلقائياً عبر EmailJS إلى بريد العميل
+            sendOrderEmailToCustomer(orderRecord);
+
+            // تسجيل حدث الشراء في البيكسلات
+            trackPurchaseEvent(orderRecord.orderId, orderRecord.total);
+
+            // عرض الأكواد الرقمية في نافذة النجاح للعميل
+            const codesContainer = document.getElementById('delivered-codes-container');
+            if (codesContainer) {
+                codesContainer.innerHTML = (orderRecord.items || []).map(item => `
+                    <div class="p-4 rounded-2xl bg-darkBg border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-white text-sm">${item.name} <span class="text-brandGold">(${item.denomLabel})</span></h4>
+                            <p class="text-[11px] text-gray-400">${item.region || ''}</p>
+                            <code class="block mt-1.5 font-mono text-sm sm:text-base font-black text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 select-all">${item.code}</code>
+                        </div>
+                        <button type="button" onclick="copyDigitalCode('${item.code}', this)" class="px-4 py-2 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shrink-0 transition-colors">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>نسخ الكود</span>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // تفريغ السلة بعد التسليم الآمن
+            cart = [];
+            activeCoupon = null;
+            localStorage.removeItem(PENDING_ORDER_KEY);
+            updateCartUI();
+            renderProducts();
+
+            closeCheckoutModal();
+            const successModal = document.getElementById('success-modal');
+            if (successModal) {
+                successModal.classList.remove('hidden');
+                successModal.classList.add('flex');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        // التحقق من عملية الدفع عبر دالة الخادم المحمية (/.netlify/functions/verify-payment)
+        async function deliverPurchasedCodes(paymentMethod, customerEmail, customerPhone, total, moyasarPaymentId = null, customCart = null) {
+            const orderCart = Array.isArray(customCart) && customCart.length > 0 ? customCart : cart;
+            if (!moyasarPaymentId || orderCart.length === 0) {
+                showToast('خطأ في التحقق', 'بيانات عملية الدفع غير مكتملة', true);
+                return;
+            }
+
+            showToast('جاري التحقق الآمن...', 'يتم تأكيد الدفع من الخادم وإصدار الأكواد الرقمية');
+
+            try {
+                const response = await fetch('/.netlify/functions/verify-payment', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        paymentId: moyasarPaymentId,
+                        cart: orderCart,
+                        email: customerEmail,
+                        phone: customerPhone,
+                        paymentMethod
+                    })
+                });
+
+                const result = await response.json();
+                if (!response.ok || !result.success || !result.order) {
+                    showToast('تعذر إصدار الأكواد', result.error || 'فشل التحقق من عملية الدفع لدى الخادم', true);
+                    return;
+                }
+
+                finalizeVerifiedOrderUI(result.order);
+            } catch (err) {
+                console.error('Server verification error:', err);
+                showToast('خطأ في الاتصال بالخادم', 'تعذر التواصل مع خادم التحقق، تواصل مع الدعم الفني برقم العملية', true);
+            }
+        }
+
+        // استكمال التحقق تلقائياً عند عودة العميل من صفحة تحقق البنك (3D Secure Callback)
+        function checkMoyasarRedirectCallback() {
+            const params = new URLSearchParams(window.location.search);
+            const paymentId = params.get('id');
+            const status = params.get('status');
+
+            if (!paymentId) return;
+
+            // تنظيف الرابط من متغيرات الدفع بعد قراءتها
+            const cleanUrl = window.location.pathname + window.location.hash;
+            window.history.replaceState({}, document.title, cleanUrl);
+
+            if (status && status !== 'paid') {
+                showToast('لم يكتمل الدفع', 'تم إلغاء عملية الدفع أو رفضها من البنك', true);
+                return;
+            }
+
+            try {
+                const pendingRaw = localStorage.getItem(PENDING_ORDER_KEY);
+                if (!pendingRaw) return;
+                const pending = JSON.parse(pendingRaw);
+                if (pending && Array.isArray(pending.cart) && pending.cart.length > 0 && pending.email) {
+                    deliverPurchasedCodes(pending.paymentMethod || 'mada', pending.email, pending.phone || '', pending.total || 0, paymentId, pending.cart);
+                }
+            } catch (err) {
+                console.error('Callback restore error:', err);
+            }
+        }
+
+        function closeSuccessModal() {
+            const modal = document.getElementById('success-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function copyBankIban() {
+            const iban = document.getElementById('checkout-bank-iban')?.textContent?.trim() || '';
+            if (!iban) return;
+            fallbackCopyText(iban);
+            showToast('تم نسخ الآيبان', iban);
+        }
+
+        // معالجة نموذج الدفع (التحويل البنكي أو بوابة ميسر)
+        function processPayment(e) {
+            e.preventDefault();
+            if (cart.length === 0) {
+                showToast('السلة فارغة', 'يرجى إضافة بطاقات للسلة أولاً', true);
+                return;
+            }
+
+            const email = document.getElementById('customer-email').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const selectedMethod = document.querySelector('input[name="payment"]:checked')?.value || 'mada';
+            const { total } = calculateTotals();
+
+            if (!email || !phone) {
+                showToast('بيانات ناقصة', 'يرجى إدخال البريد الإلكتروني ورقم الجوال', true);
+                return;
+            }
+
+            // 1. إذا اختار العميل التحويل البنكي المباشر
+            if (selectedMethod === 'bank') {
+                let message = `مرحباً متجر كارد ستور،\nأرغب بتأكيد طلب تحويل بنكي:\n\n`;
+                message += `البريد الإلكتروني: ${email}\nرقم الجوال: ${phone}\n\nالبطاقات المطلوبة:\n`;
+                cart.forEach((item, idx) => {
+                    message += `${idx + 1}. ${item.name} (${item.denomLabel}) × ${item.quantity} = ${(item.price * item.quantity).toFixed(2)} ر.س\n`;
+                });
+                message += `\nالإجمالي المستحق: ${total.toFixed(2)} ر.س\nسأقوم بإرفاق صورة إيصال التحويل الآن.`;
+                const waUrl = `https://wa.me/${storeSettings.whatsappNumber}?text=${encodeURIComponent(message)}`;
+                window.open(waUrl, '_blank');
+                showToast('جاري تحويلك لواتساب', 'أرسل صورة إيصال التحويل لتفعيل طلبك فوراً');
+                return;
+            }
+
+            // 2. الدفع الإلكتروني عبر بوابة ميسر (Moyasar)
+            const moyasarWrapper = document.getElementById('moyasar-form-wrapper');
+            const submitBtn = document.getElementById('pay-submit-btn');
+
+            if (typeof Moyasar === 'undefined') {
+                showToast('تعذر تحميل البوابة', 'تحقق من اتصال الإنترنت ثم أعد المحاولة', true);
+                return;
+            }
+
+            if (moyasarWrapper) moyasarWrapper.classList.remove('hidden');
+            if (submitBtn) submitBtn.classList.add('hidden');
+
+            const formContainer = document.querySelector('.mysr-form');
+            if (formContainer) formContainer.innerHTML = '';
+
+            const amountInHalalas = Math.round(total * 100);
+            const callbackUrl = window.location.origin && window.location.origin.startsWith('http')
+                ? window.location.href.split('#')[0]
+                : 'https://cardstore-sa.netlify.app/';
+
+            try {
+                // حفظ بيانات السلة مؤقتاً قبل الدفع تحسباً لإعادة التوجيه عبر 3D Secure
+                localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify({
+                    cart,
+                    email,
+                    phone,
+                    paymentMethod: selectedMethod,
+                    total
+                }));
+
+                Moyasar.init({
+                    element: '.mysr-form',
+                    amount: amountInHalalas,
+                    currency: 'SAR',
+                    description: `طلب بطاقات رقمية من متجر كارد ستور - ${email}`,
+                    publishable_api_key: MOYASAR_PUBLISHABLE_KEY,
+                    callback_url: callbackUrl,
+                    methods: ['creditcard', 'stcpay'],
+                    apple_pay: {
+                        country: 'SA',
+                        label: 'CardStore - كارد ستور',
+                        validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate'
+                    },
+                    on_completed: function(payment) {
+                        if (payment && payment.status === 'paid') {
+                            deliverPurchasedCodes(selectedMethod, email, phone, total, payment.id);
+                        } else {
+                            showToast('لم يكتمل الدفع', 'يرجى التحقق من بيانات البطاقة والمحاولة مجدداً', true);
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error('Moyasar init error:', err);
+                showToast('خطأ في بوابة الدفع', 'تأكد من تفعيل مفتاح ميسر والرابط الرسمي للمتجر', true);
+            }
+        }
+
+        // دوال لوحة تحكم التاجر (Admin Auth & Dashboard)
+        function openAdminAuth() {
+            // إذا كان المشرف مسجّل الدخول مسبقاً، افتح لوحة التحكم مباشرة
+            if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+                openAdminDashboardPanel();
+                return;
+            }
+            const modal = document.getElementById('admin-auth-modal');
+            const err = document.getElementById('admin-auth-error');
+            const input = document.getElementById('admin-password-input');
+            if (err) err.classList.add('hidden');
+            if (input) input.value = '';
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
+
+        function closeAdminAuth() {
+            const modal = document.getElementById('admin-auth-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function openAdminDashboardPanel() {
+            const dash = document.getElementById('admin-dashboard-modal');
+            if (dash) {
+                dash.classList.remove('hidden');
+                dash.classList.add('flex');
+            }
+            const waInput = document.getElementById('setting-whatsapp');
+            const passInput = document.getElementById('setting-password');
+            const bName = document.getElementById('setting-bank-name');
+            const bOwner = document.getElementById('setting-bank-owner');
+            const bIban = document.getElementById('setting-bank-iban');
+            const commId = document.getElementById('setting-commercial-id');
+            if (waInput) waInput.value = storeSettings.whatsappNumber || '';
+            if (passInput) passInput.value = storeSettings.adminPassword || '';
+            if (bName) bName.value = storeSettings.bankName || '';
+            if (bOwner) bOwner.value = storeSettings.bankOwner || '';
+            if (bIban) bIban.value = storeSettings.bankIban || '';
+            if (commId) commId.value = storeSettings.commercialId || '';
+
+            resetProductForm();
+            renderAdminProducts();
+            populateInventorySelects();
+            renderAdminInventory();
+            renderAdminOrders();
+            renderAdminCoupons();
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('admin-email-input').value.trim();
+            const password = document.getElementById('admin-password-input').value;
+            const err = document.getElementById('admin-auth-error');
+            const loginBtn = document.getElementById('admin-login-btn');
+
+            if (err) err.classList.add('hidden');
+            if (loginBtn) {
+                loginBtn.disabled = true;
+                loginBtn.textContent = 'جاري التحقق...';
+            }
+
+            firebase.auth().signInWithEmailAndPassword(email, password)
+                .then(() => {
+                    closeAdminAuth();
+                    openAdminDashboardPanel();
+                    showToast('تم تسجيل الدخول', 'مرحباً بك في لوحة تحكم كارد ستور');
+                })
+                .catch((error) => {
+                    console.error('Admin Auth Error:', error);
+                    if (err) {
+                        err.textContent = 'البريد الإلكتروني أو كلمة المرور غير صحيحة!';
+                        err.classList.remove('hidden');
+                    }
+                })
+                .finally(() => {
+                    if (loginBtn) {
+                        loginBtn.disabled = false;
+                        loginBtn.textContent = 'دخول إلى الإدارة';
+                    }
+                });
+        }
+
+        function closeAdminDashboard() {
+            const dash = document.getElementById('admin-dashboard-modal');
+            if (dash) {
+                dash.classList.add('hidden');
+                dash.classList.remove('flex');
+            }
+            if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) {
+                firebase.auth().signOut().catch(err => console.error('Sign out error:', err));
+            }
+            if (window.location.hash === '#admin') {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+        }
+
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab-content').forEach(el => {
+                el.classList.add('hidden');
+                el.classList.remove('grid');
+            });
+            const target = document.getElementById(`admin-tab-${tabName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                if (tabName === 'products' || tabName === 'inventory' || tabName === 'coupons') {
+                    target.classList.add('grid');
+                }
+            }
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                if (btn.dataset.admintab === tabName) {
+                    btn.className = 'admin-tab-btn active py-3.5 px-4 text-sm font-bold border-b-2 border-brandGold text-brandGold flex items-center gap-2 shrink-0';
+                } else {
+                    btn.className = 'admin-tab-btn py-3.5 px-4 text-sm font-bold border-b-2 border-transparent text-gray-400 hover:text-white flex items-center gap-2 shrink-0';
+                }
+            });
+        }
+
+        function addDenomInputRow(label = '', price = '', existingKeys = []) {
+            const container = document.getElementById('admin-denoms-container');
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2 denom-input-row';
+            row.dataset.keys = JSON.stringify(existingKeys || []);
+            row.innerHTML = `
+                <input type="text" placeholder="الفئة (مثل $10)" value="${label}" required class="denom-label flex-1 bg-darkBg border border-darkBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                <input type="number" step="0.01" placeholder="السعر" value="${price}" required class="denom-price w-24 bg-darkBg border border-darkBorder rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+                <button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-xl bg-red-500/10 text-red-400 hover:bg-red-500/20">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            `;
+            container.appendChild(row);
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function resetProductForm() {
+            const form = document.getElementById('admin-product-form');
+            if (form) form.reset();
+            const editId = document.getElementById('edit-product-id');
+            if (editId) editId.value = '';
+            const title = document.getElementById('product-form-title');
+            if (title) title.innerHTML = `<i data-lucide="plus-circle" class="w-5 h-5 text-brandGold"></i><span>إضافة بطاقة رقمية جديدة</span>`;
+            const cancelBtn = document.getElementById('cancel-edit-btn');
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+            const container = document.getElementById('admin-denoms-container');
+            if (container) {
+                container.innerHTML = '';
+                addDenomInputRow('', '');
+            }
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function saveProductFromAdmin(e) {
+            e.preventDefault();
+            const editId = document.getElementById('edit-product-id').value.trim();
+            const name = document.getElementById('prod-name').value.trim();
+            const category = document.getElementById('prod-category').value;
+            const region = document.getElementById('prod-region').value.trim();
+            const brandTag = document.getElementById('prod-brand').value.trim();
+            const gradient = document.getElementById('prod-gradient').value;
+            const description = document.getElementById('prod-desc').value.trim();
+            const redeemInstructions = document.getElementById('prod-redeem').value.trim();
+
+            const rows = document.querySelectorAll('.denom-input-row');
+            const denominations = [];
+            rows.forEach(row => {
+                const label = row.querySelector('.denom-label').value.trim();
+                const price = parseFloat(row.querySelector('.denom-price').value);
+                let keys = [];
+                try { keys = JSON.parse(row.dataset.keys || '[]'); } catch { keys = []; }
+                if (label && !isNaN(price)) {
+                    denominations.push({ label, price, keys });
+                }
+            });
+
+            if (denominations.length === 0) {
+                showToast('تنبيه', 'أضف فئة سعرية واحدة على الأقل', true);
+                return;
+            }
+
+            const meta = categoryMeta[category] || categoryMeta.games;
+            const productObj = {
+                id: editId || `prod-${Date.now()}`,
+                name,
+                category,
+                categoryName: meta.name,
+                badgeColor: meta.badge,
+                icon: meta.icon,
+                region,
+                brandTag,
+                gradient,
+                description,
+                redeemInstructions,
+                denominations
+            };
+
+            if (editId) {
+                const idx = productsData.findIndex(p => p.id === editId);
+                if (idx !== -1) productsData[idx] = productObj;
+                showToast('تم التحديث', `تم تعديل البطاقة: ${name}`);
+            } else {
+                productsData.push(productObj);
+                showToast('تمت الإضافة', `تمت إضافة البطاقة: ${name}`);
+            }
+
+            saveStoreData();
+            resetProductForm();
+            renderAdminProducts();
+            populateInventorySelects();
+            renderAdminInventory();
+            renderProducts();
+        }
+
+        function editAdminProduct(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('edit-product-id').value = product.id;
+            document.getElementById('prod-name').value = product.name;
+            document.getElementById('prod-category').value = product.category;
+            document.getElementById('prod-region').value = product.region;
+            document.getElementById('prod-brand').value = product.brandTag;
+            document.getElementById('prod-gradient').value = product.gradient;
+            document.getElementById('prod-desc').value = product.description;
+            document.getElementById('prod-redeem').value = product.redeemInstructions || '';
+
+            document.getElementById('product-form-title').innerHTML = `<i data-lucide="edit-3" class="w-5 h-5 text-brandGold"></i><span>تعديل البطاقة: ${product.name}</span>`;
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            const container = document.getElementById('admin-denoms-container');
+            container.innerHTML = '';
+            product.denominations.forEach(d => addDenomInputRow(d.label, d.price, d.keys || []));
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function addCouponFromAdmin(e) {
+            e.preventDefault();
+            const code = document.getElementById('coupon-code-input').value.trim().toUpperCase();
+            const percent = parseFloat(document.getElementById('coupon-percent-input').value);
+            if (!code || isNaN(percent) || percent <= 0 || percent > 90) return;
+
+            if (!Array.isArray(storeSettings.coupons)) storeSettings.coupons = [];
+            const existingIdx = storeSettings.coupons.findIndex(c => c.code === code);
+            if (existingIdx !== -1) {
+                storeSettings.coupons[existingIdx].discountPercent = percent;
+            } else {
+                storeSettings.coupons.push({ code, discountPercent: percent });
+            }
+
+            saveStoreData();
+            document.getElementById('coupon-code-input').value = '';
+            document.getElementById('coupon-percent-input').value = '';
+            renderAdminCoupons();
+            applySettingsToUI();
+            showToast('تم حفظ الكوبون', `كود الخصم ${code} بنسبة ${percent}% جاهز للاستخدام`);
+        }
+
+        function deleteAdminCoupon(code) {
+            if (!Array.isArray(storeSettings.coupons)) return;
+            storeSettings.coupons = storeSettings.coupons.filter(c => c.code !== code);
+            saveStoreData();
+            renderAdminCoupons();
+            applySettingsToUI();
+            showToast('تم الحذف', `تم حذف كوبون ${code}`);
+        }
+
+        function renderAdminCoupons() {
+            const container = document.getElementById('admin-coupons-list');
+            if (!container) return;
+            const list = Array.isArray(storeSettings.coupons) ? storeSettings.coupons : [];
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="p-8 text-center bg-darkCard border border-darkBorder rounded-2xl text-gray-400 text-sm">لا توجد كوبونات خصم مضافة حالياً.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map(c => `
+                <div class="p-4 rounded-2xl bg-darkCard border border-darkBorder flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-brandGold/15 text-brandGold flex items-center justify-center font-black">
+                            %
+                        </div>
+                        <div>
+                            <span class="font-mono font-black text-base text-white tracking-wider">${c.code}</span>
+                            <span class="block text-xs text-emerald-400 font-bold">خصم ${c.discountPercent}% على إجمالي السلة</span>
+                        </div>
+                    </div>
+                    <button type="button" onclick="deleteAdminCoupon('${c.code}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-bold flex items-center gap-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>حذف</span>
+                    </button>
+                </div>
+            `).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function deleteAdminProduct(productId) {
+            productsData = productsData.filter(p => p.id !== productId);
+            saveStoreData();
+            renderAdminProducts();
+            renderProducts();
+            showToast('تم الحذف', 'تم حذف البطاقة من المتجر');
+        }
+
+        function renderAdminProducts() {
+            document.getElementById('admin-products-count').textContent = productsData.length;
+            const list = document.getElementById('admin-products-list');
+
+            if (productsData.length === 0) {
+                list.innerHTML = `<div class="p-8 text-center bg-darkCard border border-darkBorder rounded-2xl text-gray-400 text-sm">لا توجد بطاقات مضافة حالياً.</div>`;
+                return;
+            }
+
+            list.innerHTML = productsData.map(p => {
+                const totalStock = p.denominations.reduce((sum, d) => sum + (d.keys || []).length, 0);
+                return `
+                    <div class="p-4 rounded-2xl bg-darkCard border border-darkBorder flex flex-wrap sm:flex-nowrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${p.gradient} flex items-center justify-center text-white font-black text-xs text-center p-1 shrink-0">
+                                ${p.brandTag}
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-white text-sm">${p.name}</h4>
+                                    <span class="text-[10px] px-2 py-0.5 rounded bg-darkBg text-gray-300 border border-darkBorder">${p.categoryName}</span>
+                                </div>
+                                <p class="text-xs text-gray-400 mt-0.5">${p.denominations.length} فئات سعرية • إجمالي الأكواد المتوفرة: <strong class="${totalStock > 0 ? 'text-emerald-400' : 'text-red-400'}">${totalStock}</strong></p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button onclick="editAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-darkBg hover:bg-brandPurple/20 border border-darkBorder text-xs font-bold text-gray-200 flex items-center gap-1 transition-colors">
+                                <i data-lucide="edit-2" class="w-3.5 h-3.5 text-brandGold"></i>
+                                <span>تعديل</span>
+                            </button>
+                            <button onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 text-xs font-bold text-red-400 flex items-center gap-1 transition-colors">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                <span>حذف</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function populateInventorySelects() {
+            const prodSelect = document.getElementById('inv-product-select');
+            prodSelect.innerHTML = productsData.map(p => `<option value="${p.id}">${p.name} (${p.region})</option>`).join('');
+            updateInventoryDenomSelect();
+        }
+
+        function updateInventoryDenomSelect() {
+            const prodId = document.getElementById('inv-product-select').value;
+            const product = productsData.find(p => p.id === prodId);
+            const denomSelect = document.getElementById('inv-denom-select');
+            if (!product) {
+                denomSelect.innerHTML = '';
+                return;
+            }
+            denomSelect.innerHTML = product.denominations.map((d, idx) => 
+                `<option value="${idx}">${d.label} - (${d.price} ر.س) [المتوفر: ${(d.keys || []).length}]</option>`
+            ).join('');
+        }
+
+        function addKeysToInventory(e) {
+            e.preventDefault();
+            const prodId = document.getElementById('inv-product-select').value;
+            const denomIdx = parseInt(document.getElementById('inv-denom-select').value, 10);
+            const rawText = document.getElementById('inv-keys-textarea').value;
+
+            const newKeys = rawText.split('\n').map(k => k.trim()).filter(k => k.length > 0);
+            if (newKeys.length === 0) return;
+
+            const product = productsData.find(p => p.id === prodId);
+            if (product && product.denominations[denomIdx]) {
+                if (!product.denominations[denomIdx].keys) product.denominations[denomIdx].keys = [];
+                product.denominations[denomIdx].keys.push(...newKeys);
+                
+                saveStoreData();
+                document.getElementById('inv-keys-textarea').value = '';
+                updateInventoryDenomSelect();
+                renderAdminInventory();
+                renderProducts();
+                showToast('تم تحديث المخزون', `تمت إضافة ${newKeys.length} كود بنجاح`);
+            }
+        }
+
+        function clearDenomKeys(prodId, denomIdx) {
+            const product = productsData.find(p => p.id === prodId);
+            if (product && product.denominations[denomIdx]) {
+                product.denominations[denomIdx].keys = [];
+                saveStoreData();
+                updateInventoryDenomSelect();
+                renderAdminInventory();
+                renderProducts();
+                showToast('تم التفريغ', 'تم مسح أكواد هذه الفئة');
+            }
+        }
+
+        function renderAdminInventory() {
+            const container = document.getElementById('admin-inventory-list');
+            container.innerHTML = productsData.map(p => `
+                <div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-3">
+                    <div class="flex items-center justify-between border-b border-darkBorder pb-2">
+                        <h4 class="font-bold text-white text-sm">${p.name} <span class="text-xs text-gray-400">(${p.region})</span></h4>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${p.denominations.map((d, idx) => {
+                            const count = (d.keys || []).length;
+                            return `
+                                <div class="p-3 rounded-xl bg-darkBg border border-darkBorder flex items-center justify-between">
+                                    <div>
+                                        <span class="text-xs font-bold text-white block">${d.label} (${d.price} ر.س)</span>
+                                        <span class="text-[11px] font-bold ${count > 0 ? 'text-emerald-400' : 'text-red-400'}">
+                                            ${count > 0 ? `${count} أكواد جاهزة` : 'نفدت الكمية (0)'}
+                                        </span>
+                                    </div>
+                                    ${count > 0 ? `
+                                        <button onclick="clearDenomKeys('${p.id}', ${idx})" class="text-[11px] text-red-400 hover:underline">تفريغ</button>
+                                    ` : ''}
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAdminOrders() {
+            document.getElementById('admin-orders-badge').textContent = ordersLog.length;
+            const tbody = document.getElementById('admin-orders-tbody');
+
+            if (ordersLog.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-500">لا توجد طلبات مسجلة حتى الآن.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = ordersLog.map(order => `
+                <tr class="hover:bg-darkBg/40">
+                    <td class="p-4 font-mono font-bold text-brandGold">${order.orderId}</td>
+                    <td class="p-4 text-xs">
+                        <div class="font-bold text-white">${order.email}</div>
+                        <div class="text-gray-400" dir="ltr">${order.phone}</div>
+                    </td>
+                    <td class="p-4 text-xs space-y-1">
+                        ${order.items.map(it => `
+                            <div class="bg-darkBg px-2.5 py-1 rounded-lg border border-darkBorder">
+                                <span class="text-white font-bold">${it.name} (${it.denomLabel}):</span>
+                                <code class="font-mono text-emerald-400 mr-1">${it.code}</code>
+                            </div>
+                        `).join('')}
+                    </td>
+                    <td class="p-4 text-xs font-bold">${order.payment}</td>
+                    <td class="p-4 font-black text-brandGold">${Number(order.total).toFixed(2)} ر.س</td>
+                    <td class="p-4 text-xs text-gray-400">${order.date}</td>
+                </tr>
+            `).join('');
+        }
+
+        function clearOrdersLog() {
+            ordersLog = [];
+            saveStoreData();
+            renderAdminOrders();
+            showToast('تم المسح', 'تم مسح سجل الطلبات');
+        }
+
+        function saveStoreSettings(e) {
+            e.preventDefault();
+            const wa = document.getElementById('setting-whatsapp').value.trim();
+            const pass = document.getElementById('setting-password').value.trim();
+            if (wa) storeSettings.whatsappNumber = wa;
+            if (pass) storeSettings.adminPassword = pass;
+            storeSettings.bankName = document.getElementById('setting-bank-name').value.trim();
+            storeSettings.bankOwner = document.getElementById('setting-bank-owner').value.trim();
+            storeSettings.bankIban = document.getElementById('setting-bank-iban').value.trim();
+            storeSettings.commercialId = document.getElementById('setting-commercial-id').value.trim();
+            saveStoreData();
+            applySettingsToUI();
+            showToast('تم الحفظ', 'تم تحديث إعدادات المتجر والحساب البنكي بنجاح');
+        }
+
+        function exportBackupJSON() {
+            const backupData = {
+                productsData,
+                ordersLog,
+                storeSettings,
+                exportedAt: new Date().toISOString()
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `CardStore_Backup_${new Date().toISOString().slice(0,10)}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+            showToast('تم التصدير', 'تم تحميل ملف النسخة الاحتياطية بنجاح');
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.productsData) productsData = parsed.productsData;
+                    if (parsed.ordersLog) ordersLog = parsed.ordersLog;
+                    if (parsed.storeSettings) storeSettings = parsed.storeSettings;
+                    saveStoreData();
+                    applySettingsToUI();
+                    renderAdminProducts();
+                    populateInventorySelects();
+                    renderAdminInventory();
+                    renderAdminOrders();
+                    renderAdminCoupons();
+                    renderProducts();
+                    showToast('تم الاستيراد', 'تمت استعادة بيانات المتجر والمخزون بنجاح');
+                } catch (err) {
+                    showToast('خطأ في الملف', 'صيغة ملف النسخة الاحتياطية غير صالحة', true);
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function resetStoreToFactory() {
+            localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
+            localStorage.removeItem(STORAGE_KEYS.ORDERS);
+            localStorage.removeItem(STORAGE_KEYS.SETTINGS);
+            storeSettings = {
+                adminPassword: '1234',
+                whatsappNumber: '966500000000',
+                bankName: 'مصرف الراجحي',
+                bankOwner: 'متجر كارد ستور',
+                bankIban: 'SA0000000000000000000000',
+                commercialId: '',
+                coupons: [{ code: 'SAVE10', discountPercent: 10 }]
+            };
+            loadStoreData();
+            applySettingsToUI();
+            renderAdminProducts();
+            populateInventorySelects();
+            renderAdminInventory();
+            renderAdminOrders();
+            renderAdminCoupons();
+            renderProducts();
+            showToast('تمت الاستعادة', 'تمت إعادة المتجر إلى الإعدادات الافتراضية');
+        }
+
+        function fallbackCopyText(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            textArea.style.opacity = "0";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function copyDigitalCode(code, btnElement) {
+            fallbackCopyText(code);
+            const originalHTML = btnElement.innerHTML;
+            btnElement.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5"></i> <span>تم النسخ!</span>`;
+            btnElement.classList.replace('bg-brandPurple', 'bg-emerald-600');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+            showToast('تم نسخ الكود', `تم نسخ الكود ${code} إلى الحافظة`);
+            setTimeout(() => {
+                btnElement.innerHTML = originalHTML;
+                btnElement.classList.replace('bg-emerald-600', 'bg-brandPurple');
+                if (typeof lucide !== 'undefined') lucide.createIcons();
+            }, 2000);
+        }
+
+        function copyPromoCode(code) {
+            fallbackCopyText(code);
+            showToast('تم نسخ الكوبون', `تم نسخ كود الخصم (${code})، استخدمه في السلة!`);
+        }
+
+        function openLegalModal(type) {
+            const modal = document.getElementById('legal-modal');
+            const title = document.getElementById('legal-modal-title');
+            const content = document.getElementById('legal-modal-content');
+
+            if (type === 'terms') {
+                title.textContent = 'الشروط والأحكام';
+                content.innerHTML = `
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-white text-base">1. طبيعة المنتجات الرقمية</h4>
+                        <p>جميع المنتجات المعروضة في متجر كارد ستور هي بطاقات وأكواد رقمية تُسلّم إلكترونياً بشكل فوري فور إتمام عملية الدفع.</p>
+                        
+                        <h4 class="font-bold text-white text-base">2. سياسة الاستبدال والاسترجاع</h4>
+                        <p>نظراً لطبيعة البطاقات الرقمية وحساسيتها، لا يمكن استرجاع أو استبدال الكود الرقمي بعد إرساله وظهوره للعميل، إلا في حال ثبوت وجود خلل تقني في الكود نفسه من المصدر.</p>
+                        
+                        <h4 class="font-bold text-white text-base">3. مسؤولية اختيار المنطقة (Region)</h4>
+                        <p>يلتزم العميل بالتأكد من توافق منطقة البطاقة (مثل الحساب السعودي أو الأمريكي) مع حسابه الشخصي قبل إتمام عملية الشراء، حيث لا يتحمل المتجر مسؤولية اختيار منطقة غير متوافقة.</p>
+                        
+                        <h4 class="font-bold text-white text-base">4. الاستخدام الشخصي</h4>
+                        <p>يُمنع استخدام البطاقات أو الأكواد في أي أنشطة مخالفة للأنظمة أو إعادة بيعها بطرق غير نظامية.</p>
+                    </div>
+                `;
+            } else {
+                title.textContent = 'سياسة الخصوصية';
+                content.innerHTML = `
+                    <div class="space-y-3">
+                        <h4 class="font-bold text-white text-base">1. جمع المعلومات</h4>
+                        <p>نحرص في كارد ستور على خصوصية بياناتك؛ نقوم فقط بجمع البريد الإلكتروني ورقم الجوال لغرض إرسال الأكواد الرقمية وتوثيق الطلبات وتقديم الدعم الفني.</p>
+                        
+                        <h4 class="font-bold text-white text-base">2. حماية بيانات الدفع</h4>
+                        <p>جميع عمليات الدفع تتم عبر قنوات مشفرة وآمنة تماماً، ولا يقوم المتجر بتخزين أي بيانات سرية لبطاقاتك البنكية أو الائتمانية.</p>
+                        
+                        <h4 class="font-bold text-white text-base">3. عدم مشاركة البيانات</h4>
+                        <p>نتعهد بعدم بيع أو تأجير أو مشاركة بياناتك الشخصية مع أي طرف ثالث لأغراض تسويقية أو إعلانية.</p>
+                        
+                        <h4 class="font-bold text-white text-base">4. التواصل والدعم</h4>
+                        <p>يحق لك التواصل معنا عبر الدعم الفني في أي وقت للاستفسار عن طلباتك السابقة أو طلب تحديث بياناتك.</p>
+                    </div>
+                `;
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeLegalModal() {
+            const modal = document.getElementById('legal-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openMyOrdersModal() {
+            const modal = document.getElementById('my-orders-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeMyOrdersModal() {
+            const modal = document.getElementById('my-orders-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function searchCustomerOrders(e) {
+            e.preventDefault();
+            const query = document.getElementById('lookup-order-input').value.trim().toLowerCase();
+            const resultsBox = document.getElementById('my-orders-results');
+            if (!query) return;
+
+            const matched = ordersLog.filter(o =>
+                (o.phone && o.phone.toLowerCase().includes(query)) ||
+                (o.email && o.email.toLowerCase() === query) ||
+                (o.orderId && o.orderId.toLowerCase() === query)
+            );
+
+            if (matched.length === 0) {
+                resultsBox.innerHTML = `
+                    <div class="p-6 text-center rounded-2xl bg-darkBg border border-darkBorder space-y-2">
+                        <p class="text-sm font-bold text-white">لم يتم العثور على طلبات مطابقة!</p>
+                        <p class="text-xs text-gray-400">تأكد من كتابة رقم الجوال أو البريد الإلكتروني بنفس الصيغة التي اشتريت بها.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            resultsBox.innerHTML = matched.map(order => `
+                <div class="p-4 rounded-2xl bg-darkBg border border-darkBorder space-y-3">
+                    <div class="flex items-center justify-between border-b border-darkBorder pb-2 text-xs">
+                        <span class="font-mono font-bold text-brandGold">${order.orderId}</span>
+                        <span class="text-gray-400">${order.date}</span>
+                    </div>
+                    <div class="space-y-2">
+                        ${(order.items || []).map(it => `
+                            <div class="p-2.5 rounded-xl bg-darkCard border border-darkBorder flex items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-xs font-bold text-white block">${it.name} (${it.denomLabel})</span>
+                                    <code class="font-mono text-xs sm:text-sm font-black text-emerald-400 select-all">${it.code}</code>
+                                </div>
+                                <button type="button" onclick="copyDigitalCode('${it.code}', this)" class="px-2.5 py-1.5 rounded-lg bg-brandPurple hover:bg-purple-600 text-white text-xs font-bold flex items-center gap-1 shrink-0">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>نسخ</span>
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function openRedeemModal(productId) {
+            const product = productsData.find(p => p.id === productId);
+            if (!product) return;
+            document.getElementById('redeem-modal-title').textContent = `طريقة تفعيل: ${product.name}`;
+            document.getElementById('redeem-modal-body').textContent = product.redeemInstructions || '1. انسخ الكود الرقمي بعد إتمام الشراء.\n2. افتح المنصة أو اللعبة الرسمية واختر استرداد الرمز (Redeem Code).\n3. ألصق الكود واضغط تأكيد لإضافة الرصيد فوراً.';
+            const modal = document.getElementById('redeem-guide-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (typeof lucide !== 'undefined') lucide.createIcons();
+        }
+
+        function closeRedeemModal() {
+            const modal = document.getElementById('redeem-guide-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        let toastTimeout;
+        function showToast(title, message, isError = false) {
+            const toast = document.getElementById('toast');
+            const iconBox = document.getElementById('toast-icon');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            if (isError) {
+                toast.classList.replace('border-brandPurple/50', 'border-red-500/50');
+                iconBox.className = 'w-8 h-8 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center shrink-0';
+            } else {
+                toast.classList.replace('border-red-500/50', 'border-brandPurple/50');
+                iconBox.className = 'w-8 h-8 rounded-full bg-brandPurple/20 text-brandPurple flex items-center justify-center shrink-0';
+            }
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
