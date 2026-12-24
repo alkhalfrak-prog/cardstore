@@ -1549,7 +1549,10 @@
                 if (!res.ok || !data.paymentUrl) throw new Error(data.error || 'تعذر إنشاء صفحة الدفع لدى Tap');
                 window.location.href = data.paymentUrl;
             } catch (err) {
-                const errorMsg = err.message || 'تأكد من ضبط TAP_SECRET_KEY في إعدادات الاستضافة';
+                let errorMsg = err.message || 'تأكد من ضبط TAP_SECRET_KEY في إعدادات الاستضافة';
+                if (errorMsg.includes('Failed to parse URL') || errorMsg.includes('Failed to fetch')) {
+                    errorMsg = 'لا يمكن تجربة بوابة الدفع من داخل شاشة المعاينة! يرجى رفع الملف إلى GitHub ثم فتح رابط متجرك الحقيقي: https://cardstore-jet.vercel.app/';
+                }
                 if (errBox) {
                     errBox.textContent = errorMsg;
                     errBox.classList.remove('hidden');
