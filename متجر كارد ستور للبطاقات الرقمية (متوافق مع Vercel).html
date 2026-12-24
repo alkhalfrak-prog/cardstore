@@ -476,25 +476,25 @@
                     <div>
                         <label class="block text-xs text-gray-400 mb-1">البريد الإلكتروني <span class="text-red-400">*</span></label>
                         <input type="email" id="customer-email" required placeholder="example@domain.com" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" dir="ltr">
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-1">رقم الجوال (واتساب لإرسال نسخة من الكود) <span class="text-red-400">*</span></label>
-                        <input type="tel" id="customer-phone" required placeholder="05XXXXXXXX" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none" dir="ltr">
-                    </div>
-                </div>
+                        <label id="tabby-option-label" class="cursor-pointer">
+                            <input type="radio" name="payment" id="payment-tabby" value="tabby" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-emerald-400 peer-checked:bg-emerald-500/10 flex flex-col justify-between transition-all h-full">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-sm text-white">تابي (4 دفعات)</span>
+                                    <span class="text-xs font-black px-2 py-0.5 rounded bg-emerald-400 text-darkBg">tabby</span>
+                                </div>
+                                <span id="tabby-subtext" class="text-[11px] text-emerald-400 mt-1.5 font-bold">قسّمها على 4 دفعات بدون فوائد</span>
+                            </div>
+                        </label>
 
-                <div class="space-y-3">
-                    <h4 class="text-sm font-bold text-brandGold flex items-center gap-1.5">
-                        <i data-lucide="wallet" class="w-4 h-4"></i>
-                        <span>اختر وسيلة الدفع المناسبة</span>
-                    </h4>
-
-                    <div class="grid grid-cols-2 gap-3" id="payment-methods">
-                        <label class="cursor-pointer">
-                            <input type="radio" name="payment" value="mada" onchange="handlePaymentMethodChange()" class="peer sr-only" checked>
-                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-brandPurple peer-checked:bg-brandPurple/10 flex items-center justify-between transition-all">
-                                <span class="font-bold text-sm text-white">مدى (mada)</span>
-                                <span class="text-xs font-black text-blue-400">Tap</span>
+                        <label id="tamara-option-label" class="cursor-pointer">
+                            <input type="radio" name="payment" id="payment-tamara" value="tamara" onchange="handlePaymentMethodChange()" class="peer sr-only">
+                            <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-amber-400 peer-checked:bg-amber-500/10 flex flex-col justify-between transition-all h-full">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-sm text-white">تمارا (4 دفعات)</span>
+                                    <span class="text-xs font-black px-2 py-0.5 rounded bg-gradient-to-r from-amber-300 to-rose-300 text-darkBg">tamara</span>
+                                </div>
+                                <span id="tamara-subtext" class="text-[11px] text-emerald-400 mt-1.5 font-bold">قسّمها على 4 دفعات بدون فوائد</span>
                             </div>
                         </label>
                         <label class="cursor-pointer">
