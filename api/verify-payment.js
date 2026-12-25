@@ -1,10 +1,11 @@
 /**
- * دالة Vercel Serverless للتحقق الآمن من دفع Tap Payments وتسليم الأكواد الرقمية من الخادم.
+ * دالة Vercel Serverless للتحقق الآمن من دفع Tap Payments وتسليم الأكواد الرقمية من عقدة محمية.
  * ضع هذا الكود داخل: api/verify-payment.js
+ *
  * المتغيرات البيئية المطلوبة في Vercel (Settings -> Environment Variables):
- * - TAP_SECRET_KEY           : المفتاح السري الخاص بك من لوحة تحكم Tap
- * - FIREBASE_DATABASE_URL    : رابط قاعدة بيانات Firebase
- * - FIREBASE_DATABASE_SECRET : رمز صلاحية الخادم للوصول للعقد المغلقة
+ * - TAP_SECRET_KEY           : المفتاح السري الخاص بك من Tap (sk_test_... أو sk_live_...)
+ * - FIREBASE_DATABASE_URL    : https://cardstore-a5f29-default-rtdb.firebaseio.com
+ * - FIREBASE_DATABASE_SECRET : رمز صلاحية الخادم للوصول للعقد المغلقة (secret_keys)
  */
 
 module.exports = async (req, res) => {
@@ -28,7 +29,20 @@ module.exports = async (req, res) => {
             return res.status(500).json({ error: 'لم يتم ضبط TAP_SECRET_KEY في إعدادات Vercel' });
         }
 
-        // 1. التحقق الفعلي من حالة الدفع لدى خادم Tap باستخدام المفتاح السري
+        const authQuery = FIREBASE_SECRET ? `?auth=${encodeURIComponent(FIREBASE_SECRET)}` : '';
+
+        // 1. منع تكرار استخدام نفس عملية الدفع (Double Spend Protection)
+        const ordersCheckRes = await fetch(`${FIREBASE_DB_URL}/cardstore/orders.json${authQuery}`);
+        const existingOrdersData = await ordersCheckRes.json();
+        if (existingOrdersData) {
+            const ordersList = Array.isArray(existingOrdersData) ? existingOrdersData : Object.values(existingOrdersData);
+            const alreadyUsed = ordersList.some(o => o && o.paymentRef === paymentId);
+            if (alreadyUsed) {
+                return res.status(409).json({ error: 'تم تسليم أكواد عملية الدفع هذه مسبقاً.' });
+            }
+        }
+
+        // 2. التحقق الفعلي من حالة الدفع لدى خادم Tap باستخدام المفتاح السري
         const tapRes = await fetch(`https://api.tap.company/v2/charges/${encodeURIComponent(paymentId)}`, {
             method: 'GET',
             headers: {
@@ -46,52 +60,53 @@ module.exports = async (req, res) => {
             return res.status(402).json({ error: `عملية الدفع غير مكتملة (${payment.status})` });
         }
 
-        // 2. جلب المنتجات والأكواد من Firebase بصلاحيات الخادم
-        const authQuery = FIREBASE_SECRET ? `?auth=${encodeURIComponent(FIREBASE_SECRET)}` : '';
-        const [productsRes, existingOrdersRes] = await Promise.all([
+        // 3. جلب المنتجات (للأسعار) والأكواد السرية من العقدة المحمية (secret_keys)
+        const [productsRes, secretKeysRes] = await Promise.all([
             fetch(`${FIREBASE_DB_URL}/cardstore/products.json${authQuery}`),
-            fetch(`${FIREBASE_DB_URL}/cardstore/orders.json${authQuery}`)
+            fetch(`${FIREBASE_DB_URL}/cardstore/secret_keys.json${authQuery}`)
         ]);
-        const productsData = await productsRes.json();
-        const existingOrdersRaw = await existingOrdersRes.json();
 
-        // منع إعادة استخدام نفس رقم عملية الدفع (Double Spend Protection)
-        if (existingOrdersRaw && typeof existingOrdersRaw === 'object') {
-            const existingOrdersList = Array.isArray(existingOrdersRaw) ? existingOrdersRaw : Object.values(existingOrdersRaw);
-            const alreadyUsed = existingOrdersList.some(o => o && o.paymentRef === paymentId);
-            if (alreadyUsed) {
-                return res.status(409).json({ error: 'تم استخدام عملية الدفع هذه وتسليم الأكواد مسبقاً' });
-            }
-        }
+        const productsData = await productsRes.json();
+        let secretKeysData = await secretKeysRes.json();
 
         if (!productsData || !Array.isArray(productsData)) {
-            return res.status(500).json({ error: 'تعذر قراءة المخزون من قاعدة البيانات' });
+            return res.status(500).json({ error: 'تعذر قراءة المنتجات من قاعدة البيانات' });
         }
 
-        // 3. حساب الإجمالي الفعلي من قاعدة البيانات والتحقق من مطابقة المبلغ المدفوع
+        if (!secretKeysData || typeof secretKeysData !== 'object') {
+            secretKeysData = {};
+        }
+
+        // 4. حساب الإجمالي الفعلي والتحقق من توفر الأكواد في عقدة secret_keys
         let expectedSubtotal = 0;
         for (const item of cart) {
             const product = productsData.find(p => p && p.id === item.productId);
             const denom = product?.denominations?.[item.denomIndex];
-            if (!denom || !Array.isArray(denom.keys) || denom.keys.length < item.quantity) {
-                return res.status(409).json({ error: `الكمية غير متوفرة حالياً للمنتج: ${item.name || item.productId}` });
+            const availableKeys = secretKeysData?.[item.productId]?.[item.denomIndex];
+
+            if (!denom || !Array.isArray(availableKeys) || availableKeys.length < item.quantity) {
+                return res.status(409).json({
+                    error: `الكمية غير متوفرة حالياً في المخزون الآمن للمنتج: ${item.name || item.productId}`
+                });
             }
             expectedSubtotal += Number(denom.price) * Number(item.quantity);
         }
 
+        // تشديد مطابقة المبلغ المدفوع (90% لدعم كوبونات الخصم المعتمدة)
         const paidAmountSAR = Number(payment.amount);
-        // تشديد مطابقة المبلغ المدفوع (يسمح بخصم حتى 10% للكوبونات، ولا يقبل مبالغ ناقصة)
         if (paidAmountSAR <= 0 || paidAmountSAR < expectedSubtotal * 0.9) {
             return res.status(402).json({ error: 'المبلغ المدفوع غير مطابق لقيمة الطلب' });
         }
 
-        // 4. سحب الأكواد الرقمية من المخزون وحذفها من قاعدة البيانات
+        // 5. سحب الأكواد الرقمية من عقدة secret_keys المحمية وحذفها فوراً
         const deliveredItems = [];
         for (const item of cart) {
             const product = productsData.find(p => p && p.id === item.productId);
             const denom = product.denominations[item.denomIndex];
+            const keyList = secretKeysData[item.productId][item.denomIndex];
+
             for (let i = 0; i < item.quantity; i++) {
-                const code = denom.keys.shift();
+                const code = keyList.shift();
                 deliveredItems.push({
                     name: product.name,
                     denomLabel: denom.label,
@@ -101,14 +116,14 @@ module.exports = async (req, res) => {
             }
         }
 
-        // حفظ المخزون المحدّث في Firebase
-        await fetch(`${FIREBASE_DB_URL}/cardstore/products.json${authQuery}`, {
+        // تحديث عقدة الأكواد السرية المحمية في Firebase
+        await fetch(`${FIREBASE_DB_URL}/cardstore/secret_keys.json${authQuery}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(productsData)
+            body: JSON.stringify(secretKeysData)
         });
 
-        // 5. حفظ سجل الطلب الجديد في Firebase
+        // 6. حفظ سجل الطلب الجديد في Firebase
         const orderId = `#CS-${String(paymentId).slice(-6).toUpperCase()}`;
         const orderRecord = {
             orderId,
