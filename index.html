@@ -488,13 +488,12 @@
                         <i data-lucide="wallet" class="w-4 h-4"></i>
                         <span>اختر وسيلة الدفع المناسبة</span>
                     </h4>
-
-                    <div class="grid grid-cols-2 gap-3" id="payment-methods">
+                    <div class="grid grid-cols-2 gap-2.5">
                         <label class="cursor-pointer">
                             <input type="radio" name="payment" value="mada" onchange="handlePaymentMethodChange()" class="peer sr-only" checked>
                             <div class="p-3 rounded-xl bg-darkBg border border-darkBorder peer-checked:border-brandPurple peer-checked:bg-brandPurple/10 flex items-center justify-between transition-all">
                                 <span class="font-bold text-sm text-white">مدى (mada)</span>
-                                <span class="text-xs font-black text-blue-400">Tap</span>
+                                <span class="text-xs font-black text-sky-400">Tap</span>
                             </div>
                         </label>
                         <label class="cursor-pointer">
@@ -1455,6 +1454,34 @@
             if (!d.classList.contains('-translate-x-full')) { o.classList.add('opacity-0'); d.classList.add('-translate-x-full'); setTimeout(() => o.classList.add('hidden'), 300); }
             const { total } = calculateTotals();
             document.getElementById('checkout-final-amount').textContent = `${total.toFixed(2)} ر.س`;
+
+            // تفعيل أو تعطيل تابي وتمارا بناءً على إجمالي الطلب (200 ر.س فأكثر)
+            const isInstallmentEligible = total >= 200;
+            const installmentAmount = (total / 4).toFixed(2);
+            ['tabby', 'tamara'].forEach(provider => {
+                const label = document.getElementById(`${provider}-option-label`);
+                const input = document.getElementById(`payment-${provider}`);
+                const subtext = document.getElementById(`${provider}-subtext`);
+                if (label && input && subtext) {
+                    input.disabled = !isInstallmentEligible;
+                    if (isInstallmentEligible) {
+                        label.classList.remove('opacity-50', 'cursor-not-allowed');
+                        label.classList.add('cursor-pointer');
+                        subtext.textContent = `قسّمها على 4 دفعات بـ ${installmentAmount} ر.س / شهر`;
+                        subtext.className = 'text-[11px] text-emerald-400 mt-1.5 font-bold';
+                    } else {
+                        label.classList.add('opacity-50', 'cursor-not-allowed');
+                        label.classList.remove('cursor-pointer');
+                        if (input.checked) {
+                            const madaInput = document.querySelector('input[name="payment"][value="mada"]');
+                            if (madaInput) madaInput.checked = true;
+                        }
+                        subtext.textContent = 'متاح للطلبات من 200 ر.س وأكثر';
+                        subtext.className = 'text-[11px] text-gray-500 mt-1.5';
+                    }
+                }
+            });
+
             handlePaymentMethodChange();
             const m = document.getElementById('checkout-modal');
             m.classList.remove('hidden'); m.classList.add('flex');
@@ -1521,7 +1548,10 @@
                 if (!res.ok || !data.paymentUrl) throw new Error(data.error || 'تعذر إنشاء صفحة الدفع لدى Tap');
                 window.location.href = data.paymentUrl;
             } catch (err) {
-                const errorMsg = err.message || 'تأكد من ضبط TAP_SECRET_KEY في إعدادات الاستضافة';
+                let errorMsg = err.message || 'تأكد من ضبط TAP_SECRET_KEY في إعدادات الاستضافة';
+                if (errorMsg.includes('Failed to parse URL') || errorMsg.includes('Failed to fetch')) {
+                    errorMsg = 'لا يمكن تجربة بوابة الدفع من داخل شاشة المعاينة! يرجى رفع الملف إلى GitHub ثم فتح رابط متجرك الحقيقي: https://cardstore-jet.vercel.app/';
+                }
                 if (errBox) {
                     errBox.textContent = errorMsg;
                     errBox.classList.remove('hidden');
