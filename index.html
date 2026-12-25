@@ -1110,7 +1110,29 @@
                         saveLocalSnapshot();
                         rtdb.ref('cardstore/products').set(productsData).catch(() => {});
                     } else {
-                        productsData = normalizeProductsArray(val);
+                        const incoming = normalizeProductsArray(val);
+                        productsData = incoming.map(incProd => {
+                            const existingProd = productsData.find(p => p.id === incProd.id);
+                            return {
+                                ...incProd,
+                                denominations: (incProd.denominations || []).map((incDenom, di) => {
+                                    const secretArr = secretKeysMap?.[incProd.id]?.[di];
+                                    const existingDenom = existingProd?.denominations?.[di];
+                                    let resolvedKeys = [];
+                                    if (Array.isArray(secretArr) && secretArr.length > 0) {
+                                        resolvedKeys = secretArr;
+                                    } else if (Array.isArray(existingDenom?.keys) && existingDenom.keys.length > 0) {
+                                        resolvedKeys = existingDenom.keys;
+                                    } else if (Number(incDenom.stockCount) > 0) {
+                                        resolvedKeys = new Array(Number(incDenom.stockCount)).fill('__LOCKED__');
+                                    }
+                                    return {
+                                        ...incDenom,
+                                        keys: resolvedKeys
+                                    };
+                                })
+                            };
+                        });
                         saveLocalSnapshot();
                     }
                     renderProducts();
@@ -1181,14 +1203,20 @@
         function saveStoreData() {
             saveLocalSnapshot();
             if (!rtdb) return;
-            // منع رفع الأكواد السرية داخل العقدة العامة cardstore/products
+            // منع رفع الأكواد السرية داخل العقدة العامة cardstore/products مع الاحتفاظ بعدّاد الكمية
             const publicProducts = productsData.map(p => ({
                 ...p,
-                denominations: (p.denominations || []).map(d => ({
-                    label: d.label,
-                    price: d.price,
-                    stockCount: Array.isArray(d.keys) ? d.keys.length : (Number(d.stockCount) || 0)
-                }))
+                denominations: (p.denominations || []).map((d, di) => {
+                    const secretList = secretKeysMap?.[p.id]?.[di];
+                    const count = Array.isArray(secretList)
+                        ? secretList.length
+                        : (Array.isArray(d.keys) ? d.keys.length : (Number(d.stockCount) || 0));
+                    return {
+                        label: d.label,
+                        price: d.price,
+                        stockCount: count
+                    };
+                })
             }));
             Promise.all([
                 rtdb.ref('cardstore/products').set(publicProducts),
@@ -1793,10 +1821,15 @@
             const di = parseInt(document.getElementById('inv-denom-select').value, 10);
             const keys = document.getElementById('inv-keys-textarea').value.split('\n').map(k => k.trim()).filter(Boolean);
             if (p && p.denominations[di] && keys.length) {
-                if (!p.denominations[di].keys) p.denominations[di].keys = [];
-                p.denominations[di].keys.push(...keys);
+                const currentKeys = Array.isArray(secretKeysMap?.[p.id]?.[di])
+                    ? [...secretKeysMap[p.id][di]]
+                    : (Array.isArray(p.denominations[di].keys) ? p.denominations[di].keys.filter(k => k !== '__LOCKED__') : []);
+                currentKeys.push(...keys);
+                p.denominations[di].keys = currentKeys;
+                if (!secretKeysMap[p.id]) secretKeysMap[p.id] = {};
+                secretKeysMap[p.id][di] = currentKeys;
                 if (rtdb) {
-                    rtdb.ref(`cardstore/secret_keys/${p.id}/${di}`).set(p.denominations[di].keys);
+                    rtdb.ref(`cardstore/secret_keys/${p.id}/${di}`).set(currentKeys);
                 }
                 saveStoreData(); document.getElementById('inv-keys-textarea').value = '';
                 updateInventoryDenomSelect(); renderAdminInventory(); renderProducts();
@@ -1804,14 +1837,34 @@
             }
         }
         function clearDenomKeys(pid, di) {
+            const targetIndex = Number(di);
             const p = productsData.find(x => x.id === pid);
-            if (p && p.denominations[di]) {
-                p.denominations[di].keys = [];
-                if (rtdb) {
-                    rtdb.ref(`cardstore/secret_keys/${pid}/${di}`).set([]);
-                }
-                saveStoreData(); updateInventoryDenomSelect(); renderAdminInventory(); renderProducts();
+            if (!p || !Array.isArray(p.denominations) || !p.denominations[targetIndex]) return;
+
+            // تفريغ الفئة المحددة فقط محلياً
+            p.denominations[targetIndex].keys = [];
+            p.denominations[targetIndex].stockCount = 0;
+
+            // تحديث خريطة الأكواد السرية للفئة المحددة فقط مع الحفاظ على الفئات الأخرى
+            if (!secretKeysMap || typeof secretKeysMap !== 'object') {
+                secretKeysMap = {};
             }
+            if (!secretKeysMap[pid] || typeof secretKeysMap[pid] !== 'object') {
+                secretKeysMap[pid] = {};
+            }
+            secretKeysMap[pid][targetIndex] = [];
+
+            if (rtdb) {
+                rtdb.ref(`cardstore/secret_keys/${pid}/${targetIndex}`).set([]).catch(() => {});
+                rtdb.ref(`cardstore/products/${productsData.findIndex(x => x.id === pid)}/denominations/${targetIndex}/stockCount`).set(0).catch(() => {});
+            }
+
+            saveLocalSnapshot();
+            updateInventoryDenomSelect();
+            renderAdminInventory();
+            renderAdminProducts();
+            renderProducts();
+            showToast('تم التفريغ', `تم تفريغ أكواد الفئة (${p.denominations[targetIndex].label}) فقط`);
         }
         function renderAdminInventory() {
             document.getElementById('admin-inventory-list').innerHTML = productsData.map(p => `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-2"><h4 class="font-bold text-white text-sm">${p.name}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${p.denominations.map((d,i)=>`<div class="p-3 rounded-xl bg-darkBg border border-darkBorder flex justify-between items-center text-xs"><span>${d.label} (${(d.keys||[]).length})</span><button onclick="clearDenomKeys('${p.id}',${i})" class="text-red-400">تفريغ</button></div>`).join('')}</div></div>`).join('');
