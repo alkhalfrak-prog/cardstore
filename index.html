@@ -1031,6 +1031,7 @@
         let rtdb = null;
         let productsData = [];
         let ordersLog = [];
+        let secretKeysMap = {}; // تُحمّل فقط بعد تسجيل دخول المشرف
         let storeSettings = {
             adminPassword: '1234',
             whatsappNumber: '966500000000',
@@ -1180,8 +1181,17 @@
         function saveStoreData() {
             saveLocalSnapshot();
             if (!rtdb) return;
+            // منع رفع الأكواد السرية داخل العقدة العامة cardstore/products
+            const publicProducts = productsData.map(p => ({
+                ...p,
+                denominations: (p.denominations || []).map(d => ({
+                    label: d.label,
+                    price: d.price,
+                    stockCount: Array.isArray(d.keys) ? d.keys.length : (Number(d.stockCount) || 0)
+                }))
+            }));
             Promise.all([
-                rtdb.ref('cardstore/products').set(productsData),
+                rtdb.ref('cardstore/products').set(publicProducts),
                 rtdb.ref('cardstore/orders').set(ordersLog),
                 rtdb.ref('cardstore/settings').set(storeSettings)
             ]).then(() => updateFirebaseSyncBadge('connected', 'تمت المزامنة مع Firebase بنجاح'))
@@ -1628,6 +1638,22 @@
             document.getElementById('setting-bank-iban').value = storeSettings.bankIban || '';
             document.getElementById('setting-commercial-id').value = storeSettings.commercialId || '';
             resetProductForm();
+            // قراءة الأكواد السرية من العقدة المحمية cardstore/secret_keys للمشرف فقط
+            if (rtdb) {
+                rtdb.ref('cardstore/secret_keys').on('value', (snap) => {
+                    secretKeysMap = snap.val() || {};
+                    productsData.forEach(p => {
+                        if (!p || !Array.isArray(p.denominations)) return;
+                        p.denominations.forEach((denom, di) => {
+                            const k = secretKeysMap?.[p.id]?.[di];
+                            denom.keys = Array.isArray(k) ? k : (k ? Object.values(k) : []);
+                        });
+                    });
+                    renderAdminProducts();
+                    renderAdminInventory();
+                    updateInventoryDenomSelect();
+                });
+            }
             renderAdminProducts(); populateInventorySelects(); renderAdminInventory(); renderAdminOrders(); renderAdminCoupons();
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -1769,6 +1795,9 @@
             if (p && p.denominations[di] && keys.length) {
                 if (!p.denominations[di].keys) p.denominations[di].keys = [];
                 p.denominations[di].keys.push(...keys);
+                if (rtdb) {
+                    rtdb.ref(`cardstore/secret_keys/${p.id}/${di}`).set(p.denominations[di].keys);
+                }
                 saveStoreData(); document.getElementById('inv-keys-textarea').value = '';
                 updateInventoryDenomSelect(); renderAdminInventory(); renderProducts();
                 showToast('تم تحديث المخزون', `تمت إضافة ${keys.length} كود`);
@@ -1776,7 +1805,13 @@
         }
         function clearDenomKeys(pid, di) {
             const p = productsData.find(x => x.id === pid);
-            if (p && p.denominations[di]) { p.denominations[di].keys = []; saveStoreData(); updateInventoryDenomSelect(); renderAdminInventory(); renderProducts(); }
+            if (p && p.denominations[di]) {
+                p.denominations[di].keys = [];
+                if (rtdb) {
+                    rtdb.ref(`cardstore/secret_keys/${pid}/${di}`).set([]);
+                }
+                saveStoreData(); updateInventoryDenomSelect(); renderAdminInventory(); renderProducts();
+            }
         }
         function renderAdminInventory() {
             document.getElementById('admin-inventory-list').innerHTML = productsData.map(p => `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-2"><h4 class="font-bold text-white text-sm">${p.name}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${p.denominations.map((d,i)=>`<div class="p-3 rounded-xl bg-darkBg border border-darkBorder flex justify-between items-center text-xs"><span>${d.label} (${(d.keys||[]).length})</span><button onclick="clearDenomKeys('${p.id}',${i})" class="text-red-400">تفريغ</button></div>`).join('')}</div></div>`).join('');
