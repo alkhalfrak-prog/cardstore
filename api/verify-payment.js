@@ -48,8 +48,21 @@ module.exports = async (req, res) => {
 
         // 2. جلب المنتجات والأكواد من Firebase بصلاحيات الخادم
         const authQuery = FIREBASE_SECRET ? `?auth=${encodeURIComponent(FIREBASE_SECRET)}` : '';
-        const productsRes = await fetch(`${FIREBASE_DB_URL}/cardstore/products.json${authQuery}`);
+        const [productsRes, existingOrdersRes] = await Promise.all([
+            fetch(`${FIREBASE_DB_URL}/cardstore/products.json${authQuery}`),
+            fetch(`${FIREBASE_DB_URL}/cardstore/orders.json${authQuery}`)
+        ]);
         const productsData = await productsRes.json();
+        const existingOrdersRaw = await existingOrdersRes.json();
+
+        // منع إعادة استخدام نفس رقم عملية الدفع (Double Spend Protection)
+        if (existingOrdersRaw && typeof existingOrdersRaw === 'object') {
+            const existingOrdersList = Array.isArray(existingOrdersRaw) ? existingOrdersRaw : Object.values(existingOrdersRaw);
+            const alreadyUsed = existingOrdersList.some(o => o && o.paymentRef === paymentId);
+            if (alreadyUsed) {
+                return res.status(409).json({ error: 'تم استخدام عملية الدفع هذه وتسليم الأكواد مسبقاً' });
+            }
+        }
 
         if (!productsData || !Array.isArray(productsData)) {
             return res.status(500).json({ error: 'تعذر قراءة المخزون من قاعدة البيانات' });
@@ -67,7 +80,8 @@ module.exports = async (req, res) => {
         }
 
         const paidAmountSAR = Number(payment.amount);
-        if (paidAmountSAR <= 0 || paidAmountSAR < expectedSubtotal * 0.1) {
+        // تشديد مطابقة المبلغ المدفوع (يسمح بخصم حتى 10% للكوبونات، ولا يقبل مبالغ ناقصة)
+        if (paidAmountSAR <= 0 || paidAmountSAR < expectedSubtotal * 0.9) {
             return res.status(402).json({ error: 'المبلغ المدفوع غير مطابق لقيمة الطلب' });
         }
 
