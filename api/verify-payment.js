@@ -123,8 +123,18 @@ module.exports = async (req, res) => {
             body: JSON.stringify(secretKeysData)
         });
 
-        // 6. حفظ سجل الطلب الجديد في Firebase
+        // 6. حفظ سجل الطلب الجديد في Firebase بتوقيت السعودية (الرياض)
         const orderId = `#CS-${String(paymentId).slice(-6).toUpperCase()}`;
+        const saDate = new Date().toLocaleString('ar-SA', {
+            timeZone: 'Asia/Riyadh',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+
         const orderRecord = {
             orderId,
             paymentRef: paymentId,
@@ -132,7 +142,7 @@ module.exports = async (req, res) => {
             phone: phone || '',
             payment: String(paymentMethod || payment.source?.payment_method || 'TAP').toUpperCase(),
             total: paidAmountSAR.toFixed(2),
-            date: new Date().toLocaleString('ar-SA'),
+            date: saDate,
             items: deliveredItems
         };
 
