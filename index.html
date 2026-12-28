@@ -1982,7 +1982,55 @@
             t.classList.remove('translate-y-24', 'opacity-0');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 3200);
-        }
+        
     </script>
+    <!-- تحميل مكتبة EmailJS ودالة إرسال تأكيد الطلب -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  emailjs.init({ publicKey: "oG3c9z9JyyvWGvWzP" });
+
+  async function sendOrderConfirmationEmail({
+    orderId,
+    customerEmail,
+    items = [],
+    totalAmount,
+    createdAt = new Date(),
+  }) {
+    const codesList = items
+      .map((item) => {
+        const code = String(item.code ?? item.cardCode ?? "").trim();
+        const title = String(item.title ?? item.productName ?? item.name ?? "").trim();
+        const titlePart = title ? ` (<span dir="ltr">${title}</span>)` : "";
+
+        return `رقم الطلب: <span dir="ltr">${orderId}</span> | الكود: <span dir="ltr">${code}</span>${titlePart}`;
+      })
+      .join("<br />");
+
+    const orderDate = new Intl.DateTimeFormat("ar-SA-u-ca-gregory", {
+      timeZone: "Asia/Riyadh",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    }).format(new Date(createdAt));
+
+    const numericTotal = Number(totalAmount);
+    const totalAmountFormatted = Number.isFinite(numericTotal)
+      ? numericTotal.toFixed(2)
+      : String(totalAmount ?? "").trim();
+
+    return emailjs.send("service_vaj6x4h", "template_ulbjhue", {
+      to_email: customerEmail,
+      order_id: orderId,
+      codes_list: codesList,
+      order_date: orderDate,
+      total_amount: totalAmountFormatted,
+    });
+  }
+</script>
+
 </body>
 </html>
