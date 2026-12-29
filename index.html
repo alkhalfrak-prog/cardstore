@@ -1620,7 +1620,15 @@
 
                 const order = result.order;
                 ordersLog.unshift(order);
-                sendOrderEmailToCustomer(order);
+                //sendOrderEmailToCustomer(order);
+sendOrderConfirmationEmail({
+  orderId: order.orderId,
+  customerEmail: order.customerEmail || order.email || "",
+  items: order.items || [],
+  totalAmount: order.total,
+  createdAt: order.createdAt || new Date(),
+}).catch((err) => console.error("EmailJS error:", err));
+
                 trackPurchaseEvent(order.orderId, order.total);
                 saveLocalSnapshot();
                 localStorage.removeItem('cardstore_pending_checkout');
