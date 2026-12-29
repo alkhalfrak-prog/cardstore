@@ -1,3 +1,301 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كارد ستور | متجر البطاقات الرقمية</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#09090b',
+                        darkCard: '#121217',
+                        darkBorder: '#27272a',
+                        brandPurple: '#7c3aed',
+                        brandBlue: '#2563eb',
+                        brandGold: '#f59e0b',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #09090b;
+            color: #f4f4f5;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .card-glow:hover {
+            box-shadow: 0 20px 45px -15px rgba(124, 58, 237, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-darkBg text-gray-100 min-h-screen flex flex-col selection:bg-brandPurple selection:text-white">
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-40 bg-darkCard/90 backdrop-blur-xl border-b border-darkBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <a href="#top" onclick="handleLogoClick(event)" class="flex items-center gap-3 shrink-0">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brandPurple to-brandBlue flex items-center justify-center text-white shadow-lg shadow-brandPurple/30">
+                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-black text-white tracking-tight block leading-none">كارد ستور</span>
+                    <span class="text-[11px] text-brandGold font-bold">CardStore Digital</span>
+                </div>
+            </a>
+
+            <div class="hidden md:flex flex-1 max-w-md relative">
+                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input-desktop" oninput="handleSearch(this.value)" placeholder="ابحث عن بلايستيشن، ببجي، نتفليكس، أبل..." class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-2xl pr-10 pl-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none">
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                <button type="button" onclick="openMyOrdersModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-darkBg hover:bg-darkBorder border border-darkBorder text-xs sm:text-sm font-bold text-gray-200 flex items-center gap-1.5 transition-colors">
+                    <i data-lucide="package-search" class="w-4 h-4 text-brandGold"></i>
+                    <span class="hidden sm:inline">طلباتي</span>
+                </button>
+                <button type="button" onclick="toggleCart()" class="relative px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-brandPurple to-brandBlue hover:opacity-95 text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow-lg shadow-brandPurple/25 transition-all">
+                    <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">السلة</span>
+                    <span id="cart-badge" class="px-2 py-0.5 rounded-full bg-black/35 text-brandGold text-xs font-black">0</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                <input type="text" id="search-input-mobile" oninput="handleSearch(this.value)" placeholder="ابحث عن بطاقة أو اشتراك رقمي..." class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl pr-10 pl-4 py-2 text-xs text-white placeholder-gray-500 focus:outline-none">
+            </div>
+        </div>
+    </header>
+
+    <!-- القسم الترحيبي -->
+    <section id="top" class="relative overflow-hidden border-b border-darkBorder bg-gradient-to-b from-brandPurple/10 via-darkBg to-darkBg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 flex flex-col lg:flex-row items-center justify-between gap-8">
+            <div class="space-y-4 text-center lg:text-right max-w-2xl">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brandPurple/15 border border-brandPurple/30 text-purple-300 text-xs font-bold">
+                    <i data-lucide="zap" class="w-3.5 h-3.5 text-brandGold"></i>
+                    <span>تسليم فوري للأكواد الرقمية بعد الدفع</span>
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight">
+                    بطاقاتك الرقمية واشتراكاتك المفضلة في <span class="text-transparent bg-clip-text bg-gradient-to-l from-brandGold to-amber-300">مكان واحد</span>
+                </h1>
+                <p class="text-sm sm:text-base text-gray-400 leading-relaxed">
+                    اشحن ألعابك ومنصات البث ومتاجرك المفضلة بأمان عبر بوابة Tap Payments مع استلام الكود فوراً وإرسال نسخة مؤكدة إلى بريدك الإلكتروني.
+                </p>
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                    <a href="#products-section" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-brandPurple to-brandBlue text-white text-sm font-bold shadow-lg shadow-brandPurple/25 hover:opacity-95 transition-opacity">تصفح البطاقات</a>
+                    <button type="button" id="hero-promo-btn" onclick="copyActiveHeroCoupon()" class="hidden px-4 py-3 rounded-2xl bg-darkCard hover:bg-darkBorder border border-brandGold/40 text-brandGold text-xs sm:text-sm font-bold flex items-center gap-2 transition-colors">
+                        <i data-lucide="ticket" class="w-4 h-4"></i>
+                        <span id="hero-promo-text"></span>
+                        <span class="text-[11px] text-gray-400">(نسخ)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 w-full max-w-sm shrink-0">
+                <div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-1">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+                    <div class="text-sm font-bold text-white">دفع آمن 100%</div>
+                    <p class="text-[11px] text-gray-400">مدى، Apple Pay، تابي وتمارا</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-1">
+                    <i data-lucide="mail-check" class="w-5 h-5 text-brandGold"></i>
+                    <div class="text-sm font-bold text-white">تأكيد بالبريد</div>
+                    <p class="text-[11px] text-gray-400">وصول فوري للأكواد وتفاصيل الطلب</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-1">
+                    <i data-lucide="clock" class="w-5 h-5 text-purple-400"></i>
+                    <div class="text-sm font-bold text-white">متاح 24/7</div>
+                    <p class="text-[11px] text-gray-400">إصدار آلي مستمر على مدار الساعة</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-1">
+                    <i data-lucide="headphones" class="w-5 h-5 text-sky-400"></i>
+                    <div class="text-sm font-bold text-white">دعم فني مباشر</div>
+                    <p class="text-[11px] text-gray-400">مساعدة سريعة عبر واتساب</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الأقسام والمنتجات -->
+    <main id="products-section" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+        <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            <button type="button" data-cat="all" onclick="filterCategory('all')" class="cat-btn active shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-gradient-to-r from-brandPurple to-brandBlue text-white shadow-lg shadow-brandPurple/25 flex items-center gap-2">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                <span>الكل</span>
+            </button>
+            <button type="button" data-cat="games" onclick="filterCategory('games')" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                <i data-lucide="gamepad-2" class="w-4 h-4"></i>
+                <span>بطاقات الألعاب</span>
+            </button>
+            <button type="button" data-cat="streaming" onclick="filterCategory('streaming')" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                <i data-lucide="tv" class="w-4 h-4"></i>
+                <span>اشتراكات البث</span>
+            </button>
+            <button type="button" data-cat="stores" onclick="filterCategory('stores')" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                <span>بطاقات المتاجر</span>
+            </button>
+            <button type="button" data-cat="telecom" onclick="filterCategory('telecom')" class="cat-btn shrink-0 px-5 py-2.5 rounded-xl text-sm font-bold transition-all bg-darkCard hover:bg-darkBorder text-gray-300 border border-darkBorder flex items-center gap-2">
+                <i data-lucide="wifi" class="w-4 h-4"></i>
+                <span>الاتصالات والإنترنت</span>
+            </button>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+
+        <div id="empty-state" class="hidden py-16 text-center bg-darkCard border border-darkBorder rounded-3xl space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-darkBg border border-darkBorder flex items-center justify-center mx-auto text-gray-400">
+                <i data-lucide="search-x" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">لا توجد بطاقات مطابقة لبحثك</h3>
+            <p class="text-xs text-gray-400">جرّب كلمة بحث أخرى أو استعرض جميع الأقسام.</p>
+            <button type="button" onclick="resetFilters()" class="px-5 py-2 rounded-xl bg-brandPurple text-white text-xs font-bold hover:bg-purple-600 transition-colors">إعادة ضبط الفلاتر</button>
+        </div>
+    </main>
+
+    <!-- التذييل -->
+    <footer class="bg-darkCard border-t border-darkBorder mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <span class="font-bold text-white">متجر كارد ستور</span>
+                <span>•</span>
+                <button type="button" onclick="openLegalModal('terms')" class="hover:text-brandGold transition-colors">الشروط والأحكام</button>
+                <span>•</span>
+                <button type="button" onclick="openLegalModal('privacy')" class="hover:text-brandGold transition-colors">سياسة الخصوصية</button>
+                <span id="footer-commercial-badge" class="hidden px-2.5 py-0.5 rounded-full bg-darkBg border border-darkBorder text-gray-300 font-medium">
+                    <span id="footer-commercial-text"></span>
+                </span>
+            </div>
+            <button type="button" onclick="openSupportWhatsApp()" class="px-4 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold flex items-center gap-1.5 transition-colors">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>الدعم الفني عبر واتساب</span>
+            </button>
+        </div>
+    </footer>
+
+    <!-- السلة الجانبية -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-drawer" class="fixed top-0 left-0 h-full w-full max-w-md bg-darkCard border-r border-darkBorder z-50 -translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+        <div class="p-5 border-b border-darkBorder flex items-center justify-between">
+            <div>
+                <h3 class="text-lg font-black text-white">سلة التسوق</h3>
+                <p id="cart-items-count-text" class="text-xs text-gray-400">0 منتجات في السلة</p>
+            </div>
+            <button type="button" onclick="toggleCart()" class="p-2 rounded-xl bg-darkBg text-gray-400 hover:text-white">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+        <div id="cart-footer" class="hidden p-5 border-t border-darkBorder bg-darkBg/70 space-y-4">
+            <div>
+                <p id="cart-promo-hint" class="text-xs text-gray-400 mb-1.5"></p>
+                <div class="flex gap-2">
+                    <input type="text" id="promo-code-input" placeholder="كود الخصم" dir="ltr" class="flex-1 bg-darkCard border border-darkBorder focus:border-brandGold rounded-xl px-3 py-2 text-xs font-mono uppercase text-white focus:outline-none">
+                    <button type="button" onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-darkCard hover:bg-darkBorder border border-darkBorder text-xs font-bold text-brandGold">تطبيق</button>
+                </div>
+                <p id="promo-feedback" class="hidden text-xs mt-1.5"></p>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+                <div class="flex justify-between text-gray-400">
+                    <span>المجموع الفرعي</span>
+                    <span id="cart-subtotal" class="font-bold text-white">0.00 ر.س</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-emerald-400 font-bold">
+                    <span id="discount-label-text">الخصم</span>
+                    <span id="cart-discount">0.00 ر.س</span>
+                </div>
+                <div class="flex justify-between text-sm font-black text-white pt-2 border-t border-darkBorder">
+                    <span>الإجمالي</span>
+                    <span id="cart-total" class="text-brandGold text-base">0.00 ر.س</span>
+                </div>
+            </div>
+
+            <div class="space-y-2">
+                <button type="button" onclick="openCheckoutModal()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-brandPurple to-brandBlue text-white font-bold text-sm shadow-lg shadow-brandPurple/25 hover:opacity-95 transition-opacity">إتمام الشراء</button>
+                <button type="button" onclick="checkoutViaWhatsApp()" class="w-full py-2.5 rounded-2xl bg-darkCard hover:bg-darkBorder border border-darkBorder text-gray-200 font-bold text-xs transition-colors">طلب سريع عبر واتساب</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- نافذة إتمام الدفع -->
+    <div id="checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-darkCard border border-darkBorder rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl my-auto">
+            <div class="p-5 border-b border-darkBorder flex items-center justify-between bg-darkBg/60">
+                <div>
+                    <h3 class="font-bold text-lg text-white">إتمام الطلب والدفع</h3>
+                    <p class="text-xs text-gray-400">ستصلك الأكواد فوراً بعد إتمام الدفع وعلى بريدك الإلكتروني</p>
+                </div>
+                <button type="button" onclick="closeCheckoutModal()" class="p-2 rounded-xl bg-darkBorder/50 hover:bg-darkBorder text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="processPayment(event)" class="p-6 space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">البريد الإلكتروني <span class="text-red-400">*</span></label>
+                        <input type="email" id="customer-email" required placeholder="name@example.com" dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">رقم الجوال <span class="text-red-400">*</span></label>
+                        <input type="tel" id="customer-phone" required placeholder="05XXXXXXXX" dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="space-y-2.5">
+                    <label class="block text-xs font-bold text-gray-300">اختر وسيلة الدفع</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <label class="cursor-pointer p-3 rounded-2xl bg-darkBg border border-darkBorder has-[:checked]:border-brandPurple flex items-center gap-2 text-xs font-bold text-white">
+                            <input type="radio" name="payment" value="mada" checked onchange="handlePaymentMethodChange()" class="accent-brandPurple">
+                            <span>بطاقة / Apple Pay</span>
+                        </label>
+                        <label class="cursor-pointer p-3 rounded-2xl bg-darkBg border border-darkBorder has-[:checked]:border-brandPurple flex items-center gap-2 text-xs font-bold text-white">
+                            <input type="radio" name="payment" value="bank" onchange="handlePaymentMethodChange()" class="accent-brandPurple">
+                            <span>تحويل بنكي</span>
+                        </label>
+                        <label id="tabby-option-label" class="p-3 rounded-2xl bg-darkBg border border-darkBorder has-[:checked]:border-brandPurple flex flex-col justify-between text-xs">
+                            <div class="flex items-center gap-2 font-bold text-white">
+                                <input type="radio" id="payment-tabby" name="payment" value="tabby" onchange="handlePaymentMethodChange()" class="accent-brandPurple">
+                                <span>تابي (Tabby)</span>
+                            </div>
+                            <span id="tabby-subtext" class="text-[11px] text-gray-500 mt-1.5">متاح للطلبات من 200 ر.س وأكثر</span>
+                        </label>
+                        <label id="tamara-option-label" class="p-3 rounded-2xl bg-darkBg border border-darkBorder has-[:checked]:border-brandPurple flex flex-col justify-between text-xs">
+                            <div class="flex items-center gap-2 font-bold text-white">
+                                <input type="radio" id="payment-tamara" name="payment" value="tamara" onchange="handlePaymentMethodChange()" class="accent-brandPurple">
+                                <span>تمارا (Tamara)</span>
+                            </div>
+                            <span id="tamara-subtext" class="text-[11px] text-gray-500 mt-1.5">متاح للطلبات من 200 ر.س وأكثر</span>
+                        </label>
+                    </div>
+
                     <div id="bank-transfer-details" class="hidden p-4 rounded-2xl bg-darkBg border border-brandGold/40 space-y-2.5 text-xs">
                         <div class="flex items-center justify-between text-brandGold font-bold">
                             <span>بيانات التحويل البنكي:</span>
@@ -335,6 +633,31 @@
         </div>
     </div>
 
+    <!-- نافذة الشروط والأحكام / الخصوصية -->
+    <div id="legal-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 items-center justify-center p-4 hidden">
+        <div class="bg-darkCard border border-darkBorder rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl">
+            <div class="p-5 border-b border-darkBorder flex items-center justify-between bg-darkBg/60">
+                <h3 id="legal-modal-title" class="font-bold text-base text-white">الشروط والأحكام</h3>
+                <button type="button" onclick="closeLegalModal()" class="p-1.5 rounded-xl bg-darkBorder/50 text-gray-400 hover:text-white"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div id="legal-modal-content" class="p-6 text-xs sm:text-sm text-gray-300 leading-relaxed max-h-[65vh] overflow-y-auto"></div>
+            <div class="p-4 border-t border-darkBorder bg-darkBg/60 flex justify-end">
+                <button type="button" onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-xs font-bold">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- تنبيه Toast -->
+    <div id="toast" class="fixed bottom-5 left-5 z-50 max-w-sm bg-darkCard border border-brandPurple/50 rounded-2xl p-4 shadow-2xl flex items-center gap-3 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div id="toast-icon" class="w-8 h-8 rounded-full bg-brandPurple/20 text-brandPurple flex items-center justify-center shrink-0">
+            <i data-lucide="bell" class="w-4 h-4"></i>
+        </div>
+        <div class="min-w-0">
+            <h4 id="toast-title" class="text-xs font-black text-white truncate"></h4>
+            <p id="toast-message" class="text-xs text-gray-300 mt-0.5 line-clamp-2"></p>
+        </div>
+    </div>
+
     <!-- البرمجة الكاملة (Firebase + EmailJS + Tap Payments عبر Vercel Serverless API) -->
     <script>
         const EMAILJS_CONFIG = {
@@ -345,6 +668,18 @@
 
         if (typeof emailjs !== 'undefined') {
             emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
+        }
+
+        function trackPurchaseEvent(orderId, totalAmount) {
+            try {
+                if (typeof gtag === 'function') {
+                    gtag('event', 'purchase', {
+                        transaction_id: String(orderId || ''),
+                        value: Number(totalAmount) || 0,
+                        currency: 'SAR'
+                    });
+                }
+            } catch {}
         }
 
         function buildPlainTextOrderSummary(orderData) {
@@ -544,7 +879,7 @@
         let rtdb = null;
         let productsData = [];
         let ordersLog = [];
-        let secretKeysMap = {}; // تُحمّل فقط بعد تسجيل دخول المشرف
+        let secretKeysMap = {};
         let storeSettings = {
             adminPassword: '1234',
             whatsappNumber: '966500000000',
@@ -716,7 +1051,6 @@
         function saveStoreData() {
             saveLocalSnapshot();
             if (!rtdb) return;
-            // منع رفع الأكواد السرية داخل العقدة العامة cardstore/products مع الاحتفاظ بعدّاد الكمية
             const publicProducts = productsData.map(p => ({
                 ...p,
                 denominations: (p.denominations || []).map((d, di) => {
@@ -1006,7 +1340,6 @@
             const { total } = calculateTotals();
             document.getElementById('checkout-final-amount').textContent = `${total.toFixed(2)} ر.س`;
 
-            // تفعيل أو تعطيل تابي وتمارا بناءً على إجمالي الطلب (200 ر.س فأكثر)
             const isInstallmentEligible = total >= 200;
             const installmentAmount = (total / 4).toFixed(2);
             ['tabby', 'tamara'].forEach(provider => {
@@ -1042,7 +1375,6 @@
         function closeSuccessModal() { const m = document.getElementById('success-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
         function copyBankIban() { fallbackCopyText(document.getElementById('checkout-bank-iban').textContent.trim()); showToast('تم نسخ الآيبان', 'تم النسخ إلى الحافظة'); }
 
-        // بدء الدفع عبر Tap Payments (Vercel Serverless API)
         async function processPayment(e) {
             e.preventDefault();
             const errBox = document.getElementById('checkout-error-msg');
@@ -1113,7 +1445,6 @@
             }
         }
 
-        // التحقق من عودة العميل من Tap وتسليم الأكواد
         async function handleTapPaymentReturn() {
             const tapId = new URLSearchParams(window.location.search).get('tap_id');
             if (!tapId) return;
@@ -1168,7 +1499,6 @@
             }
         }
 
-        // لوحة التحكم الكاملة
         function openAdminAuth() {
             if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) return openAdminDashboardPanel();
             document.getElementById('admin-auth-error').classList.add('hidden');
@@ -1187,7 +1517,6 @@
             document.getElementById('setting-bank-iban').value = storeSettings.bankIban || '';
             document.getElementById('setting-commercial-id').value = storeSettings.commercialId || '';
             resetProductForm();
-            // قراءة الأكواد السرية من العقدة المحمية cardstore/secret_keys للمشرف فقط
             if (rtdb) {
                 rtdb.ref('cardstore/secret_keys').on('value', (snap) => {
                     secretKeysMap = snap.val() || {};
@@ -1362,11 +1691,9 @@
             const p = productsData.find(x => x.id === pid);
             if (!p || !Array.isArray(p.denominations) || !p.denominations[targetIndex]) return;
 
-            // تفريغ الفئة المحددة فقط محلياً
             p.denominations[targetIndex].keys = [];
             p.denominations[targetIndex].stockCount = 0;
 
-            // تحديث خريطة الأكواد السرية للفئة المحددة فقط مع الحفاظ على الفئات الأخرى
             if (!secretKeysMap || typeof secretKeysMap !== 'object') {
                 secretKeysMap = {};
             }
