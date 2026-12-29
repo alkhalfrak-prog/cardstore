@@ -12,6 +12,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -446,7 +447,7 @@
                             </div>
                             <div>
                                 <label class="block text-xs text-gray-400 mb-1">لون تصميم البطاقة</label>
-                                <select id="prod-gradient" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none">
+                                <select id="prod-gradient" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none">
                                     <option value="from-blue-600 via-blue-800 to-indigo-950">أزرق ملكي</option>
                                     <option value="from-purple-700 via-purple-900 to-indigo-950">بنفسجي فاخر</option>
                                     <option value="from-emerald-600 via-teal-800 to-slate-950">أخضر زمردي</option>
@@ -551,15 +552,10 @@
             <div id="admin-tab-settings" class="admin-tab-content hidden max-w-2xl space-y-6">
                 <form onsubmit="saveStoreSettings(event)" class="bg-darkCard border border-darkBorder rounded-3xl p-6 space-y-5">
                     <h3 class="font-bold text-lg text-white border-b border-darkBorder pb-3 flex items-center gap-2"><i data-lucide="sliders" class="w-5 h-5 text-brandGold"></i><span>إعدادات المتجر والحساب البنكي والتوثيق</span></h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">رقم واتساب التاجر (9665XXXXXXXX)</label>
-                            <input type="text" id="setting-whatsapp" required dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
-                        </div>
-                        <div>
-                            <label class="block text-xs text-gray-400 mb-1">كلمة مرور لوحة التحكم</label>
-                            <input type="text" id="setting-password" required class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none font-mono">
-                        </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">رقم واتساب التاجر (9665XXXXXXXX)</label>
+                        <input type="text" id="setting-whatsapp" required dir="ltr" class="w-full bg-darkBg border border-darkBorder focus:border-brandPurple rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none">
+                        <p class="text-[11px] text-gray-500 mt-1">يُدار دخول المشرف حصراً عبر حسابات Firebase Authentication.</p>
                     </div>
                     <div class="pt-3 border-t border-darkBorder space-y-3">
                         <h4 class="text-xs font-bold text-brandGold">بيانات التحويل البنكي</h4>
@@ -670,6 +666,15 @@
             emailjs.init({ publicKey: EMAILJS_CONFIG.publicKey });
         }
 
+        function escapeText(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
         function trackPurchaseEvent(orderId, totalAmount) {
             try {
                 if (typeof gtag === 'function') {
@@ -685,7 +690,8 @@
         function buildPlainTextOrderSummary(orderData) {
             const orderId = String(orderData?.orderId || '').trim();
             const createdAt = orderData?.createdAt || orderData?.date || new Date().toLocaleString('ar-SA');
-            const totalNum = Number(orderData?.totalAmount ?? orderData?.total ?? 0).toFixed(2);
+            const rawTotal = Number(orderData?.totalAmount ?? orderData?.total ?? 0);
+            const totalNum = Number.isFinite(rawTotal) ? rawTotal.toFixed(2) : '0.00';
             const items = Array.isArray(orderData?.items) ? orderData.items : [];
 
             const lines = items.map((item, idx) => {
@@ -764,6 +770,40 @@
                 totalAmount: orderData.totalAmount ?? orderData.total ?? 0,
                 createdAt: orderData.createdAt || orderData.date || new Date()
             });
+        }
+
+        function normalizeOrderRecord(rawOrder, fallbackPending = {}) {
+            const parsedDate = new Date(rawOrder?.createdAt || rawOrder?.date || Date.now());
+            const safeDate = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
+            const formattedDate = new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+                timeZone: 'Asia/Riyadh',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true,
+            }).format(safeDate);
+
+            const numericTotal = Number(rawOrder?.total ?? rawOrder?.totalAmount ?? fallbackPending?.total ?? 0);
+            const safeTotal = Number.isFinite(numericTotal) ? numericTotal.toFixed(2) : '0.00';
+            const email = String(rawOrder?.email || rawOrder?.customerEmail || fallbackPending?.email || '').trim();
+            const phone = String(rawOrder?.phone || rawOrder?.customerPhone || fallbackPending?.phone || '').trim();
+            const payment = String(rawOrder?.payment || rawOrder?.paymentMethod || fallbackPending?.selectedMethod || 'TAP').trim();
+
+            return {
+                ...rawOrder,
+                orderId: String(rawOrder?.orderId || `CS-${Date.now()}`).trim(),
+                email,
+                customerEmail: email,
+                phone,
+                payment,
+                total: safeTotal,
+                totalAmount: Number(safeTotal),
+                date: String(rawOrder?.date || formattedDate),
+                createdAt: rawOrder?.createdAt || safeDate.toISOString(),
+                items: Array.isArray(rawOrder?.items) ? rawOrder.items : []
+            };
         }
 
         const defaultProductsData = [
@@ -877,11 +917,11 @@
         };
 
         let rtdb = null;
+        let secretKeysRef = null;
         let productsData = [];
         let ordersLog = [];
         let secretKeysMap = {};
         let storeSettings = {
-            adminPassword: '1234',
             whatsappNumber: '966500000000',
             bankName: 'مصرف الراجحي',
             bankOwner: 'متجر كارد ستور',
@@ -890,15 +930,43 @@
             coupons: [{ code: 'SAVE10', discountPercent: 10 }]
         };
 
+        function buildSanitizedPublicProducts(sourceProducts) {
+            return (Array.isArray(sourceProducts) ? sourceProducts : []).filter(Boolean).map(p => ({
+                id: p.id,
+                name: p.name,
+                category: p.category,
+                categoryName: p.categoryName,
+                badgeColor: p.badgeColor,
+                icon: p.icon,
+                region: p.region,
+                brandTag: p.brandTag,
+                prefix: p.prefix || '',
+                gradient: p.gradient,
+                description: p.description,
+                redeemInstructions: p.redeemInstructions || '',
+                denominations: (p.denominations || []).map((d, di) => {
+                    const secretList = secretKeysMap?.[p.id]?.[di];
+                    const count = Array.isArray(secretList)
+                        ? secretList.length
+                        : (Array.isArray(d.keys) ? d.keys.filter(k => k && k !== '__LOCKED__').length : (Number(d.stockCount) || 0));
+                    return {
+                        label: d.label,
+                        price: Number(d.price) || 0,
+                        stockCount: count
+                    };
+                })
+            }));
+        }
+
         function updateFirebaseSyncBadge(state, detailText = '') {
             const badge = document.getElementById('firebase-sync-badge');
             if (!badge) return;
             if (state === 'connected') {
                 badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${detailText || 'متصل ومزامن مع Firebase'}</span>`;
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>${escapeText(detailText || 'متصل ومزامن مع Firebase')}</span>`;
             } else {
                 badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-300 border border-red-500/30';
-                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span><span>${detailText || 'وضع محلي'}</span>`;
+                badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-400"></span><span>${escapeText(detailText || 'وضع محلي')}</span>`;
             }
         }
 
@@ -919,15 +987,17 @@
 
         function normalizeOrdersArray(rawOrders) {
             if (!rawOrders) return [];
-            return (Array.isArray(rawOrders) ? rawOrders : Object.values(rawOrders)).filter(Boolean);
+            return (Array.isArray(rawOrders) ? rawOrders : Object.values(rawOrders))
+                .filter(Boolean)
+                .map(o => normalizeOrderRecord(o));
         }
 
         function saveLocalSnapshot() {
             try {
-                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(productsData));
+                localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(buildSanitizedPublicProducts(productsData)));
                 localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(ordersLog));
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(storeSettings));
-            } catch (err) {}
+            } catch {}
         }
 
         function loadStoreData() {
@@ -936,7 +1006,11 @@
             const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
             productsData = savedProducts ? normalizeProductsArray(JSON.parse(savedProducts)) : JSON.parse(JSON.stringify(defaultProductsData));
             ordersLog = savedOrders ? normalizeOrdersArray(JSON.parse(savedOrders)) : [];
-            if (savedSettings) storeSettings = { ...storeSettings, ...JSON.parse(savedSettings) };
+            if (savedSettings) {
+                const parsedSettings = JSON.parse(savedSettings);
+                const { adminPassword, ...cleanSettings } = parsedSettings;
+                storeSettings = { ...storeSettings, ...cleanSettings };
+            }
             if (!savedProducts) saveLocalSnapshot();
             initFirebaseRealtimeSync();
         }
@@ -954,9 +1028,10 @@
                 rtdb.ref('cardstore/products').on('value', (snapshot) => {
                     const val = snapshot.val();
                     if (val === null) {
-                        productsData = JSON.parse(JSON.stringify(defaultProductsData));
+                        const initialPublic = buildSanitizedPublicProducts(defaultProductsData);
+                        productsData = normalizeProductsArray(initialPublic);
                         saveLocalSnapshot();
-                        rtdb.ref('cardstore/products').set(productsData).catch(() => {});
+                        rtdb.ref('cardstore/products').set(initialPublic).catch(() => {});
                     } else {
                         const incoming = normalizeProductsArray(val);
                         productsData = incoming.map(incProd => {
@@ -999,15 +1074,16 @@
                 rtdb.ref('cardstore/settings').on('value', (snapshot) => {
                     const val = snapshot.val();
                     if (val && typeof val === 'object') {
+                        const { adminPassword, ...cleanVal } = val;
                         storeSettings = {
-                            ...storeSettings, ...val,
-                            coupons: Array.isArray(val.coupons) ? val.coupons : (val.coupons ? Object.values(val.coupons) : storeSettings.coupons)
+                            ...storeSettings, ...cleanVal,
+                            coupons: Array.isArray(cleanVal.coupons) ? cleanVal.coupons : (cleanVal.coupons ? Object.values(cleanVal.coupons) : storeSettings.coupons)
                         };
                         saveLocalSnapshot();
                         applySettingsToUI();
                     }
                 });
-            } catch (err) {
+            } catch {
                 updateFirebaseSyncBadge('offline', 'وضع محلي');
             }
         }
@@ -1041,8 +1117,8 @@
             if (couponsList.length > 0) {
                 const fc = couponsList[couponsList.length - 1];
                 if (heroBtn) heroBtn.classList.remove('hidden');
-                if (heroText) heroText.innerHTML = `خصم ${fc.discountPercent}%: <span class="font-mono">${fc.code}</span>`;
-                if (cartHint) cartHint.innerHTML = `هل لديك كود خصم؟ (جرب: <span class="text-brandGold font-mono">${fc.code}</span>)`;
+                if (heroText) heroText.innerHTML = `خصم ${escapeText(fc.discountPercent)}%: <span class="font-mono">${escapeText(fc.code)}</span>`;
+                if (cartHint) cartHint.innerHTML = `هل لديك كود خصم؟ (جرب: <span class="text-brandGold font-mono">${escapeText(fc.code)}</span>)`;
             } else {
                 if (heroBtn) heroBtn.classList.add('hidden');
             }
@@ -1051,20 +1127,7 @@
         function saveStoreData() {
             saveLocalSnapshot();
             if (!rtdb) return;
-            const publicProducts = productsData.map(p => ({
-                ...p,
-                denominations: (p.denominations || []).map((d, di) => {
-                    const secretList = secretKeysMap?.[p.id]?.[di];
-                    const count = Array.isArray(secretList)
-                        ? secretList.length
-                        : (Array.isArray(d.keys) ? d.keys.length : (Number(d.stockCount) || 0));
-                    return {
-                        label: d.label,
-                        price: d.price,
-                        stockCount: count
-                    };
-                })
-            }));
+            const publicProducts = buildSanitizedPublicProducts(productsData);
             Promise.all([
                 rtdb.ref('cardstore/products').set(publicProducts),
                 rtdb.ref('cardstore/orders').set(ordersLog),
@@ -1124,34 +1187,34 @@
                 const cd = product.denominations[si];
                 const stock = (cd.keys || []).length;
                 const denomBtns = product.denominations.map((d, idx) => `
-                    <button type="button" onclick="selectDenomination('${product.id}', ${idx})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all border ${idx === si ? 'bg-brandPurple text-white border-brandPurple shadow-md shadow-brandPurple/30' : (d.keys||[]).length===0 ? 'bg-darkBg/50 text-gray-500 border-darkBorder/50 line-through' : 'bg-darkBg text-gray-300 border-darkBorder hover:border-gray-500'}">${d.label}</button>
+                    <button type="button" onclick="selectDenomination('${escapeText(product.id)}', ${idx})" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all border ${idx === si ? 'bg-brandPurple text-white border-brandPurple shadow-md shadow-brandPurple/30' : (d.keys||[]).length===0 ? 'bg-darkBg/50 text-gray-500 border-darkBorder/50 line-through' : 'bg-darkBg text-gray-300 border-darkBorder hover:border-gray-500'}">${escapeText(d.label)}</button>
                 `).join('');
                 return `
                     <div class="bg-darkCard border border-darkBorder rounded-3xl overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 hover:border-brandPurple/50 card-glow group">
                         <div>
-                            <div class="relative h-44 bg-gradient-to-br ${product.gradient} p-5 flex flex-col justify-between overflow-hidden">
+                            <div class="relative h-44 bg-gradient-to-br ${escapeText(product.gradient)} p-5 flex flex-col justify-between overflow-hidden">
                                 <div class="absolute -left-6 -top-6 w-28 h-28 rounded-full bg-white/10 blur-md"></div>
                                 <div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-black/20"></div>
                                 <div class="relative z-10 flex items-center justify-between">
-                                    <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-black/35 backdrop-blur-md text-white border border-white/15">${product.region}</span>
-                                    <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white"><i data-lucide="${product.icon || 'credit-card'}" class="w-5 h-5"></i></div>
+                                    <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-black/35 backdrop-blur-md text-white border border-white/15">${escapeText(product.region)}</span>
+                                    <div class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-md flex items-center justify-center text-white"><i data-lucide="${escapeText(product.icon || 'credit-card')}" class="w-5 h-5"></i></div>
                                 </div>
                                 <div class="relative z-10 flex items-end justify-between mt-auto">
-                                    <div><span class="text-[10px] uppercase tracking-widest text-white/75 font-bold block">DIGITAL CARD</span><h4 class="text-2xl font-black text-white tracking-wide">${product.brandTag}</h4></div>
-                                    <span class="text-xl font-black text-brandGold bg-black/40 backdrop-blur-md px-3 py-1 rounded-xl border border-brandGold/30">${cd.label}</span>
+                                    <div><span class="text-[10px] uppercase tracking-widest text-white/75 font-bold block">DIGITAL CARD</span><h4 class="text-2xl font-black text-white tracking-wide">${escapeText(product.brandTag)}</h4></div>
+                                    <span class="text-xl font-black text-brandGold bg-black/40 backdrop-blur-md px-3 py-1 rounded-xl border border-brandGold/30">${escapeText(cd.label)}</span>
                                 </div>
                             </div>
                             <div class="p-5 space-y-4">
                                 <div>
                                     <div class="flex items-center justify-between gap-2 mb-1">
-                                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${product.badgeColor}">${product.categoryName}</span>
+                                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md border ${escapeText(product.badgeColor)}">${escapeText(product.categoryName)}</span>
                                         ${stock > 0 ? `<span class="text-[11px] text-emerald-400 flex items-center gap-1 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> متوفر (${stock})</span>` : `<span class="text-[11px] text-red-400 flex items-center gap-1 font-bold"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span> نفدت الكمية</span>`}
                                     </div>
                                     <div class="flex items-start justify-between gap-2 mt-2">
-                                        <h3 class="text-lg font-bold text-white group-hover:text-brandGold transition-colors">${product.name}</h3>
-                                        <button type="button" onclick="openRedeemModal('${product.id}')" class="shrink-0 text-[11px] text-purple-300 hover:text-brandGold underline flex items-center gap-1 mt-1"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i><span>طريقة التفعيل</span></button>
+                                        <h3 class="text-lg font-bold text-white group-hover:text-brandGold transition-colors">${escapeText(product.name)}</h3>
+                                        <button type="button" onclick="openRedeemModal('${escapeText(product.id)}')" class="shrink-0 text-[11px] text-purple-300 hover:text-brandGold underline flex items-center gap-1 mt-1"><i data-lucide="help-circle" class="w-3.5 h-3.5"></i><span>طريقة التفعيل</span></button>
                                     </div>
-                                    <p class="text-xs text-gray-400 mt-1 line-clamp-2 leading-relaxed">${product.description}</p>
+                                    <p class="text-xs text-gray-400 mt-1 line-clamp-2 leading-relaxed">${escapeText(product.description)}</p>
                                 </div>
                                 <div><span class="block text-xs text-gray-400 mb-2 font-medium">اختر الفئة:</span><div class="flex flex-wrap gap-1.5">${denomBtns}</div></div>
                             </div>
@@ -1163,8 +1226,8 @@
                             </div>
                             ${stock > 0 ? `
                                 <div class="grid grid-cols-5 gap-2">
-                                    <button onclick="addToCart('${product.id}', false)" class="col-span-3 py-2.5 px-3 rounded-xl bg-darkBorder hover:bg-brandPurple text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5"><i data-lucide="shopping-cart" class="w-4 h-4"></i><span>أضف للسلة</span></button>
-                                    <button onclick="addToCart('${product.id}', true)" class="col-span-2 py-2.5 px-2 rounded-xl bg-gradient-to-r from-brandGold to-amber-600 hover:from-amber-400 hover:to-amber-500 text-darkBg text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1 shadow-md shadow-brandGold/15"><i data-lucide="zap" class="w-3.5 h-3.5 fill-darkBg"></i><span>شراء سريع</span></button>
+                                    <button onclick="addToCart('${escapeText(product.id)}', false)" class="col-span-3 py-2.5 px-3 rounded-xl bg-darkBorder hover:bg-brandPurple text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5"><i data-lucide="shopping-cart" class="w-4 h-4"></i><span>أضف للسلة</span></button>
+                                    <button onclick="addToCart('${escapeText(product.id)}', true)" class="col-span-2 py-2.5 px-2 rounded-xl bg-gradient-to-r from-brandGold to-amber-600 hover:from-amber-400 hover:to-amber-500 text-darkBg text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1 shadow-md shadow-brandGold/15"><i data-lucide="zap" class="w-3.5 h-3.5 fill-darkBg"></i><span>شراء سريع</span></button>
                                 </div>
                             ` : `<button disabled class="w-full py-2.5 px-3 rounded-xl bg-darkBg border border-darkBorder text-gray-500 text-xs sm:text-sm font-bold cursor-not-allowed flex items-center justify-center gap-1.5"><i data-lucide="ban" class="w-4 h-4"></i><span>نفدت الكمية لهذه الفئة</span></button>`}
                         </div>
@@ -1194,8 +1257,10 @@
 
         function addToCart(productId, isQuickBuy = false) {
             const p = productsData.find(x => x.id === productId);
+            if (!p) return;
             const di = selectedDenominations[productId] || 0;
             const d = p.denominations[di];
+            if (!d) return;
             const stock = (d.keys || []).length;
             if (stock <= 0) return showToast('عذراً', 'نفدت الكمية من هذه الفئة حالياً', true);
             const cid = `${p.id}_${di}`;
@@ -1246,21 +1311,21 @@
             footer.classList.remove('hidden');
             container.innerHTML = cart.map(item => `
                 <div class="p-3.5 rounded-2xl bg-darkBg border border-darkBorder flex items-center gap-3.5">
-                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-white shrink-0 p-1 text-center border border-white/10">
-                        <span class="text-[10px] font-black leading-tight">${item.brandTag}</span>
-                        <span class="text-xs font-extrabold text-brandGold mt-0.5">${item.denomLabel}</span>
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${escapeText(item.gradient)} flex flex-col items-center justify-center text-white shrink-0 p-1 text-center border border-white/10">
+                        <span class="text-[10px] font-black leading-tight">${escapeText(item.brandTag)}</span>
+                        <span class="text-xs font-extrabold text-brandGold mt-0.5">${escapeText(item.denomLabel)}</span>
                     </div>
                     <div class="flex-1 min-w-0">
-                        <h4 class="text-sm font-bold text-white truncate">${item.name}</h4>
-                        <p class="text-xs text-gray-400">${item.denomLabel} • ${item.region}</p>
+                        <h4 class="text-sm font-bold text-white truncate">${escapeText(item.name)}</h4>
+                        <p class="text-xs text-gray-400">${escapeText(item.denomLabel)} • ${escapeText(item.region)}</p>
                         <p class="text-sm font-black text-brandGold mt-1">${(item.price * item.quantity).toFixed(2)} ر.س</p>
                     </div>
                     <div class="flex flex-col items-end gap-2">
-                        <button onclick="removeFromCart('${item.cartItemId}')" class="text-gray-500 hover:text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <button onclick="removeFromCart('${escapeText(item.cartItemId)}')" class="text-gray-500 hover:text-red-400"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         <div class="flex items-center gap-2 bg-darkCard border border-darkBorder rounded-lg px-2 py-1">
-                            <button onclick="updateQuantity('${item.cartItemId}', 1)" class="text-gray-300 hover:text-white font-bold text-sm">+</button>
+                            <button onclick="updateQuantity('${escapeText(item.cartItemId)}', 1)" class="text-gray-300 hover:text-white font-bold text-sm">+</button>
                             <span class="text-xs font-bold text-white w-4 text-center">${item.quantity}</span>
-                            <button onclick="updateQuantity('${item.cartItemId}', -1)" class="text-gray-300 hover:text-white font-bold text-sm">-</button>
+                            <button onclick="updateQuantity('${escapeText(item.cartItemId)}', -1)" class="text-gray-300 hover:text-white font-bold text-sm">-</button>
                         </div>
                     </div>
                 </div>
@@ -1270,7 +1335,7 @@
             const dr = document.getElementById('discount-row');
             if (activeCoupon) {
                 dr.classList.remove('hidden');
-                document.getElementById('discount-label-text').textContent = `الخصم (${activeCoupon.discountPercent}% - ${activeCoupon.code})`;
+                document.getElementById('discount-label-text').textContent = `الخصم (${escapeText(activeCoupon.discountPercent)}% - ${escapeText(activeCoupon.code)})`;
                 document.getElementById('cart-discount').textContent = `- ${discount.toFixed(2)} ر.س`;
             } else dr.classList.add('hidden');
             document.getElementById('cart-total').textContent = `${total.toFixed(2)} ر.س`;
@@ -1462,18 +1527,18 @@
                 const result = await res.json();
                 if (!res.ok || !result.success || !result.order) throw new Error(result.error || 'فشل التحقق من الدفع');
 
-                const order = result.order;
+                const order = normalizeOrderRecord(result.order, pending);
                 ordersLog.unshift(order);
 
                 sendOrderConfirmationEmail({
                     orderId: order.orderId,
                     customerEmail: order.customerEmail || order.email || pending.email || '',
                     items: order.items || [],
-                    totalAmount: order.total,
-                    createdAt: order.createdAt || order.date || new Date().toLocaleString('ar-SA')
+                    totalAmount: order.totalAmount,
+                    createdAt: order.createdAt
                 }).catch((err) => console.error('EmailJS error:', err));
 
-                trackPurchaseEvent(order.orderId, order.total);
+                trackPurchaseEvent(order.orderId, order.totalAmount);
                 saveLocalSnapshot();
                 localStorage.removeItem('cardstore_pending_checkout');
                 cart = []; activeCoupon = null;
@@ -1484,11 +1549,11 @@
                 document.getElementById('delivered-codes-container').innerHTML = (order.items || []).map(item => `
                     <div class="p-4 rounded-2xl bg-darkBg border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
-                            <h4 class="font-bold text-white text-sm">${item.name} <span class="text-brandGold">(${item.denomLabel})</span></h4>
-                            <p class="text-[11px] text-gray-400">${item.region || ''}</p>
-                            <code class="block mt-1.5 font-mono text-sm sm:text-base font-black text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 select-all">${item.code}</code>
+                            <h4 class="font-bold text-white text-sm">${escapeText(item.name)} <span class="text-brandGold">(${escapeText(item.denomLabel)})</span></h4>
+                            <p class="text-[11px] text-gray-400">${escapeText(item.region || '')}</p>
+                            <code class="block mt-1.5 font-mono text-sm sm:text-base font-black text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20 select-all">${escapeText(item.code)}</code>
                         </div>
-                        <button type="button" onclick="copyDigitalCode('${item.code}', this)" class="px-4 py-2 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shrink-0"><i data-lucide="copy" class="w-4 h-4"></i><span>نسخ الكود</span></button>
+                        <button type="button" onclick="copyDigitalCode('${escapeText(item.code)}', this)" class="px-4 py-2 rounded-xl bg-brandPurple hover:bg-purple-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shrink-0"><i data-lucide="copy" class="w-4 h-4"></i><span>نسخ الكود</span></button>
                     </div>
                 `).join('');
                 const sm = document.getElementById('success-modal');
@@ -1511,14 +1576,15 @@
         function openAdminDashboardPanel() {
             const d = document.getElementById('admin-dashboard-modal'); d.classList.remove('hidden'); d.classList.add('flex');
             document.getElementById('setting-whatsapp').value = storeSettings.whatsappNumber || '';
-            document.getElementById('setting-password').value = storeSettings.adminPassword || '';
             document.getElementById('setting-bank-name').value = storeSettings.bankName || '';
             document.getElementById('setting-bank-owner').value = storeSettings.bankOwner || '';
             document.getElementById('setting-bank-iban').value = storeSettings.bankIban || '';
             document.getElementById('setting-commercial-id').value = storeSettings.commercialId || '';
             resetProductForm();
             if (rtdb) {
-                rtdb.ref('cardstore/secret_keys').on('value', (snap) => {
+                if (secretKeysRef) secretKeysRef.off('value');
+                secretKeysRef = rtdb.ref('cardstore/secret_keys');
+                secretKeysRef.on('value', (snap) => {
                     secretKeysMap = snap.val() || {};
                     productsData.forEach(p => {
                         if (!p || !Array.isArray(p.denominations)) return;
@@ -1584,6 +1650,10 @@
                 });
         }
         function closeAdminDashboard() {
+            if (secretKeysRef) {
+                secretKeysRef.off('value');
+                secretKeysRef = null;
+            }
             const d = document.getElementById('admin-dashboard-modal'); d.classList.add('hidden'); d.classList.remove('flex');
             if (typeof firebase !== 'undefined' && firebase.auth && firebase.auth().currentUser) firebase.auth().signOut().catch(() => {});
         }
@@ -1602,7 +1672,7 @@
             const row = document.createElement('div');
             row.className = 'flex items-center gap-2 denom-input-row';
             row.dataset.keys = JSON.stringify(existingKeys || []);
-            row.innerHTML = `<input type="text" placeholder="الفئة ($10)" value="${label}" required class="denom-label flex-1 bg-darkBg border border-darkBorder rounded-xl px-3 py-2 text-xs text-white"><input type="number" step="0.01" placeholder="السعر" value="${price}" required class="denom-price w-24 bg-darkBg border border-darkBorder rounded-xl px-3 py-2 text-xs text-white"><button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-xl bg-red-500/10 text-red-400"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>`;
+            row.innerHTML = `<input type="text" placeholder="الفئة ($10)" value="${escapeText(label)}" required class="denom-label flex-1 bg-darkBg border border-darkBorder rounded-xl px-3 py-2 text-xs text-white"><input type="number" step="0.01" placeholder="السعر" value="${escapeText(price)}" required class="denom-price w-24 bg-darkBg border border-darkBorder rounded-xl px-3 py-2 text-xs text-white"><button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-xl bg-red-500/10 text-red-400"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>`;
             c.appendChild(row);
             if (typeof lucide !== 'undefined') lucide.createIcons();
         }
@@ -1649,21 +1719,29 @@
             document.getElementById('admin-denoms-container').innerHTML = '';
             p.denominations.forEach(d => addDenomInputRow(d.label, d.price, d.keys || []));
         }
-        function deleteAdminProduct(id) { productsData = productsData.filter(p => p.id !== id); saveStoreData(); renderAdminProducts(); renderProducts(); showToast('تم الحذف', 'تم حذف البطاقة'); }
+        function deleteAdminProduct(id) {
+            productsData = productsData.filter(p => p.id !== id);
+            if (secretKeysMap && secretKeysMap[id]) {
+                delete secretKeysMap[id];
+                if (rtdb) rtdb.ref(`cardstore/secret_keys/${id}`).remove().catch(() => {});
+            }
+            saveStoreData(); renderAdminProducts(); populateInventorySelects(); renderAdminInventory(); renderProducts();
+            showToast('تم الحذف', 'تم حذف البطاقة');
+        }
         function renderAdminProducts() {
             document.getElementById('admin-products-count').textContent = productsData.length;
             document.getElementById('admin-products-list').innerHTML = productsData.map(p => {
                 const st = p.denominations.reduce((s, d) => s + (d.keys || []).length, 0);
-                return `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder flex items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-gradient-to-br ${p.gradient} flex items-center justify-center text-white font-black text-[10px]">${p.brandTag}</div><div><h4 class="font-bold text-white text-sm">${p.name}</h4><p class="text-xs text-gray-400">${p.denominations.length} فئات • <strong class="${st>0?'text-emerald-400':'text-red-400'}">${st} كود</strong></p></div></div><div class="flex gap-2"><button onclick="editAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-darkBg border border-darkBorder text-xs font-bold text-gray-200">تعديل</button><button onclick="deleteAdminProduct('${p.id}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 text-xs font-bold text-red-400">حذف</button></div></div>`;
+                return `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder flex items-center justify-between gap-4"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-gradient-to-br ${escapeText(p.gradient)} flex items-center justify-center text-white font-black text-[10px]">${escapeText(p.brandTag)}</div><div><h4 class="font-bold text-white text-sm">${escapeText(p.name)}</h4><p class="text-xs text-gray-400">${p.denominations.length} فئات • <strong class="${st>0?'text-emerald-400':'text-red-400'}">${st} كود</strong></p></div></div><div class="flex gap-2"><button onclick="editAdminProduct('${escapeText(p.id)}')" class="px-3 py-1.5 rounded-xl bg-darkBg border border-darkBorder text-xs font-bold text-gray-200">تعديل</button><button onclick="deleteAdminProduct('${escapeText(p.id)}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 text-xs font-bold text-red-400">حذف</button></div></div>`;
             }).join('');
         }
         function populateInventorySelects() {
-            document.getElementById('inv-product-select').innerHTML = productsData.map(p => `<option value="${p.id}">${p.name} (${p.region})</option>`).join('');
+            document.getElementById('inv-product-select').innerHTML = productsData.map(p => `<option value="${escapeText(p.id)}">${escapeText(p.name)} (${escapeText(p.region)})</option>`).join('');
             updateInventoryDenomSelect();
         }
         function updateInventoryDenomSelect() {
             const p = productsData.find(x => x.id === document.getElementById('inv-product-select').value);
-            document.getElementById('inv-denom-select').innerHTML = p ? p.denominations.map((d, i) => `<option value="${i}">${d.label} - ${d.price} ر.س (${(d.keys||[]).length})</option>`).join('') : '';
+            document.getElementById('inv-denom-select').innerHTML = p ? p.denominations.map((d, i) => `<option value="${i}">${escapeText(d.label)} - ${Number(d.price).toFixed(2)} ر.س (${(d.keys||[]).length})</option>`).join('') : '';
         }
         function addKeysToInventory(e) {
             e.preventDefault();
@@ -1679,7 +1757,7 @@
                 if (!secretKeysMap[p.id]) secretKeysMap[p.id] = {};
                 secretKeysMap[p.id][di] = currentKeys;
                 if (rtdb) {
-                    rtdb.ref(`cardstore/secret_keys/${p.id}/${di}`).set(currentKeys);
+                    rtdb.ref(`cardstore/secret_keys/${p.id}/${di}`).set(currentKeys).catch(() => {});
                 }
                 saveStoreData(); document.getElementById('inv-keys-textarea').value = '';
                 updateInventoryDenomSelect(); renderAdminInventory(); renderProducts();
@@ -1704,10 +1782,9 @@
 
             if (rtdb) {
                 rtdb.ref(`cardstore/secret_keys/${pid}/${targetIndex}`).set([]).catch(() => {});
-                rtdb.ref(`cardstore/products/${productsData.findIndex(x => x.id === pid)}/denominations/${targetIndex}/stockCount`).set(0).catch(() => {});
             }
 
-            saveLocalSnapshot();
+            saveStoreData();
             updateInventoryDenomSelect();
             renderAdminInventory();
             renderAdminProducts();
@@ -1715,13 +1792,16 @@
             showToast('تم التفريغ', `تم تفريغ أكواد الفئة (${p.denominations[targetIndex].label}) فقط`);
         }
         function renderAdminInventory() {
-            document.getElementById('admin-inventory-list').innerHTML = productsData.map(p => `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-2"><h4 class="font-bold text-white text-sm">${p.name}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${p.denominations.map((d,i)=>`<div class="p-3 rounded-xl bg-darkBg border border-darkBorder flex justify-between items-center text-xs"><span>${d.label} (${(d.keys||[]).length})</span><button onclick="clearDenomKeys('${p.id}',${i})" class="text-red-400">تفريغ</button></div>`).join('')}</div></div>`).join('');
+            document.getElementById('admin-inventory-list').innerHTML = productsData.map(p => `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder space-y-2"><h4 class="font-bold text-white text-sm">${escapeText(p.name)}</h4><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${p.denominations.map((d,i)=>`<div class="p-3 rounded-xl bg-darkBg border border-darkBorder flex justify-between items-center text-xs"><span>${escapeText(d.label)} (${(d.keys||[]).length})</span><button onclick="clearDenomKeys('${escapeText(p.id)}',${i})" class="text-red-400">تفريغ</button></div>`).join('')}</div></div>`).join('');
         }
         function renderAdminOrders() {
             document.getElementById('admin-orders-badge').textContent = ordersLog.length;
             const tb = document.getElementById('admin-orders-tbody');
             if (ordersLog.length === 0) return tb.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-gray-500">لا توجد طلبات مسجلة حتى الآن.</td></tr>`;
-            tb.innerHTML = ordersLog.map(o => `<tr><td class="p-4 font-mono font-bold text-brandGold">${o.orderId}</td><td class="p-4 text-xs">${o.email}<br>${o.phone}</td><td class="p-4 text-xs">${(o.items||[]).map(i=>`<div>${i.name} (${i.denomLabel}): <code>${i.code}</code></div>`).join('')}</td><td class="p-4 text-xs">${o.payment}</td><td class="p-4 font-bold text-brandGold">${o.total} ر.س</td><td class="p-4 text-xs text-gray-400">${o.date}</td></tr>`).join('');
+            tb.innerHTML = ordersLog.map(raw => {
+                const o = normalizeOrderRecord(raw);
+                return `<tr><td class="p-4 font-mono font-bold text-brandGold">${escapeText(o.orderId)}</td><td class="p-4 text-xs">${escapeText(o.email)}<br>${escapeText(o.phone)}</td><td class="p-4 text-xs">${(o.items||[]).map(i=>`<div>${escapeText(i.name)} (${escapeText(i.denomLabel)}): <code>${escapeText(i.code)}</code></div>`).join('')}</td><td class="p-4 text-xs">${escapeText(o.payment)}</td><td class="p-4 font-bold text-brandGold">${escapeText(o.total)} ر.س</td><td class="p-4 text-xs text-gray-400">${escapeText(o.date)}</td></tr>`;
+            }).join('');
         }
         function clearOrdersLog() { ordersLog = []; saveStoreData(); renderAdminOrders(); }
         function addCouponFromAdmin(e) {
@@ -1735,12 +1815,11 @@
         }
         function deleteAdminCoupon(code) { storeSettings.coupons = (storeSettings.coupons||[]).filter(c => c.code !== code); saveStoreData(); renderAdminCoupons(); applySettingsToUI(); }
         function renderAdminCoupons() {
-            document.getElementById('admin-coupons-list').innerHTML = (storeSettings.coupons||[]).map(c => `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder flex justify-between items-center"><div><strong class="font-mono text-white">${c.code}</strong> <span class="text-emerald-400 text-xs">(${c.discountPercent}%)</span></div><button onclick="deleteAdminCoupon('${c.code}')" class="text-red-400 text-xs font-bold">حذف</button></div>`).join('');
+            document.getElementById('admin-coupons-list').innerHTML = (storeSettings.coupons||[]).map(c => `<div class="p-4 rounded-2xl bg-darkCard border border-darkBorder flex justify-between items-center"><div><strong class="font-mono text-white">${escapeText(c.code)}</strong> <span class="text-emerald-400 text-xs">(${escapeText(c.discountPercent)}%)</span></div><button onclick="deleteAdminCoupon('${escapeText(c.code)}')" class="text-red-400 text-xs font-bold">حذف</button></div>`).join('');
         }
         function saveStoreSettings(e) {
             e.preventDefault();
             storeSettings.whatsappNumber = document.getElementById('setting-whatsapp').value.trim();
-            storeSettings.adminPassword = document.getElementById('setting-password').value.trim();
             storeSettings.bankName = document.getElementById('setting-bank-name').value.trim();
             storeSettings.bankOwner = document.getElementById('setting-bank-owner').value.trim();
             storeSettings.bankIban = document.getElementById('setting-bank-iban').value.trim();
@@ -1749,7 +1828,7 @@
         }
         function exportBackupJSON() {
             const a = document.createElement('a');
-            a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ productsData, ordersLog, storeSettings }, null, 2));
+            a.href = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ productsData: buildSanitizedPublicProducts(productsData), ordersLog, storeSettings }, null, 2));
             a.download = `CardStore_Backup_${new Date().toISOString().slice(0,10)}.json`; a.click();
         }
         function importBackupJSON(e) {
@@ -1758,9 +1837,12 @@
             r.onload = (ev) => {
                 try {
                     const p = JSON.parse(ev.target.result);
-                    if (p.productsData) productsData = p.productsData;
-                    if (p.ordersLog) ordersLog = p.ordersLog;
-                    if (p.storeSettings) storeSettings = p.storeSettings;
+                    if (p.productsData) productsData = normalizeProductsArray(p.productsData);
+                    if (p.ordersLog) ordersLog = normalizeOrdersArray(p.ordersLog);
+                    if (p.storeSettings) {
+                        const { adminPassword, ...cleanSettings } = p.storeSettings;
+                        storeSettings = { ...storeSettings, ...cleanSettings };
+                    }
                     saveStoreData(); applySettingsToUI(); refreshAdminViewsIfOpen(); renderProducts();
                     showToast('تم الاستيراد', 'تمت استعادة البيانات بنجاح');
                 } catch { showToast('خطأ', 'ملف غير صالح', true); }
@@ -1807,9 +1889,9 @@
             e.preventDefault();
             const q = document.getElementById('lookup-order-input').value.trim().toLowerCase();
             const box = document.getElementById('my-orders-results');
-            const matched = ordersLog.filter(o => (o.phone||'').toLowerCase().includes(q) || (o.email||'').toLowerCase() === q || (o.orderId||'').toLowerCase() === q);
+            const matched = ordersLog.map(o => normalizeOrderRecord(o)).filter(o => (o.phone||'').toLowerCase().includes(q) || (o.email||'').toLowerCase() === q || (o.orderId||'').toLowerCase() === q);
             if (!matched.length) return box.innerHTML = `<div class="p-6 text-center text-sm text-gray-400">لم يتم العثور على طلبات مطابقة!</div>`;
-            box.innerHTML = matched.map(o => `<div class="p-4 rounded-2xl bg-darkBg border border-darkBorder space-y-2"><div class="flex justify-between text-xs"><span class="font-mono font-bold text-brandGold">${o.orderId}</span><span class="text-gray-400">${o.date}</span></div>${(o.items||[]).map(i=>`<div class="p-2.5 rounded-xl bg-darkCard flex justify-between items-center text-xs"><div><strong class="text-white block">${i.name}</strong><code class="text-emerald-400 font-mono">${i.code}</code></div><button onclick="copyDigitalCode('${i.code}', this)" class="px-2.5 py-1 rounded-lg bg-brandPurple text-white font-bold">نسخ</button></div>`).join('')}</div>`).join('');
+            box.innerHTML = matched.map(o => `<div class="p-4 rounded-2xl bg-darkBg border border-darkBorder space-y-2"><div class="flex justify-between text-xs"><span class="font-mono font-bold text-brandGold">${escapeText(o.orderId)}</span><span class="text-gray-400">${escapeText(o.date)}</span></div>${(o.items||[]).map(i=>`<div class="p-2.5 rounded-xl bg-darkCard flex justify-between items-center text-xs"><div><strong class="text-white block">${escapeText(i.name)}</strong><code class="text-emerald-400 font-mono">${escapeText(i.code)}</code></div><button onclick="copyDigitalCode('${escapeText(i.code)}', this)" class="px-2.5 py-1 rounded-lg bg-brandPurple text-white font-bold">نسخ</button></div>`).join('')}</div>`).join('');
         }
         function openRedeemModal(id) {
             const p = productsData.find(x => x.id === id); if (!p) return;
@@ -1830,14 +1912,6 @@
             t.classList.remove('translate-y-24', 'opacity-0');
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => t.classList.add('translate-y-24', 'opacity-0'), 3200);
-        }
-    </script>
-
-    <!-- تحميل مكتبة EmailJS وتهيئتها -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-    <script>
-        if (typeof emailjs !== "undefined") {
-            emailjs.init({ publicKey: "oG3c9z9JyyvWGvWzP" });
         }
     </script>
 </body>
