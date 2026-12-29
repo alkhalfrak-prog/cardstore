@@ -33,9 +33,15 @@ module.exports = async (req, res) => {
 
         // 1. منع تكرار استخدام نفس عملية الدفع (Double Spend Protection)
         const ordersCheckRes = await fetch(`${FIREBASE_DB_URL}/cardstore/orders.json${authQuery}`);
+        if (!ordersCheckRes.ok) {
+            return res.status(500).json({ error: 'تعذر التحقق من سجل الطلبات في قاعدة البيانات' });
+        }
+
         const existingOrdersData = await ordersCheckRes.json();
-        if (existingOrdersData) {
-            const ordersList = Array.isArray(existingOrdersData) ? existingOrdersData : Object.values(existingOrdersData);
+        if (existingOrdersData && typeof existingOrdersData === 'object') {
+            const ordersList = Array.isArray(existingOrdersData)
+                ? existingOrdersData
+                : Object.values(existingOrdersData);
             const alreadyUsed = ordersList.some(o => o && o.paymentRef === paymentId);
             if (alreadyUsed) {
                 return res.status(409).json({ error: 'تم تسليم أكواد عملية الدفع هذه مسبقاً.' });
@@ -51,13 +57,21 @@ module.exports = async (req, res) => {
             }
         });
 
+        const payment = await tapRes.json().catch(() => ({}));
+
         if (!tapRes.ok) {
-            return res.status(402).json({ error: 'تعذر التحقق من عملية الدفع لدى Tap' });
+            return res.status(402).json({
+                error: payment?.message || 'تعذر التحقق من عملية الدفع لدى Tap',
+                tapStatus: payment?.status || null
+            });
         }
 
-        const payment = await tapRes.json();
         if (payment.status !== 'CAPTURED') {
-            return res.status(402).json({ error: `عملية الدفع غير مكتملة (${payment.status})` });
+            const tapReason = payment?.response?.message || payment?.status || 'غير مكتملة';
+            return res.status(402).json({
+                error: `عملية الدفع غير مكتملة (${payment.status}) - ${tapReason}`,
+                tapStatus: payment.status
+            });
         }
 
         // 3. جلب المنتجات (للأسعار) والأكواد السرية من العقدة المحمية (secret_keys)
@@ -66,10 +80,18 @@ module.exports = async (req, res) => {
             fetch(`${FIREBASE_DB_URL}/cardstore/secret_keys.json${authQuery}`)
         ]);
 
+        if (!productsRes.ok || !secretKeysRes.ok) {
+            return res.status(500).json({ error: 'تعذر قراءة المنتجات أو الأكواد السرية من قاعدة البيانات' });
+        }
+
         const productsData = await productsRes.json();
         let secretKeysData = await secretKeysRes.json();
 
-        if (!productsData || !Array.isArray(productsData)) {
+        const productsList = Array.isArray(productsData)
+            ? productsData
+            : (productsData && typeof productsData === 'object' ? Object.values(productsData) : []);
+
+        if (productsList.length === 0) {
             return res.status(500).json({ error: 'تعذر قراءة المنتجات من قاعدة البيانات' });
         }
 
@@ -80,32 +102,37 @@ module.exports = async (req, res) => {
         // 4. حساب الإجمالي الفعلي والتحقق من توفر الأكواد في عقدة secret_keys
         let expectedSubtotal = 0;
         for (const item of cart) {
-            const product = productsData.find(p => p && p.id === item.productId);
+            const product = productsList.find(p => p && String(p.id) === String(item.productId));
             const denom = product?.denominations?.[item.denomIndex];
             const availableKeys = secretKeysData?.[item.productId]?.[item.denomIndex];
+            const qty = Number(item.quantity);
 
-            if (!denom || !Array.isArray(availableKeys) || availableKeys.length < item.quantity) {
+            if (!denom || !Number.isFinite(qty) || qty <= 0 || !Array.isArray(availableKeys) || availableKeys.length < qty) {
                 return res.status(409).json({
                     error: `الكمية غير متوفرة حالياً في المخزون الآمن للمنتج: ${item.name || item.productId}`
                 });
             }
-            expectedSubtotal += Number(denom.price) * Number(item.quantity);
+            expectedSubtotal += Number(denom.price) * qty;
         }
 
-        // تشديد مطابقة المبلغ المدفوع (90% لدعم كوبونات الخصم المعتمدة)
+        // مطابقة المبلغ المدفوع (90% لدعم كوبونات الخصم المعتمدة مع مراعاة دقة الكسور العشرية)
         const paidAmountSAR = Number(payment.amount);
-        if (paidAmountSAR <= 0 || paidAmountSAR < expectedSubtotal * 0.9) {
-            return res.status(402).json({ error: 'المبلغ المدفوع غير مطابق لقيمة الطلب' });
+        const minAllowedSAR = Number((expectedSubtotal * 0.9).toFixed(2));
+        if (!Number.isFinite(paidAmountSAR) || paidAmountSAR <= 0 || paidAmountSAR < minAllowedSAR) {
+            return res.status(402).json({
+                error: `المبلغ المدفوع (${paidAmountSAR}) غير مطابق لقيمة الطلب`
+            });
         }
 
         // 5. سحب الأكواد الرقمية من عقدة secret_keys المحمية وحذفها فوراً
         const deliveredItems = [];
         for (const item of cart) {
-            const product = productsData.find(p => p && p.id === item.productId);
+            const product = productsList.find(p => p && String(p.id) === String(item.productId));
             const denom = product.denominations[item.denomIndex];
             const keyList = secretKeysData[item.productId][item.denomIndex];
+            const qty = Number(item.quantity);
 
-            for (let i = 0; i < item.quantity; i++) {
+            for (let i = 0; i < qty; i++) {
                 const code = keyList.shift();
                 deliveredItems.push({
                     name: product.name,
@@ -117,11 +144,15 @@ module.exports = async (req, res) => {
         }
 
         // تحديث عقدة الأكواد السرية المحمية في Firebase
-        await fetch(`${FIREBASE_DB_URL}/cardstore/secret_keys.json${authQuery}`, {
+        const updateKeysRes = await fetch(`${FIREBASE_DB_URL}/cardstore/secret_keys.json${authQuery}`, {
             method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(secretKeysData)
         });
+
+        if (!updateKeysRes.ok) {
+            return res.status(500).json({ error: 'تعذر تحديث مخزون الأكواد في قاعدة البيانات' });
+        }
 
         // 6. حفظ سجل الطلب الجديد في Firebase بتوقيت السعودية (الرياض)
         const orderId = `#CS-${String(paymentId).slice(-6).toUpperCase()}`;
@@ -146,11 +177,15 @@ module.exports = async (req, res) => {
             items: deliveredItems
         };
 
-        await fetch(`${FIREBASE_DB_URL}/cardstore/orders.json${authQuery}`, {
+        const saveOrderRes = await fetch(`${FIREBASE_DB_URL}/cardstore/orders.json${authQuery}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(orderRecord)
         });
+
+        if (!saveOrderRes.ok) {
+            return res.status(500).json({ error: 'تعذر حفظ سجل الطلب في قاعدة البيانات' });
+        }
 
         return res.status(200).json({
             success: true,
