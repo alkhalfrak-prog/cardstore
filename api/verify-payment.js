@@ -136,19 +136,23 @@ module.exports = async (req, res) => {
             hour12: true
         });
 
-        const actualPaymentMethod =
-            payment.card?.brand ||
-            payment.card?.scheme ||
-            payment.source?.payment_method ||
-            paymentMethod ||
-            'TAP';
+        const cardScheme = String(payment.card?.scheme || '').toUpperCase();
+        const cardBrand = String(payment.card?.brand || '').toUpperCase();
+        const sourceMethod = String(payment.source?.payment_method || '').toUpperCase();
+        const fallbackMethod = String(paymentMethod || 'TAP').toUpperCase();
+
+        // إعطاء الأولوية القصوى لـ MADA إذا ظهرت في أي حقل من رد Tap
+        let actualPaymentMethod = sourceMethod || cardScheme || cardBrand || fallbackMethod;
+        if (cardScheme === 'MADA' || cardBrand === 'MADA' || sourceMethod === 'MADA') {
+            actualPaymentMethod = 'MADA';
+        }
 
         const orderRecord = {
             orderId,
             paymentRef: paymentId,
             email,
             phone: phone || '',
-            payment: String(actualPaymentMethod).toUpperCase(),
+            payment: actualPaymentMethod,
             total: paidAmountSAR.toFixed(2),
             date: saDate,
             items: deliveredItems
