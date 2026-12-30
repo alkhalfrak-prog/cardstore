@@ -772,6 +772,20 @@
             });
         }
 
+        function formatPaymentMethodLabel(methodValue) {
+            const raw = String(methodValue || '').trim();
+            const normalized = raw.toLowerCase();
+
+            if (!raw || normalized === 'tap') return 'Tap Payments';
+            if (normalized === 'tabby' || raw.includes('تابي')) return 'تابي (Tabby)';
+            if (normalized === 'tamara' || raw.includes('تمارا')) return 'تمارا (Tamara)';
+            if (normalized === 'bank' || raw.includes('تحويل')) return 'تحويل بنكي';
+            if (normalized === 'mada' || raw.includes('بطاقة') || raw.includes('apple')) {
+                return 'بطاقة / Apple Pay';
+            }
+            return raw;
+        }
+
         function normalizeOrderRecord(rawOrder, fallbackPending = {}) {
             const parsedDate = new Date(rawOrder?.createdAt || rawOrder?.date || Date.now());
             const safeDate = Number.isNaN(parsedDate.getTime()) ? new Date() : parsedDate;
@@ -789,7 +803,12 @@
             const safeTotal = Number.isFinite(numericTotal) ? numericTotal.toFixed(2) : '0.00';
             const email = String(rawOrder?.email || rawOrder?.customerEmail || fallbackPending?.email || '').trim();
             const phone = String(rawOrder?.phone || rawOrder?.customerPhone || fallbackPending?.phone || '').trim();
-            const payment = String(rawOrder?.payment || rawOrder?.paymentMethod || fallbackPending?.selectedMethod || 'TAP').trim();
+
+            const chosenMethod = fallbackPending?.selectedMethod || rawOrder?.selectedMethod || '';
+            const isInstallmentChoice = ['tabby', 'tamara'].includes(String(chosenMethod).toLowerCase());
+            const payment = isInstallmentChoice
+                ? formatPaymentMethodLabel(chosenMethod)
+                : formatPaymentMethodLabel(rawOrder?.payment || rawOrder?.paymentMethod || chosenMethod || 'TAP');
 
             return {
                 ...rawOrder,
@@ -798,6 +817,7 @@
                 customerEmail: email,
                 phone,
                 payment,
+                selectedMethod: chosenMethod || rawOrder?.selectedMethod || '',
                 total: safeTotal,
                 totalAmount: Number(safeTotal),
                 date: String(rawOrder?.date || formattedDate),
@@ -1522,12 +1542,22 @@
                 const res = await fetch('/api/verify-payment', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ paymentId: tapId, cart: pending.cart, email: pending.email, phone: pending.phone, paymentMethod: pending.selectedMethod || 'TAP' })
+                    body: JSON.stringify({
+                        paymentId: tapId,
+                        cart: pending.cart,
+                        email: pending.email,
+                        phone: pending.phone,
+                        paymentMethod: pending.selectedMethod || 'mada',
+                        selectedMethod: pending.selectedMethod || 'mada'
+                    })
                 });
                 const result = await res.json();
                 if (!res.ok || !result.success || !result.order) throw new Error(result.error || 'فشل التحقق من الدفع');
 
-                const order = normalizeOrderRecord(result.order, pending);
+                const order = normalizeOrderRecord({
+                    ...result.order,
+                    selectedMethod: pending.selectedMethod || result.order.selectedMethod || ''
+                }, pending);
                 ordersLog.unshift(order);
 
                 sendOrderConfirmationEmail({
