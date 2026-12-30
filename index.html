@@ -770,7 +770,7 @@
                 customerEmail: orderData.customerEmail || orderData.email || '',
                 items: orderData.items || [],
                 totalAmount: orderData.totalAmount ?? orderData.total ?? 0,
-                paymentMethod: orderData.payment || orderData.paymentMethod || orderData.selectedMethod || 'Tap Payments',
+                paymentMethod: orderData.actualPaymentMethod || orderData.payment || orderData.paymentMethod || orderData.selectedMethod || 'Tap Payments',
                 createdAt: orderData.createdAt || orderData.date || new Date()
             });
         }
@@ -783,8 +783,21 @@
             if (normalized === 'tabby' || raw.includes('تابي')) return 'تابي (Tabby)';
             if (normalized === 'tamara' || raw.includes('تمارا')) return 'تمارا (Tamara)';
             if (normalized === 'bank' || raw.includes('تحويل')) return 'تحويل بنكي';
-            if (normalized === 'mada' || raw.includes('بطاقة') || raw.includes('apple')) {
-                return 'بطاقة / Apple Pay';
+            if (
+                normalized.includes('apple_pay') ||
+                normalized.includes('apple pay') ||
+                normalized === 'apple' ||
+                raw.includes('أبل باي') ||
+                raw.includes('ابل باي') ||
+                raw.includes('Apple Pay')
+            ) {
+                return 'Apple Pay';
+            }
+            if (normalized.includes('mada') || raw.includes('مدى')) {
+                return 'مدى';
+            }
+            if (raw.includes('بطاقة') || raw.includes('Apple Pay')) {
+                return raw;
             }
             return raw;
         }
@@ -809,9 +822,11 @@
 
             const chosenMethod = fallbackPending?.selectedMethod || rawOrder?.selectedMethod || '';
             const isInstallmentChoice = ['tabby', 'tamara'].includes(String(chosenMethod).toLowerCase());
+            const serverMethod = rawOrder?.actualPaymentMethod || rawOrder?.payment || rawOrder?.paymentMethod || '';
+
             const payment = isInstallmentChoice
                 ? formatPaymentMethodLabel(chosenMethod)
-                : formatPaymentMethodLabel(rawOrder?.payment || rawOrder?.paymentMethod || chosenMethod || 'TAP');
+                : formatPaymentMethodLabel(serverMethod || chosenMethod || 'TAP');
 
             return {
                 ...rawOrder,
